@@ -232,7 +232,7 @@ import net.play5d.game.bvn.Debugger;
          var _loc1_:* = undefined;
          if(Boolean(this._currentTarget))
          {
-            if(this._currentTarget is BaseGameSprite && Boolean((this._currentTarget as BaseGameSprite).isAlive))
+            if(this._currentTarget is FighterMain && Boolean((this._currentTarget as FighterMain).isAlive))
             {
                return this._currentTarget;
             }
@@ -261,7 +261,7 @@ import net.play5d.game.bvn.Debugger;
                {
                   _loc3_.push({
                      "fighter":_loc1_,
-                     "order":1
+                     "order":10
                   });
                }
                else

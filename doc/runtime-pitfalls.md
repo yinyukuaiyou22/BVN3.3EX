@@ -253,7 +253,7 @@ goto :EOF
 
 ### 2.0 滤镜与混合模式在 GPU 模式下的真实行为（2026-10-23 真机实测）
 
-`tools/Test/application.xml` 是 `<renderMode>gpu</renderMode>`。Adobe 只写了「GPU 模式不支持滤镜」，没写下面这些细节，而它们直接决定滤镜兼容层怎么写。实测台：`tools/Test/filter_probe/`（GPU 包 + CPU 正对照包），完整数据见 `tools/Test/_report/2026-10-23_GPU滤镜探针结论.md`。
+`tools/Test/application.xml` 是 `<renderMode>gpu</renderMode>`。Adobe 只写了「GPU 模式不支持滤镜」，没写下面这些细节，而它们直接决定滤镜兼容层怎么写。实测台：`tools/Test/filter_probe/`（GPU 包 + CPU 正对照包），完整数据见 `doc/archive/_report/2026-10-23_GPU滤镜探针结论.md`。
 
 | 事实 | 结论 |
 |---|---|
@@ -264,12 +264,23 @@ goto :EOF
 | `applyFilter` 在 GPU 模式 | **可用**，链式两级叠加结果正确 |
 | 隐藏的滤镜节点会不会「滤镜缓存冻结」 | **不会**，逐帧改内容、`draw()` 结果逐帧跟随 |
 | GlowFilter(blur 24, q1, strength 2) 实际外扩 | 只有 10–15px（远小于 `1.5×blur`），且右/下比左/上厚约 5px |
+| `draw(source, m)` 是否叠加 source **自身**的 transform | **不叠加**（x/y/scale/rotation 都被忽略，只剩 m）。所以烘焙范围要用 `getBounds(source)` 的**局部**值，再由显示矩阵还原；用父空间 bounds 会整体偏移 |
 
 **推论**：烘焙一个带滤镜的节点只需要**一次 `draw()`**，**绝不能再 `applyFilter`**，否则每个滤镜算两遍（双倍辉光/模糊）。工程里 `KyoUtils.drawBitmapFilter`（钢身辉光）是 draw + applyFilter，那是因为它传入的滤镜**不在**目标对象上，两者不冲突 —— 别把这个写法套到「目标自己带 filters」的场景。
 
 **GPU 模式不支持的 blendMode**：`layer / alpha / erase / overlay / hardlight / lighten / darken`。工程原来有三处踩线（`EffectModel.as:52` lighten、`:186` hardlight、`ShineEffectView` 暗闪 darken），真机上完全静默失效。现在统一走 `utils/BlendModeCompat.map()`：lighten/hardlight/overlay → add，darken → multiply，其余退化 normal。
 
 滤镜兼容层本体在 `views/filter/`（`FilterProxyManager` / `FilterNodeProxy` / `FilterPad` / `FilterSignature` / `BitmapDataPool`），总开关 `GameConfig.GPU_FILTER_PROXY`。
+
+**代理层与源节点 `alpha` 的归属（2026-10-25，修「滤镜残影」）**：代理用 `target.alpha = 0` 藏源，而 `alpha` 只有一个槽位 —— 谁写谁说了算。踩过的三个坑，改之前先看 `FilterProxyManager` 头部注释：
+
+| 坑 | 症状 | 判据 |
+|---|---|---|
+| 写完 0 就不管了 | 游戏里 `alpha -= x` 读到 0，效果永远淡不出去 | 必须**帧初还原**（`onFramePre`，priority `+1000000`）+ 帧末读回，一条 `EnterFrame` 不够 |
+| 读到 0 当"自己的写回"忽略 | 效果该消失时 `_wantedAlpha` 冻在最后一个非零值 → **残影永久挂着** | 还原之后读到的 0 **就是真值**，必须照抄。`if(a != 0)` 这种写法是错的 |
+| `Event.RENDER` 之后还有人写 alpha | 人物包帧脚本 / TweenLite 不在 stage 优先级体系里，post-tick 之后写回非零 → 源+代理双影 | 合成前最后一道 `reassertHidden()` 收口；RENDER 没来过就退回旧行为（不能依赖它） |
+
+**高频变化的节点会吃掉整个烘焙额度（2026-10-25）**：纽带（`fz/debug.swf`，辅助 id=`debug`）的 `txt` 每帧刷文本，烘焙 493×187@150% 单次 6~10ms；`FPROXY_MIN_REFRESH_MS=34` 在 60fps 下等于**每 2 帧烘一次**，而旧调度一旦超预算就 `budgetOut` 掐死本帧所有代理 → 面板卡、别的滤镜也跟着滞后。判据：`live` 行 `minMs=34` 且面板每帧在变 = 还没进 HF。现在靠"实测成本反推间隔 + 高频节点独立额度"解决，判据是 `live … hf=true`、`minMs≥50`。**别用名字/id 去特判某个面板** —— 判据是行为（10 次判定内变 ≥3 次 + 成本 ≤20ms）。
 
 ### 2.1 Bitmap 换图不刷新（GPU 纹理缓存）
 
@@ -688,7 +699,15 @@ return this._justRenderAnimateTargets.length < 1;   // 从没登记过 → 也�
 
 | 日期 | 结论 | 指向 |
 |---|---|---|
+| 2026-11-27 | 飞天残留路径：`FighterMcCtrler.idle()` 收状态时补 `_mc.stopHurtFly()`。此前只有 `_action.clearState()`，它只清 FighterAction.isHurtFlying，清不掉 FighterMC 的 `_hurtFlyState`；`goFrame()` 也不碰该变量，renderAnimate 每帧照跑 renderHurtFly，把「击飞中再吃非击倒」的角色继续顶向击飞_弹。同批修目标缓存：`getCurrentTarget()` 缓存分支与重算排序只认 `FighterMain`，攻击体/辅助（FighterAttacker/Assister 都进 team.children）不再被长期锁定成主目标 | §7 / `FighterMcCtrler.idle()` / `FighterMain.getCurrentTarget()` |
 | 2026-11-21 | 版本角标改 `V2.0.5 测试版`，版本号收口到 `MainGame.VERSION` 一处（`MenuState`/`Debugger` 改为引用它，`URL.MARK` 取 `bvn_mobV2.0.5`）；主菜单二级列改三层级联（TEAM PLAY → ARCADE/VS/DUO/TAG，8 个模式全在屏内，模式 17 可点）；制作组页删人员名单，只留原作者 + 官网/反馈/邮箱/仓库/免费声明 | D14 / `doc/release-branding.md` |
+| 2026-11-17 | **工作区清理**（不动源码逻辑）：删 `tools/Test/_pkg_*` 打包暂存 13.3GB、`tools/Test/_report` 4.2GB、`tmp_reverse` 2.2GB、FFDEC 实验残留 2.1GB、`assets_slim.tar` 3.9GB，`.backup` 185 个旧版本裁掉；E 盘空闲 43.4→63.9GB。**明确不删**：`tools/Test/assets`（外置资源母本，8 个脚本读它）、`FlaUi/`（UI 源）、两个唯一回退快照 | `doc/archive/cleanup-2026-11-17.md` |
+| 2026-10-30 | 手机端包版本改为 **2.0.4**：版本串共 5 处（`application.xml` 的 `versionNumber`、`MainGame.VERSION`、`MenuState._versionTxt`、Debugger 性能面板 `VER`、`launch.as` 的 `URL.MARK`）。包体仍是「不内嵌人物/地图/BGM」精简白名单（launch.swf + effect.swf + movelist.jpg + sounds + font + 7 个 config XML），实测 47.7MB / versionCode `2000004`，签名证书 SHA-256 `7850e83f…` 与旧构建一致 | `tools/Test/bvn_2.0.4.apk` / `tools/script/debug_mob.bat` |
+| 2026-10-30 | 选人**子格（plugin）步距**算错：`addFighterItem` 拿名义 `gapX`(202.5) 当子格间距，但现网 `select.xml` 每个 `<item>` 自带 -140 累加 offset、**真实列距只有 62.5** ⇒ 右侧主格的子格甩到屏幕最右、左侧主格的子格离主格三个身位。改为 `measureOffsetDelta()` 量同行相邻格 offset 差，子格步距 = `gapX + Δ`（行方向同法，Δ=0 时退化为原行为） | §5 / `SelectFighterStage.measureOffsetDelta()` |
+| 2026-10-30 | **`isAllowBeHit` 只在状态切换时被写，不每帧刷新**：`dash()`/`dashStop()`/`idle()`/`doAction()`/钢体/替身术各自赋值。外部逻辑若强制写 `false` 又不在结束时写回，角色会**站着不动就永久不可被打**（TAG 换人无敌踩过：切人后不动=无敌，一动就恢复）。正解：外部无敌用自己的谓词、由 `checkHit` 读取，别借共享标志 | `doc/tag-mode/decisions-2026-10-30.md` D8 |
+| 2026-10-30 | TAG 反修三件：①空中换人上升的真因是**冻结期控制器仍在读输入**（justRender 每帧调目标 `render()`，而它只认 `_ghostStepIng`）→ 加 `_tagFreezeIng` 封输入；②残影不消失是因为 `EffectCtrl._shadowEffects` 以**显示对象**为 key、离场不会自清 → 统一在 `removeGameSprite()` 调 `endShadow()`+`endGhostStep()`；③先发顺序复用加载界面「排 1/2 号」既有流程（TAG 原被 `SelectIndexUI.initSelect()` 的 default 分支跳过） | `doc/tag-mode/decisions-2026-10-30.md` |
+| 2026-10-27 | 主菜单排版重做：**左侧竖列 + 二级独立列**（父列不再被挤走、子列越界整列上移）；删掉对角线阶梯与整组滚动；菜单组不再整体 ×1.1、`MARGIN_TOP=80` 才刚好塞得下 6 项；`GameInterface.getDefaultMenu()` 由死兜底改为委托 `instance.getGameMenu()` | `doc/menu-layout-decisions.md` |
+| 2026-10-27 | 新增**换人模式（TAG，模式 16/17）**：每方 2 人只出场 1 人、单按辅助键换人（无开场动画）、换出无敌 2 秒（计时在 `renderAnimate` 里按 30Hz 算）、空中换人复用鬼步时停并扣 60 气、HP/气/能量/换人槽整队共享。换人只在 `TagModeCtrler.render()`（sprite 迭代之外）执行；离场用 `removeGameSprite(f,false)` 不销毁 | `doc/tag-mode/`（proposal / plan / progress） |
 | 2026-10-23 | GPU 模式**完全不渲染** `DisplayObject.filters`（带滤镜的对象整个不画）；`draw()` 反而会把滤镜烘进来 → 「原位兄弟位图代理」兼容层落地；同时修 3 处 GPU 不支持的 blendMode | `doc/gpu-filter-proxy.md` / §2.0 |
 | 2026-10-23 | 滤镜代理 8 轮迭代收口（探针→超限改降采样→重节点只烘一次→HUD 排除→`getUIDisplay` 时机→alpha 与 CT 同源→诊断 IO 出热路径→blendMode 映射）。12 条错误经验（热路径禁 IO、开关要包住整段、同一属性单 owner、没替身不许藏源…） | `doc/gpu-filter-proxy.md` 附录 A（改动履历）/ 附录 B（错误经验） |
 | 2026-10-21 | 受击灵爆后**永久金身+僵直**：`render`/`renderAnimate` 共用 try → 三计数器停摆、安全网自锁；拆分 try + 门控改 `explodeHitFrame` + 钢体看门狗 | §7.1 / `d3ced4e` |
@@ -698,7 +717,7 @@ return this._justRenderAnimateTargets.length < 1;   // 从没登记过 → 也�
 | 2026-10-13 | HELL/CRAZY 新增**随机纽带连招** `updateLinkAI`：只在非出招态、order 取 999、概率门 6/10 与 10/10；AImain 缺失必须走距离回退 | `doc/crazy-ai/crazy-ai.md` §10 / `f8f1036` |
 | 2026-10-12 | 同步开发进度：CRAZY 难度档 + 选人/设置/资源加载等多处修复一并提交 | `e3e2532` |
 | 2026-10-10 | 选人网格从「整列直排」改为**按页**模型（页 0 = 7 行，char 20 页 / assist 2 页）；工具与游戏同口径 | §5.3 |
-| 2026-10-09 | 外置资源**分支 B** 真机验收通过：外置根改 `Android/media/<pkg>/BVN/assets/`，首启零权限自建 5 个子目录；ANE 路线正式收口（8 类变量全败，运行时不支持） | §6 / `tools/Test/_report/2026-10-09_分支B验收报告.md` |
-| 2026-10-08 | 外置资源迁移完成：精简包 3.892 GB / 1620 文件（fighter 329 / face 1071 / map 144 / bgm 54 + config） | `tools/Test/_report/2026-10-08_资源迁移与精简包.md` |
+| 2026-10-09 | 外置资源**分支 B** 真机验收通过：外置根改 `Android/media/<pkg>/BVN/assets/`，首启零权限自建 5 个子目录；ANE 路线正式收口（8 类变量全败，运行时不支持） | §6 / `doc/archive/_report/2026-10-09_分支B验收报告.md` |
+| 2026-10-08 | 外置资源迁移完成：精简包 3.892 GB / 1620 文件（fighter 329 / face 1071 / map 144 / bgm 54 + config） | `doc/archive/_report/2026-10-08_资源迁移与精简包.md` |
 | 2026-09-03 | 受击卡死加「双安全网」——**无效**：两道网都被 `explodeSteelFrame` 门控，与计数器互锁；2026-10-21 才定位 | §7.1 / `ca46d10` |
 | 2026-09-02 | 选人界面批次 6.x：分页布局、人物子框（plugin）、触控监听判据（`_listeners` 而非 `hasEventListener`）+ 对称 `removeEventListener` | §3.1 / §5 |

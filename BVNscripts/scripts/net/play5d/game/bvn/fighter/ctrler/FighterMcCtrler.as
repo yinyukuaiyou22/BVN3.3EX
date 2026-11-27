@@ -190,6 +190,10 @@ package net.play5d.game.bvn.fighter.ctrler
          {
             this._justHurtResume = true;
          }
+         // 2026-11-27：收状态要连 FighterMC 的击飞状态机一起收。_action.clearState() 只清
+         // FighterAction.isHurtFlying，清不掉 _hurtFlyState；renderAnimate 每帧仍会跑 renderHurtFly，
+         // 把「击飞中再吃非击倒」的角色继续往击飞_弹上顶（飞天）。goFrame 不碰这个变量。
+         this._mc.stopHurtFly();
          // 2026-10-21：僵直计时器必须随状态一起归零。
          // 原先 idle() 只清 isHurting/_action，却完全不碰 _hurtHoldFrame，残留值会让下一次受击的
          // 递减基线错乱，也会让「僵直归零」这条判据失真。
