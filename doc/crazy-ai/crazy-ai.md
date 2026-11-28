@@ -308,6 +308,7 @@ git checkout backup/crazy-ai-2026-10-09-1935 -- BVNscripts/scripts/net/play5d/ga
 | CRAZY 不要每帧必接 | `_linkRateCrazy`（10） | 调小 |
 | 降低抢招优先级（让原概率链赢） | `_linkOrder`（999） | 调到 300 以下 |
 | 拉开/拉近"够得着"的兜底距离 | `_linkFallbackDist`（140） | 调大 = 更远就敢出 |
+| 两发接招之间隔多久 | `_linkGap`（40 拍；AI 逻辑 30Hz，≈1.33s） | 调大 = 更稀疏；0 = 退回每拍可掷的旧行为 |
 | 整体关闭本功能 | `updateLinkAI()` 首句改成无条件 `return`，或把 `AILevel < 6` 改成 `< 99` | —— |
 
 ### 10.6 回滚
@@ -323,3 +324,25 @@ etplay5dgamevnighterctrleraiFighterAILogic.as" -Force
 1. **实战强度未验证**：`./build.bat` 零错误、逻辑静态自查通过，但"AI 是否真的更爱连招""会不会显得抽搐"只能真机体感确认。
 2. **CRAZY 只能手机端验证**：PC 端 `SetBtnGroup.as` 菜单只到 HELL=6，CRAZY=7 的入口在 `mob/GameInterfaceManager.as`。
 3. **`_linkFallbackDist` 是否合适**：缺 `AImain` 的角色实际有多少、140 这个量级是否合理，需真机遇到缺面角色时才能确认。
+
+### 10.8 2026-11-28 节流修正（修「复读一个技能、其他都不做、打不到也不停」）
+
+**现象**：HELL/CRAZY 人机站在原地看着同一个技能反复放，不压不跳不防；对面倒地/击飞了还在掷招。
+
+**根因（代码层，两条叠加）**：
+
+1. `_linkCooldown` 只写在「掷中但 `doAction` 没被消费」的分支里。成功路径 `if(doActionTimes != _linkFiredTimes)` 反而把 `_linkCooldown` 清 0 **且不 return**，随后直接落进掷骰段 ⇒ 冷却对成功的接招完全不生效，等价于「每帧都能重掷」。CRAZY 的概率门是 10/10（`Math.random()*10 < 10` 恒真）⇒ **每个站立帧必接一招**。
+2. `_linkOrder = 999` 压过同帧所有候选 ⇒ 只要掷中，move/jump/defense/走位全部让位。而 AI 原地不动时距离不变，够得着的槽就那一两个 ⇒ 表现得像复读同一招。另外旧实现完全不看目标状态，`canHitTarget()` 也没接，所以对面无敌帧/倒地时照样掷。
+
+**修法（仍只改 `FighterAILogic.as`）**：
+
+| 改动 | 值 / 位置 | 作用 |
+|---|---|---|
+| 新增 `_linkWait` / `_linkGap` | 40 拍（30Hz ≈1.33s） | 接招成功（`doActionTimes` 变化）后在**待机状态**里倒计时（出招期间不消耗），期间 `updateLinkAI` 直接 return，把出招机会还回原概率链 |
+| 目标闸 | `canHitTarget()` + `targetStateLinkBlocked()` | 无敌帧 / 击飞(22) / 倒地(23,24) / 死亡(30) 不掷，不再对倒地空挥 |
+| 去复读 | `pickLinkPool()` + `_linkLastSlot` | 池里还有别的候选时避开上一发；只剩它一个时照旧可用 |
+| 诊断 | `LINK_DIAG`（默认 false） | 打开后每次成功接招写一行 `[LINK] hit slot=… lv=…`，真机核对频率与招式分布 |
+
+**未改**：概率门 6/10 与 10/10、order 999、`getLinkPool` 的候选与判定面、`updateLinkAI` 的位置（仍在 `updateActionAI` 末尾）。等级 1~5 仍首句 return。
+
+**未验证**：40 拍间隔的体感只能真机确认；间隔期是否够 AI 走位、以及`_linkGap` 与 `_linkRateHell` 的组合是否还偏密，需要实战再看。

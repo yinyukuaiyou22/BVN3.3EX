@@ -81,6 +81,18 @@ package net.play5d.game.bvn.fighter.ctrler.ai
       
       private var _linkCooldown:int = 0;
       
+      /** 成功接招后的间隔「拍」数（AI 逻辑跑在 30Hz：_renderAnimateGap 把 renderAnimate 压到 30 拍/秒，40 拍 ≈ 1.33s）：0 = 不设间隔（旧行为，待机帧会连发）。 */
+      private var _linkGap:int = 40;
+
+      /** 间隔倒计时：>0 时 updateLinkAI 直接 return，把出招机会交回原概率链。 */
+      private var _linkWait:int = 0;
+
+      /** 上一次成功接招的槽；池里还有别的候选时避开它，避免连续复读同一招。 */
+      private var _linkLastSlot:String = null;
+
+      /** 纽带诊断开关（默认关）：打开后每次成功接招写一行 [LINK] 日志，真机核对频率与招式分布用。 */
+      private static var LINK_DIAG:Boolean = false;
+
       private var _linkFiredTimes:uint = 0;
       
       private var _linkActiveSlot:String = null;
@@ -1025,6 +1037,13 @@ package net.play5d.game.bvn.fighter.ctrler.ai
        * 与原概率链是叠加关系：updateAttackAI/updateSkill/updateBisha 的距离判定与
        * 概率全部不动，本方法只是额外多出一个高优先级候选。
        * 等级 1~5 直接 return，行为与改造前逐位一致。
+       *
+       * 2026-11-28 节流（修"复读一个技能、其他都不做、打不到也不停"）：
+       * ① 每接一招后等 _linkGap（40 拍，30Hz 下 ≈ 1.33s）才准下一次，间隔期内直接 return，把出招机会
+       *    还给原概率链 —— 旧的"冷却"写在未被消费的分支里，成功路径把它清 0 且不
+       *    return，等于每个站立帧都能重掷（CRAZY 的 10/10 = 每帧必接）；
+       * ② 目标不可命中（无敌帧）或已击飞/倒地/死亡时不掷，别再对着倒地的人空挥；
+       * ③ 池里还有别的候选时避开上一发，不连续复读同一招。
        */
       private function updateLinkAI() : void
       {
@@ -1047,23 +1066,50 @@ package net.play5d.game.bvn.fighter.ctrler.ai
          {
             if(_loc1_.doActionTimes != this._linkFiredTimes)
             {
-               this._linkActiveSlot = null;
-               this._linkCooldown = 0;
-            }
-            else
-            {
-               this._linkCooldown -= 1;
-               if(this._linkCooldown > 0)
-               {
-                  return;
-               }
+               // 已消费 = 这一发真出招了：清掉残留标志、记下用过的槽，然后开始计间隔
                this[this._linkActiveSlot] = false;
+               this._linkLastSlot = this._linkActiveSlot;
                this._linkActiveSlot = null;
                this._linkCooldown = 0;
+               this._linkWait = this._linkGap;
+               if(LINK_DIAG)
+               {
+                  try
+                  {
+                     Debugger.log("[LINK] hit slot=" + this._linkLastSlot + " lv=" + this.AILevel);
+                  }
+                  catch(eLinkLog:Error)
+                  {
+                  }
+               }
+               return;
             }
+            this._linkCooldown -= 1;
+            if(this._linkCooldown > 0)
+            {
+               return;
+            }
+            this[this._linkActiveSlot] = false;
+            this._linkActiveSlot = null;
+            this._linkCooldown = 0;
          }
          var _loc2_:int = int(_fighter.actionState);
          if(_loc2_ != FighterActionState.NORNAL && _loc2_ != FighterActionState.JUMP_ING)
+         {
+            return;
+         }
+         // 2026-11-28：真正的"每招一次"间隔（旧实现把冷却写在"未被消费"分支里，成功路径
+         // 把它清 0 又不 return ⇒ 每帧都能重掷，CRAZY 的 10/10 就等于每个站立帧必接一招）。
+         // 放在状态闸之后：出招期间不消耗间隔，它衡量的是"待机帧数"而不是"起手后的绝对帧数"。
+         if(this._linkWait > 0)
+         {
+            this._linkWait -= 1;
+            return;
+         }
+         // 2026-11-28：目标处于无敌帧、或已击飞/倒地/死亡时不掷。旧实现完全不看目标状态，
+         // 于是出现"打不到也不停"——对着倒地的人继续掷招。canHitTarget() 是 CRAZY 命中守卫
+         // 用的同一判据（目标退化为 Bullet 时也安全）。
+         if(!this.canHitTarget() || this.targetStateLinkBlocked())
          {
             return;
          }
@@ -1076,6 +1122,7 @@ package net.play5d.game.bvn.fighter.ctrler.ai
          {
             return;
          }
+         _loc3_ = this.pickLinkPool(_loc3_);
          var _loc4_:String = _loc3_[int(Math.random() * _loc3_.length)];
          this[_loc4_] = true;
          addContOrder(_loc4_,this._linkOrder);
@@ -1172,6 +1219,40 @@ package net.play5d.game.bvn.fighter.ctrler.ai
             return false;
          }
          return getTargetDistance(_target).x < 50 && targetCanBeHit();
+      }
+
+      /**
+       * 不连续复读同一招：池里还有别的候选时把上一发剔掉；只剩它一个时照旧可用。
+       * 只在池 >1 时生效，不会把某个角色唯一能用的那招永久屏蔽。
+       */
+      private function pickLinkPool(param1:Array) : Array
+      {
+         if(param1.length < 2 || this._linkLastSlot == null)
+         {
+            return param1;
+         }
+         var _loc2_:Array = [];
+         var _loc3_:int = 0;
+         while(_loc3_ < param1.length)
+         {
+            if(param1[_loc3_] != this._linkLastSlot)
+            {
+               _loc2_.push(param1[_loc3_]);
+            }
+            _loc3_++;
+         }
+         return _loc2_.length > 0 ? _loc2_ : param1;
+      }
+
+      /** 击飞/倒地/死亡三态：判定框要么没有、要么不可命中，掷中了也只是空挥。 */
+      private function targetStateLinkBlocked() : Boolean
+      {
+         if(!this._targetFighter)
+         {
+            return false;
+         }
+         var _loc1_:int = int(this._targetFighter.actionState);
+         return _loc1_ == FighterActionState.HURT_FLYING || _loc1_ == FighterActionState.HURT_DOWN || _loc1_ == FighterActionState.HURT_DOWN_TAN || _loc1_ == FighterActionState.DEAD;
       }
    }
 }

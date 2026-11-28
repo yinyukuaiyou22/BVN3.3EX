@@ -699,6 +699,7 @@ return this._justRenderAnimateTargets.length < 1;   // 从没登记过 → 也�
 
 | 日期 | 结论 | 指向 |
 |---|---|---|
+| 2026-11-28 | HELL/CRAZY **随机纽带连招退化成复读**：`updateLinkAI` 的冷却只写在「掷中但没被 `doAction` 消费」的分支里，成功路径反而把 `_linkCooldown` 清 0 且不 `return` ⇒ 每个站立帧都能重掷，CRAZY 的 10/10 变成**每帧必接一招**；order 999 又把 move/jump/defense 全顶掉，于是 AI 站着连发同一招、对着倒地的人也照掷。修法：接招成功后进入 `_linkGap`(40 拍，AI 逻辑 30Hz ≈1.33s) 间隔、目标不可命中或击飞/倒地/死亡不掷、池里还有别的候选时不连续复读同一招 | `doc/crazy-ai/crazy-ai.md` §10.8 |
 | 2026-11-27 | 飞天残留路径：`FighterMcCtrler.idle()` 收状态时补 `_mc.stopHurtFly()`。此前只有 `_action.clearState()`，它只清 FighterAction.isHurtFlying，清不掉 FighterMC 的 `_hurtFlyState`；`goFrame()` 也不碰该变量，renderAnimate 每帧照跑 renderHurtFly，把「击飞中再吃非击倒」的角色继续顶向击飞_弹。同批修目标缓存：`getCurrentTarget()` 缓存分支与重算排序只认 `FighterMain`，攻击体/辅助（FighterAttacker/Assister 都进 team.children）不再被长期锁定成主目标 | §7 / `FighterMcCtrler.idle()` / `FighterMain.getCurrentTarget()` |
 | 2026-11-21 | 版本角标改 `V2.0.5 测试版`，版本号收口到 `MainGame.VERSION` 一处（`MenuState`/`Debugger` 改为引用它，`URL.MARK` 取 `bvn_mobV2.0.5`）；主菜单二级列改三层级联（TEAM PLAY → ARCADE/VS/DUO/TAG，8 个模式全在屏内，模式 17 可点）；制作组页删人员名单，只留原作者 + 官网/反馈/邮箱/仓库/免费声明 | D14 / `doc/release-branding.md` |
 | 2026-11-17 | **工作区清理**（不动源码逻辑）：删 `tools/Test/_pkg_*` 打包暂存 13.3GB、`tools/Test/_report` 4.2GB、`tmp_reverse` 2.2GB、FFDEC 实验残留 2.1GB、`assets_slim.tar` 3.9GB，`.backup` 185 个旧版本裁掉；E 盘空闲 43.4→63.9GB。**明确不删**：`tools/Test/assets`（外置资源母本，8 个脚本读它）、`FlaUi/`（UI 源）、两个唯一回退快照 | `doc/archive/cleanup-2026-11-17.md` |
