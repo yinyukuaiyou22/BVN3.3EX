@@ -51,18 +51,6 @@ package net.play5d.game.bvn.fighter.ctrler
       /** 拼招纽带窗口剩余（30Hz 拍） */
       private var _clashLinkFrame:int = 0;
       
-      /** 拼招卡死诊断：连续处于 isDefenseHiting 的拍数 */
-      private var _defHitStreak:int = 0;
-
-      /** 拼招卡死诊断：双方同时处于防御(20)的连续拍数 */
-      private var _guardStuckStreak:int = 0;
-
-      /** 拼招卡死诊断：上一拍记录的 actionState（GUARD-ENTER/EXIT 用） */
-      private var _lastDiagState:int = -1;
-
-      /** 拼招卡死诊断：P2 日志节流计数 */
-      private var _holdLogTick:int = 0;
-
       /** 拼招弹开窗口（30Hz 拍）：只封输入、不接管动画，归零时强制收招（2026-11-29） */
       private var _clashRecoilFrame:int = 0;
 
@@ -439,17 +427,6 @@ package net.play5d.game.bvn.fighter.ctrler
          if(Boolean(param2) && Boolean(param3))
          {
             EffectCtrl.I.doClashEffect(param3,param2,this._fighter.defenseType);
-         }
-         // P1 探针：弹开瞬间的状态快照（GameConfig.DIAG_CLASH_STUCK 才写）
-         if(GameConfig.DIAG_CLASH_STUCK)
-         {
-            try
-            {
-               Debugger.log("[CLASH-RECOIL] id=" + this._fighter.id + " st=" + this._fighter.actionState + " act=" + this._doingAction + " dh=" + this._action.isDefenseHiting + " hold=" + this._defenseHoldFrame + " hittable=" + this._fighter.isAllowBeHit + " dfl=" + this._isDefense + " dfs=" + this._action.isDefensing + " vx=" + this._fighter.getVecX() + " damp=" + this._fighter.getDampingX() + " dir=" + this._fighter.direct + " hp=" + Math.round(this._fighter.hp) + " qi=" + Math.round(this._fighter.qi));
-            }
-            catch(eRecoilLog:Error)
-            {
-            }
          }
       }
       
@@ -1188,10 +1165,6 @@ package net.play5d.game.bvn.fighter.ctrler
             this._justHurtResume = false;
          }
          this.renderBeHitGap();
-         if(GameConfig.DIAG_CLASH_STUCK)
-         {
-            this.renderStuckDiag();
-         }
          if(this._clashLinkFrame > 0)
          {
             --this._clashLinkFrame;
@@ -2472,110 +2445,8 @@ package net.play5d.game.bvn.fighter.ctrler
          {
             this._action.isDefenseHiting = false;
          }
-         else if(GameConfig.DIAG_CLASH_STUCK && this._holdLogTick++ % 30 == 0)
-         {
-            // P2 探针：硬直已归零但速度没归零 —— isDefenseHiting 会一直挂着（H1 判据）
-            try
-            {
-               Debugger.log("[STUCK-HOLD] id=" + this._fighter.id + " vx=" + this._fighter.getVecX() + " damp=" + this._fighter.getDampingX() + " st=" + this._fighter.actionState + " act=" + this._doingAction);
-            }
-            catch(eHoldLog:Error)
-            {
-            }
-         }
       }
 
-      /**
-       * 拼招卡死诊断（只在 GameConfig.DIAG_CLASH_STUCK 打开时执行）。
-       * P3：isDefenseHiting 连续 >40 拍 —— H1；
-       * P4：双方 actionState 都 = 20 连续 >60 拍 —— H2；
-       * P5：防御态进出 —— 判断防御是攻击中途被弹开转进去的，还是收招后自己防的。
-       * 节流：P3 每 30 拍、P4 每 60 拍各一行，正式包零影响。
-       */
-      private function renderStuckDiag() : void
-      {
-         var _loc1_:int = int(this._fighter.actionState);
-         if(_loc1_ == 20 && this._lastDiagState != 20)
-         {
-            try
-            {
-               Debugger.log("[GUARD-ENTER] id=" + this._fighter.id + " from=" + this._lastDiagState + " dh=" + this._action.isDefenseHiting + " act=" + this._doingAction);
-            }
-            catch(eGuardIn:Error)
-            {
-            }
-         }
-         else if(_loc1_ != 20 && this._lastDiagState == 20)
-         {
-            try
-            {
-               Debugger.log("[GUARD-EXIT] id=" + this._fighter.id + " to=" + _loc1_ + " guardTicks=" + this._guardStuckStreak);
-            }
-            catch(eGuardOut:Error)
-            {
-            }
-         }
-         this._lastDiagState = _loc1_;
-         if(this._action.isDefenseHiting)
-         {
-            ++this._defHitStreak;
-            if(this._defHitStreak > 40 && this._defHitStreak % 30 == 0)
-            {
-               try
-               {
-                  Debugger.log("[STUCK-DEFHIT] id=" + this._fighter.id + " n=" + this._defHitStreak + " st=" + _loc1_ + " act=" + this._doingAction + " vx=" + this._fighter.getVecX() + " damp=" + this._fighter.getDampingX() + " hittable=" + this._fighter.isAllowBeHit + " slots=" + this.slotFlags());
-               }
-               catch(eDefHitLog:Error)
-               {
-               }
-            }
-         }
-         else
-         {
-            this._defHitStreak = 0;
-         }
-         var _loc2_:* = null;
-         if(_loc1_ == 20)
-         {
-            _loc2_ = this._fighter.getCurrentTarget();
-            if(Boolean(_loc2_) && int(_loc2_.actionState) == 20)
-            {
-               ++this._guardStuckStreak;
-               if(this._guardStuckStreak >= 60 && this._guardStuckStreak % 60 == 0)
-               {
-                  try
-                  {
-                     Debugger.log("[STUCK-GUARD] A=" + this._fighter.id + " B=" + _loc2_.id + " n=" + this._guardStuckStreak + " dist=" + Math.round(Math.abs(this._fighter.x - _loc2_.x)) + " dh=" + this._action.isDefenseHiting + " act=" + this._doingAction);
-                  }
-                  catch(eGuardLog:Error)
-                  {
-                  }
-               }
-            }
-            else
-            {
-               this._guardStuckStreak = 0;
-            }
-         }
-         else
-         {
-            this._guardStuckStreak = 0;
-         }
-      }
-
-      /** 槽位快照：A=attack S=skill1 Z=zhao1 D=defense L=moveLeft R=moveRight，非空显示字母 */
-      private function slotFlags() : String
-      {
-         var _loc1_:String = "";
-         _loc1_ += Boolean(this._action.attack) ? "A" : "-";
-         _loc1_ += Boolean(this._action.skill1) ? "S" : "-";
-         _loc1_ += Boolean(this._action.zhao1) ? "Z" : "-";
-         _loc1_ += Boolean(this._action.defense) ? "D" : "-";
-         _loc1_ += Boolean(this._action.moveLeft) ? "L" : "-";
-         _loc1_ += Boolean(this._action.moveRight) ? "R" : "-";
-         return _loc1_;
-      }
-      
       private function renderCheckTargetHit() : void
       {
          var _loc1_:int = 0;

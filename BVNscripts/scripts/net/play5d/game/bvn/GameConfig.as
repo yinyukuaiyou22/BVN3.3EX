@@ -81,8 +81,9 @@ package net.play5d.game.bvn
       public static const CLASH_RECOIL_FRAMES:int = 6;
       public static const CLASH_RECOIL_SPEED:Number = 6;
       
-      /** 拼招卡死诊断开关（默认关，测试版临时为 true）：只在弹开/卡死事件写 [CLASH-RECOIL] / [STUCK-*] / [GUARD-*] 日志 */
-      public static var DIAG_CLASH_STUCK:Boolean = true;
+      /** 拼招「同时」定格时长（毫秒）：轻击 300 / 重击 400（2026-11-29 用户定） */
+      public static const CLASH_TIE_PAUSE_LIGHT:int = 300;
+      public static const CLASH_TIE_PAUSE_HEAVY:int = 400;
 
       public static const HURT_DAMPING_X:Number = 0.1;
       

@@ -487,6 +487,25 @@ package net.play5d.game.bvn.ctrl.game_ctrls
          {
             _loc4_.doClashRecoil(_loc5_,param1.rectBtoA,param1.hitB);
             _loc5_.doClashRecoil(_loc4_,param1.rectAtoB,param1.hitA);
+            // 2026-11-29 用户定：势均力敌（四级全平）时定格 + 闪光 + 镜头拉近，轻击 300ms / 重击 400ms。
+            // 定格复用引擎现成的 EffectCtrl.freeze（内部 GameCtrl.pause 无参 = 只停渲染，不弹暂停菜单）。
+            var _loc6_:int = HitType.isHeavy(param1.hitA.hitType) ? GameConfig.CLASH_TIE_PAUSE_HEAVY : GameConfig.CLASH_TIE_PAUSE_LIGHT;
+            EffectCtrl.I.shine(16777215,0.35);
+            if(Boolean(GameCtrl.I.gameState))
+            {
+               GameCtrl.I.gameState.cameraFocusClash(_loc4_.getDisplay(),_loc5_.getDisplay());
+            }
+            EffectCtrl.I.setOnFreezeOver(this.resumeClashCamera);
+            EffectCtrl.I.freeze(_loc6_);
+         }
+      }
+
+      /** 定格结束时收回拼招镜头（EffectCtrl 在 freeze 归零时回调）。 */
+      private function resumeClashCamera() : void
+      {
+         if(Boolean(GameCtrl.I.gameState))
+         {
+            GameCtrl.I.gameState.cameraResume();
          }
       }
       

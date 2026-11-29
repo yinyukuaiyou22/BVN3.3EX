@@ -387,6 +387,31 @@ package net.play5d.game.bvn.state
       }
       
       /**
+       * 拼招「同时」的短暂特写：镜头对准双方并拉近（2026-11-29）。
+       * owner 用 ENGINE —— GameCameraFocusWatch 不接管，由调用方在定格结束时 cameraResume()。
+       */
+      public function cameraFocusClash(param1:DisplayObject, param2:DisplayObject) : void
+      {
+         var _loc3_:int = GameConfig.CAMERA_TWEEN_SPD / GameConfig.SPEED_PLUS_DEFAULT;
+         if(!this.camera)
+         {
+            return;
+         }
+         var _loc4_:Array = [];
+         if(Boolean(param1))
+         {
+            _loc4_.push(param1);
+         }
+         if(Boolean(param2))
+         {
+            _loc4_.push(param2);
+         }
+         this.camera.focus(_loc4_,false,GameCamera.FOCUS_OWNER_ENGINE);
+         this.camera.setZoom(2.8);
+         this.camera.tweenSpd = _loc3_;
+      }
+
+      /**
        * 更新聚焦对象（3.9 官方 GameStage.updateCameraFocus）。
        * 换人 / 增员后调用：把 _cameraFocus 整个换掉并把倍率拉回 2。
        */
