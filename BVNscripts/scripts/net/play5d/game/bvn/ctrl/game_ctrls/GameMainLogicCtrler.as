@@ -485,12 +485,13 @@ package net.play5d.game.bvn.ctrl.game_ctrls
          }
          else
          {
-            _loc4_.doClashRecoil(_loc5_,param1.rectBtoA,param1.hitB);
-            _loc5_.doClashRecoil(_loc4_,param1.rectAtoB,param1.hitA);
-            // 2026-11-29 用户定：势均力敌（四级全平）时定格，轻击 300ms / 重击 400ms。
-            // 定格复用引擎现成的 EffectCtrl.freeze（内部 GameCtrl.pause 无参 = 只停渲染，不弹暂停菜单）。
-            // 用户同日修正：闪光只在重击；镜头只在「重击 + 击倒」时拉近（缩放到 3），其余不动镜头。
+            // 2026-11-29 用户定：势均力敌（四级全平）时定格，轻击 300ms / 重击 400ms；
+            // 弹开距离轻击不变、重击 ×2（由 doClashRecoil 的 param4 选速度）。
             var _loc7_:Boolean = HitType.isHeavy(param1.hitA.hitType);
+            _loc4_.doClashRecoil(_loc5_,param1.rectBtoA,param1.hitB,_loc7_);
+            _loc5_.doClashRecoil(_loc4_,param1.rectAtoB,param1.hitA,_loc7_);
+            // 定格复用引擎现成的 EffectCtrl.freeze（内部 GameCtrl.pause 无参 = 只停渲染，不弹暂停菜单）。
+            // 闪光只在重击；镜头只在「重击 + 击倒」时拉近（缩放到 5），其余不动镜头。
             var _loc6_:int = _loc7_ ? GameConfig.CLASH_TIE_PAUSE_HEAVY : GameConfig.CLASH_TIE_PAUSE_LIGHT;
             if(_loc7_)
             {

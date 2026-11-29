@@ -409,9 +409,11 @@ package net.play5d.game.bvn.fighter.ctrler
       /**
        * 拼招同时出：双方弹开。不扣血、不扣气、不给纽带，只后退 + 短暂判定压制（见 §6.7）。
        */
-      public function doClashRecoil(param1:FighterMain, param2:Rectangle, param3:HitVO) : void
+      public function doClashRecoil(param1:FighterMain, param2:Rectangle, param3:HitVO, param4:Boolean = false) : void
       {
          var _loc4_:Number = Boolean(param1) && param1.x < this._fighter.x ? 1 : -1;
+         // 2026-11-29 用户定：轻击位距离不变，重击位距离 ×2（同阻尼下速度取 √2 倍）。
+         var _loc5_:Number = param4 ? GameConfig.CLASH_RECOIL_SPEED_HEAVY : GameConfig.CLASH_RECOIL_SPEED;
          // 打平：双方各吃对方这一下的伤害，但钳到至少剩 1 血 —— 拼招不致命（2026-11-27 用户定）。
          this.applyClashTieDamage(param3);
          // 2026-11-29：不再借 isDefenseHiting —— render() 见它会调 renderDefense(false,true)，
@@ -421,7 +423,7 @@ package net.play5d.game.bvn.fighter.ctrler
          this._clashRecoilFrame = GameConfig.CLASH_RECOIL_FRAMES;
          this._beHitGap = GameConfig.CLASH_RECOIL_FRAMES;
          this._fighter.isAllowBeHit = false;
-         this._fighter.setVelocity(_loc4_ * GameConfig.CLASH_RECOIL_SPEED,0);
+         this._fighter.setVelocity(_loc4_ * _loc5_,0);
          this._fighter.setDamping(1,0);
          this._fighter.lockClashGuard(GameConfig.CLASH_RECOIL_FRAMES);
          if(Boolean(param2) && Boolean(param3))

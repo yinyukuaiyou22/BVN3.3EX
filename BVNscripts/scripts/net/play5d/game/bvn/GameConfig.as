@@ -80,6 +80,8 @@ package net.play5d.game.bvn
       /** 同时出弹开 */
       public static const CLASH_RECOIL_FRAMES:int = 6;
       public static const CLASH_RECOIL_SPEED:Number = 6;
+      /** 重击弹开速度：同阻尼下距离 ∝ v²，取 √2 倍即距离翻倍（2026-11-29 用户定） */
+      public static const CLASH_RECOIL_SPEED_HEAVY:Number = 8.4853;
       
       /** 拼招「同时」定格时长（毫秒）：轻击 300 / 重击 400（2026-11-29 用户定） */
       public static const CLASH_TIE_PAUSE_LIGHT:int = 300;
