@@ -450,7 +450,12 @@ package net.play5d.game.bvn.ctrl.game_ctrls
          return null;
       }
       
-      /** 该精灵（或其攻击体主人）本帧是否已经参与过拼招裁决：每角色每帧最多一次。 */
+      /**
+       * 该精灵（或其攻击体主人）是否刚参与过拼招裁决。
+       * 2026-11-29：原来只挡「同一帧」，实测同一次对撞会连着 5 帧重复判「同时」——
+       * 每帧重放冻结/弹开/镜头，导致定格与镜头被反复重置（表现为「只生效一次」）。
+       * 改成毫秒窗口去抖：窗口内直接不算拼招。
+       */
       private function isClashClaimed(param1:IGameSprite) : Boolean
       {
          var _loc2_:FighterMain = param1 as FighterMain;
@@ -458,7 +463,16 @@ package net.play5d.game.bvn.ctrl.game_ctrls
          {
             _loc2_ = (param1 as FighterAttacker).getOwner() as FighterMain;
          }
-         return _loc2_ != null && _loc2_.clashResolvedFrame == GameCtrl.I.renderFrame;
+         if(_loc2_ == null || _loc2_.clashResolvedFrame < 0)
+         {
+            return false;
+         }
+         var _loc3_:int = Math.ceil(GameConfig.CLASH_DEBOUNCE_MS / 1000 * GameConfig.FPS_GAME);
+         if(_loc3_ < 1)
+         {
+            _loc3_ = 1;
+         }
+         return GameCtrl.I.renderFrame - _loc2_.clashResolvedFrame < _loc3_;
       }
       
       /** 应用裁决：赢家拿纽带窗口，输家吃打防；同时出双方弹开。不调用 beHit。 */

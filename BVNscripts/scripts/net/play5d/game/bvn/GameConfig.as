@@ -83,6 +83,8 @@ package net.play5d.game.bvn
       /** 重击弹开速度：同阻尼下距离 ∝ v²，取 √2 倍即距离翻倍（2026-11-29 用户定） */
       public static const CLASH_RECOIL_SPEED_HEAVY:Number = 8.4853;
       
+      /** 同一对角色两次拼招裁决之间的去抖窗口（毫秒）：防止同一次对撞连续帧重复应用 */
+      public static const CLASH_DEBOUNCE_MS:int = 200;
       /** 拼招「同时」定格时长（毫秒）：轻击 300 / 重击 400（2026-11-29 用户定） */
       public static const CLASH_TIE_PAUSE_LIGHT:int = 300;
       public static const CLASH_TIE_PAUSE_HEAVY:int = 400;
