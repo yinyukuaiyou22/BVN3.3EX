@@ -487,15 +487,20 @@ package net.play5d.game.bvn.ctrl.game_ctrls
          {
             _loc4_.doClashRecoil(_loc5_,param1.rectBtoA,param1.hitB);
             _loc5_.doClashRecoil(_loc4_,param1.rectAtoB,param1.hitA);
-            // 2026-11-29 用户定：势均力敌（四级全平）时定格 + 闪光 + 镜头拉近，轻击 300ms / 重击 400ms。
+            // 2026-11-29 用户定：势均力敌（四级全平）时定格，轻击 300ms / 重击 400ms。
             // 定格复用引擎现成的 EffectCtrl.freeze（内部 GameCtrl.pause 无参 = 只停渲染，不弹暂停菜单）。
-            var _loc6_:int = HitType.isHeavy(param1.hitA.hitType) ? GameConfig.CLASH_TIE_PAUSE_HEAVY : GameConfig.CLASH_TIE_PAUSE_LIGHT;
-            EffectCtrl.I.shine(16777215,0.35);
-            if(Boolean(GameCtrl.I.gameState))
+            // 用户同日修正：闪光只在重击；镜头只在「重击 + 击倒」时拉近（缩放到 3），其余不动镜头。
+            var _loc7_:Boolean = HitType.isHeavy(param1.hitA.hitType);
+            var _loc6_:int = _loc7_ ? GameConfig.CLASH_TIE_PAUSE_HEAVY : GameConfig.CLASH_TIE_PAUSE_LIGHT;
+            if(_loc7_)
+            {
+               EffectCtrl.I.shine(16777215,0.35);
+            }
+            if(_loc7_ && param1.hitA.hurtType == 1 && Boolean(GameCtrl.I.gameState))
             {
                GameCtrl.I.gameState.cameraFocusClash(_loc4_.getDisplay(),_loc5_.getDisplay());
+               EffectCtrl.I.setOnFreezeOver(this.resumeClashCamera);
             }
-            EffectCtrl.I.setOnFreezeOver(this.resumeClashCamera);
             EffectCtrl.I.freeze(_loc6_);
          }
       }

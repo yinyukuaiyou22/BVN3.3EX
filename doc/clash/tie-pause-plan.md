@@ -10,7 +10,7 @@
 
 | 项 | 决定 |
 |---|---|
-| 观感 | 定格 + 闪光 + 镜头拉近（Q1 选 C） |
+| 观感 | 定格；重击才闪光；重击击倒才拉镜头（zoom 3）（Q1 选 C，2026-11-29 修正） |
 | 顺序 | 先定格，结束后再弹开（Q2 A） |
 | 轻重口径 | 只看 `HitType.isHeavy()`：重击类 400ms，其余 300ms（Q3 A） |
 | 触发范围 | 只在 `TIE`（四级全平），赢家分支不加定格（Q4 A） |
@@ -22,8 +22,8 @@
 |---|---|---|
 | 常量 | `GameConfig.CLASH_TIE_PAUSE_LIGHT=300` / `CLASH_TIE_PAUSE_HEAVY=400` | 毫秒；`freeze()` 内部按 `FPS_GAME` 折算帧 |
 | 定格 | `EffectCtrl.I.freeze(ms)` | 引擎现成 hitstop：`_freezeFrame = ms/1000*FPS_GAME` → `GameCtrl.pause()`（无参，只停渲染不弹菜单），`renderFreeze` 倒计时后 `resume` |
-| 闪光 | `EffectCtrl.I.shine(0xFFFFFF, 0.35)` | 与钢身命中同款全屏闪光 |
-| 镜头 | `GameState.cameraFocusClash(a,b)` | focus 双方 + `setZoom(2.8)`，owner 用 ENGINE（FocusWatch 不接管） |
+| 闪光 | `EffectCtrl.I.shine(0xFFFFFF, 0.35)` | **仅重击**触发；轻击不闪（2026-11-29 修正） |
+| 镜头 | `GameState.cameraFocusClash(a,b)` | **仅重击 + 击倒**触发；focus 双方 + `setZoom(3)`，owner 用 ENGINE（FocusWatch 不接管） |
 | 收镜 | `EffectCtrl.setOnFreezeOver(this.resumeClashCamera)` | freeze 归零回调里 `cameraResume()` |
 | 探针清理 | `FighterMcCtrler` / `GameConfig` | 删 `DIAG_CLASH_STUCK` 与 P1`P5（[CLASH-RECOIL]/[STUCK-*]/[GUARD-*]）及四个诊断字段 |
 

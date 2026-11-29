@@ -407,7 +407,7 @@ package net.play5d.game.bvn.state
             _loc4_.push(param2);
          }
          this.camera.focus(_loc4_,false,GameCamera.FOCUS_OWNER_ENGINE);
-         this.camera.setZoom(2.8);
+         this.camera.setZoom(3);
          this.camera.tweenSpd = _loc3_;
       }
 
