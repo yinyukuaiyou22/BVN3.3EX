@@ -102,6 +102,8 @@ APK **默认包的 assets 下只有** `config/` 的 7 个 XML + `effect.swf` + `
 | `min`（默认） | `bvn_min.apk` | `tools/Test/min_assets/assets/**`：2 角色 / 2 辅助 / 2 地图 / 12 BGM + 7 个最小 config（**全 ASCII 文件名**） | 打包后把 `assets` 改名为 `assets_full` |
 | `full` | `bvn.apk` | `assets/` 下的 `effect.swf`、`movelist.jpg`、`sounds`、`font`、以及 `config/` 的 7 个 XML | 不动 |
 
+> **`assets_slim` 不能直接内嵌进 APK**（2026-11-29 实测）：ADT 拒绝非 ASCII 资源名，报 `Asset file or directory name contains invalid characters`（本次撞在 `Linked Horizon - 紅蓮の弓矢 … .mp3`），而 slim 包里角色/BGM/目录大量中文名。要把资源塞进 APK 只有两条路：① 走 `min` 模式（`build_min_assets.py` 抽条目 + 全 ASCII 校验）；② 自建「ASCII 重命名 + 同步改 config url」的打包流程。日常给 MuMu 的精简包走 `tar` → `adb push` → 设备端 `tar -xf` 解到外置目录即可（中文名直接 push 会截断）。
+
 两个硬约束（都是 2026-10-11 实测踩出来的）：
 
 1. **`assets/config/` 必须逐文件列举，不能整目录打包。** 该目录下有 `backup/trash_unused/`（1388 个文件、其中 540 个含中文名），整目录打包会让 ADT 以
