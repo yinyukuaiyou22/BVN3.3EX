@@ -804,12 +804,12 @@ import net.play5d.game.bvn.Debugger;
          }
       }
       
-      public function doClashRecoil(param1:FighterMain, param2:Rectangle, param3:HitVO) : void
+      public function doClashRecoil(param1:FighterMain, param2:Rectangle, param3:HitVO, param4:Boolean = false) : void
       {
          var _loc4_:FighterMcCtrler = this.getMcCtrler();
          if(_loc4_ != null)
          {
-            _loc4_.doClashRecoil(param1,param2,param3);
+            _loc4_.doClashRecoil(param1,param2,param3,param4);
          }
       }
       
