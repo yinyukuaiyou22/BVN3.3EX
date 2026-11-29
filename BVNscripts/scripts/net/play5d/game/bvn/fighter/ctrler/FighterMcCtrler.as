@@ -63,6 +63,9 @@ package net.play5d.game.bvn.fighter.ctrler
       /** 拼招卡死诊断：P2 日志节流计数 */
       private var _holdLogTick:int = 0;
 
+      /** 拼招弹开窗口（30Hz 拍）：只封输入、不接管动画，归零时强制收招（2026-11-29） */
+      private var _clashRecoilFrame:int = 0;
+
       private var _isTouchFloor:Boolean = true;
       
       private var _isDefense:Boolean;
@@ -324,6 +327,7 @@ package net.play5d.game.bvn.fighter.ctrler
       public function clearClashLink() : void
       {
          this._clashLinkFrame = 0;
+         this._clashRecoilFrame = 0;
       }
       
       /** 只开放技能槽，不动移动/跳跃/防御/瞬步/万解/摔技；缺帧由各 setXxx 的 checkFrame 静默跳过。 */
@@ -422,12 +426,15 @@ package net.play5d.game.bvn.fighter.ctrler
          var _loc4_:Number = Boolean(param1) && param1.x < this._fighter.x ? 1 : -1;
          // 打平：双方各吃对方这一下的伤害，但钳到至少剩 1 血 —— 拼招不致命（2026-11-27 用户定）。
          this.applyClashTieDamage(param3);
-         this._action.isDefenseHiting = true;
-         this._defenseHoldFrame = GameConfig.CLASH_RECOIL_FRAMES;
+         // 2026-11-29：不再借 isDefenseHiting —— render() 见它会调 renderDefense(false,true)，
+         // 方向不符时 setDefenseAction 会把 MC 切到「防御」循环，而 _doingAction/actionState
+         // 仍是原招式，永远等不到 idle() ⇒ 永久卡在防御姿态（日志实证 st=11 act=招1 dh=true）。
+         // 改成独立弹开窗口：只封输入、不动动画，计时结束统一收招。
+         this._clashRecoilFrame = GameConfig.CLASH_RECOIL_FRAMES;
          this._beHitGap = GameConfig.CLASH_RECOIL_FRAMES;
          this._fighter.isAllowBeHit = false;
          this._fighter.setVelocity(_loc4_ * GameConfig.CLASH_RECOIL_SPEED,0);
-         this._fighter.setDamping(0.1,0);
+         this._fighter.setDamping(1,0);
          this._fighter.lockClashGuard(GameConfig.CLASH_RECOIL_FRAMES);
          if(Boolean(param2) && Boolean(param3))
          {
@@ -938,6 +945,11 @@ package net.play5d.game.bvn.fighter.ctrler
             this.renderHurt();
             return;
          }
+         // 拼招弹开窗口：只封输入，不接管动画/状态；窗口结束由 renderAnimate 收招。
+         if(this._clashRecoilFrame > 0)
+         {
+            return;
+         }
          if(this._action.isDefenseHiting)
          {
             this.renderDefense(false,true);
@@ -1183,6 +1195,15 @@ package net.play5d.game.bvn.fighter.ctrler
          if(this._clashLinkFrame > 0)
          {
             --this._clashLinkFrame;
+         }
+         // 拼招弹开窗口：归零时强制收招，避免动作/状态悬空（2026-11-29）
+         if(this._clashRecoilFrame > 0)
+         {
+            --this._clashRecoilFrame;
+            if(this._clashRecoilFrame == 0 && !this._action.isHurting && Boolean(this._fighter.isAlive))
+            {
+               this.idle();
+            }
          }
          if(Boolean(this._mc))
          {
