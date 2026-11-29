@@ -55,6 +55,12 @@ package net.play5d.game.bvn.state
        */
       private var _cameraDefaultZoom:Number = 2;
       
+      /** 拼招定格镜头的保持帧数（30Hz 拍）；归零时收镜（2026-11-29） */
+      private var _clashCamHold:int = 0;
+
+      /** 拼招定格前 autoZoom 的原值；定格期间关掉自动夹取，收镜时还原 */
+      private var _clashAutoZoomPrev:Boolean = true;
+
       public var gameUI:GameUI;
       
       public function GameState()
@@ -406,9 +412,33 @@ package net.play5d.game.bvn.state
          {
             _loc4_.push(param2);
          }
+         // autoZoom 每帧按包围盒重算并夹到 [autoZoomMin, autoZoomMax]（默认 2.5），
+         // 不关掉的话 setZoom(3) 下一帧就被压回去 —— 这是「有设定但看不出缩放」的原因。
+         if(this._clashCamHold <= 0)
+         {
+            this._clashAutoZoomPrev = this.camera.autoZoom;
+         }
+         this.camera.autoZoom = false;
          this.camera.focus(_loc4_,false,GameCamera.FOCUS_OWNER_ENGINE);
          this.camera.setZoom(3);
          this.camera.tweenSpd = _loc3_;
+      }
+
+      /** 拼招定格镜头的保持帧数：到点后由 render() 收镜（30Hz 拍，15 拍≈0.5s）。 */
+      public function holdClashCamera(param1:int) : void
+      {
+         this._clashCamHold = param1;
+      }
+
+      /** 拼招定格镜头结束：还原 autoZoom 并收回双方镜头。 */
+      public function cameraResumeFromClash() : void
+      {
+         if(this.camera)
+         {
+            this.camera.autoZoom = this._clashAutoZoomPrev;
+         }
+         this._clashCamHold = 0;
+         this.cameraResume();
       }
 
       /**
@@ -564,6 +594,14 @@ package net.play5d.game.bvn.state
       public function render() : void
       {
          var _loc1_:Rectangle = null;
+         if(this._clashCamHold > 0)
+         {
+            --this._clashCamHold;
+            if(this._clashCamHold <= 0)
+            {
+               this.cameraResumeFromClash();
+            }
+         }
          // 镜头看门狗必须先于 camera.render()：撤销动作改的是 focus 数组，同一帧就能生效
          if(Boolean(this._cameraFocusWatch))
          {

@@ -23,8 +23,8 @@
 | 常量 | `GameConfig.CLASH_TIE_PAUSE_LIGHT=300` / `CLASH_TIE_PAUSE_HEAVY=400` | 毫秒；`freeze()` 内部按 `FPS_GAME` 折算帧 |
 | 定格 | `EffectCtrl.I.freeze(ms)` | 引擎现成 hitstop：`_freezeFrame = ms/1000*FPS_GAME` → `GameCtrl.pause()`（无参，只停渲染不弹菜单），`renderFreeze` 倒计时后 `resume` |
 | 闪光 | `EffectCtrl.I.shine(0xFFFFFF, 0.35)` | **仅重击**触发；轻击不闪（2026-11-29 修正） |
-| 镜头 | `GameState.cameraFocusClash(a,b)` | **仅重击 + 击倒**触发；focus 双方 + `setZoom(3)`，owner 用 ENGINE（FocusWatch 不接管） |
-| 收镜 | `EffectCtrl.setOnFreezeOver(this.resumeClashCamera)` | freeze 归零回调里 `cameraResume()` |
+| 镜头 | `GameState.cameraFocusClash(a,b)` | **仅重击 + 击倒**触发；focus 双方 + `setZoom(3)`，owner 用 ENGINE（FocusWatch 不接管）。**必须临时关 autoZoom**——它每帧按包围盒重算并夹到 autoZoomMax(2.5)，不关的话 3 倍下一帧就被压回 |
+| 收镜 | `GameState.holdClashCamera(15)` + `render()` 计时 | 定格期间世界暂停、镜头不渲染，焦距要恢复后才看得见；保持 15 拍（≈0.5s）后 `cameraResumeFromClash()` 还原 autoZoom 并收镜 |
 | 探针清理 | `FighterMcCtrler` / `GameConfig` | 删 `DIAG_CLASH_STUCK` 与 P1`P5（[CLASH-RECOIL]/[STUCK-*]/[GUARD-*]）及四个诊断字段 |
 
 调用点：`GameMainLogicCtrler.applyClash()` 的 `TIE` 分支——先 `doClashRecoil`（设速度/判定压制），再闪光、镜头、注册回调、`freeze`。

@@ -499,20 +499,13 @@ package net.play5d.game.bvn.ctrl.game_ctrls
             if(_loc7_ && param1.hitA.hurtType == 1 && Boolean(GameCtrl.I.gameState))
             {
                GameCtrl.I.gameState.cameraFocusClash(_loc4_.getDisplay(),_loc5_.getDisplay());
-               EffectCtrl.I.setOnFreezeOver(this.resumeClashCamera);
+               // 定格期间世界暂停、镜头不渲染，焦距要等恢复后才生效：保持 15 拍（≈0.5s）再收镜。
+               GameCtrl.I.gameState.holdClashCamera(15);
             }
             EffectCtrl.I.freeze(_loc6_);
          }
       }
 
-      /** 定格结束时收回拼招镜头（EffectCtrl 在 freeze 归零时回调）。 */
-      private function resumeClashCamera() : void
-      {
-         if(Boolean(GameCtrl.I.gameState))
-         {
-            GameCtrl.I.gameState.cameraResume();
-         }
-      }
       
       public function renderPause() : void
       {
