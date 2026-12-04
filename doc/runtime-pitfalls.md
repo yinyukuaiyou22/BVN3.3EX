@@ -701,6 +701,7 @@ return this._justRenderAnimateTargets.length < 1;   // 从没登记过 → 也�
 
 | 日期 | 结论 | 指向 |
 |---|---|---|
+| 2026-12-04 | V2.0.5 转正式版：主菜单角标去掉「测试版」后缀，`MenuState._versionTxt` 直接取 `MainGame.VERSION`；版本号常量与 `URL.MARK` 不变 | `doc/release-branding.md` |
 | 2026-11-29 | 拼招「同时」加定格：`HitType.isHeavy` 定 300/400ms，`EffectCtrl.freeze` + `shine` + `GameState.cameraFocusClash` 拉近镜头，freeze 归零回调收镜；同时删掉 `DIAG_CLASH_STUCK` 与 P1`P5 探针 | `doc/clash/tie-pause-plan.md` |
 | 2026-11-29 | 打包链路两坑：① `pack_only.bat` 的文件白名单漏了 `icons`，ADT 报 `Icon icons/icon_*.png is missing from package`（已补）；② 补上后撞 build-tools 36 的 R8 报 `Unsupported usage of main-dex list`，必须用 build-tools 33 打包（本次用 junction shim `E:\tmp\air-sdk33`）；`debug_mob.bat` 有 icons 但同样受 build-tools 版本影响 | `doc/clash/recoil-stuck-plan.md` §13 |
 | 2026-11-28 | HELL/CRAZY **随机纽带连招退化成复读**：`updateLinkAI` 的冷却只写在「掷中但没被 `doAction` 消费」的分支里，成功路径反而把 `_linkCooldown` 清 0 且不 `return` ⇒ 每个站立帧都能重掷，CRAZY 的 10/10 变成**每帧必接一招**；order 999 又把 move/jump/defense 全顶掉，于是 AI 站着连发同一招、对着倒地的人也照掷。修法：接招成功后进入 `_linkGap`(40 拍，AI 逻辑 30Hz ≈1.33s) 间隔、目标不可命中或击飞/倒地/死亡不掷、池里还有别的候选时不连续复读同一招 | `doc/crazy-ai/crazy-ai.md` §10.8 |
