@@ -1,7 +1,9 @@
 package net.play5d.game.bvn.ui.fight
 {
    import flash.display.DisplayObject;
+   import flash.text.TextField;
    import net.play5d.game.bvn.fighter.FighterMain;
+   import net.play5d.game.bvn.ui.UIUtils;
    
    public class EnergyBar
    {
@@ -24,6 +26,14 @@ package net.play5d.game.bvn.ui.fight
          this._ui = param1;
          this._bar = new InsBar(this._ui.barmc.bar);
          this._txt = new InsTxt(this._ui.txtmc);
+         var _lab:TextField = this._ui ? this._ui.naiLabel as TextField : null;
+         if(_lab)
+         {
+            UIUtils.formatText(_lab,{"size":11,"color":15261912,"align":"center"});
+            _lab.text = "耐";
+            _lab.selectable = false;
+            _lab.mouseEnabled = false;
+         }
       }
       
       public function get ui() : DisplayObject
@@ -48,6 +58,12 @@ package net.play5d.game.bvn.ui.fight
       public function setDirect(param1:int) : void
       {
          this._txt.setDirect(param1);
+         var _loc2_:TextField = this._ui ? this._ui.naiLabel as TextField : null;
+         if(_loc2_)
+         {
+            _loc2_.scaleX = param1 > 0 ? 1 : -1;
+            _loc2_.x = param1 > 0 ? 0 : 20;
+         }
       }
       
       public function render() : void

@@ -1,6 +1,7 @@
 package net.play5d.game.bvn.ui.fight
 {
    import flash.display.DisplayObject;
+   import flash.geom.Point;
    import net.play5d.game.bvn.ctrl.*;
    import net.play5d.game.bvn.data.FighterVO;
    
@@ -17,6 +18,11 @@ package net.play5d.game.bvn.ui.fight
       
       public function setData(param1:FighterVO) : void
       {
+         // 宝丽来改版后 元件 35 只保留主头像格，face2/face3 可能不存在（多人模式脸位在 B7 处理）
+         if(!this._ui)
+         {
+            return;
+         }
          if(!param1)
          {
             this._ui.visible = false;
