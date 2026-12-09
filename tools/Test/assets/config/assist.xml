@@ -311,6 +311,11 @@
 		<face url="assets/face/其他/嘉然.png" big_url="assets/face/其他/嘉然.png" />
 	</fighter>
 
+	<fighter id="茵蒂克丝" name="茵蒂克丝（Index）" comic_type="0">
+		<file url="assets/fighter/fz/茵蒂克丝.swf" />
+		<face url="assets/face/其他/茵蒂克丝.png" big_url="assets/face/其他/茵蒂克丝_b.png" />
+	</fighter>
+
 	<fighter id="random" name="随机人物" comic_type="-1">
 		<face url="assets/face/其他/random.png" />
 	</fighter>
@@ -323,4 +328,257 @@
 		<face url="assets/face/火影/random_naruto.png" />
 	</fighter>
 
+	<fighter id="energy" name="解术·复" comic_type="0">
+		<file url="assets/fighter/fz/energy.swf" />
+		<face url="assets/face/energy.jpg" big_url="assets/face/energy2.jpg" />
+	</fighter>
+
+	<fighter id="fsz" name="风遁·风杀阵" comic_type="1">
+		<file url="assets/fighter/fz/辅助风杀阵.swf" />
+		<face url="assets/face/风杀阵.png" big_url="assets/face/风杀阵_b.png" />
+	</fighter>
+
+	<fighter id="愤怒人偶" name="愤怒人偶" comic_type="1">
+		<file url="assets/fighter/fz/愤怒人偶.swf" />
+		<face url="assets/face/愤怒人偶.jpg" big_url="assets/face/愤怒人偶.jpg" />
+	</fighter>
+
+	<fighter id="sanosuke" name="忍体术·反" comic_type="0">
+		<file url="assets/fighter/fz/rtsf.swf" />
+		<face url="assets/face/rtsf.jpg" big_url="assets/face/rtsf2.jpg" />
+	</fighter>
+
+	<fighter id="bdbx" name="冰遁·爆雪" comic_type="0">
+		<file url="assets/fighter/fz/bdbx.swf" />
+		<face url="assets/face/bdbx.jpg" big_url="assets/face/bdbx2.png" />
+	</fighter>
+
+	<fighter id="qc" name="木遁·扦插" comic_type="1">
+		<file url="assets/fighter/fz/qc.swf" />
+		<face url="assets/face/扦插.png" big_url="assets/face/扦插_b.png" />
+	</fighter>
+
+	<fighter id="熊猫" name="通灵兽·熊猫" comic_type="1">
+		<file url="assets/fighter/fz/熊猫辅助.swf" />
+		<face url="assets/face/熊猫辅助.png" big_url="assets/face/熊猫辅助_b.png" />
+	</fighter>
+
+	<fighter id="蜃" name="通灵兽·蜃" comic_type="1">
+		<file url="assets/fighter/fz/辅助蜃.swf" />
+		<face url="assets/face/辅助蜃.png" big_url="assets/face/辅助蜃_b.png" />
+	</fighter>
+
+	<fighter id="蛞蝓" name="通灵兽·蛞蝓" comic_type="1">
+		<file url="assets/fighter/fz/辅助蛞蝓.swf" />
+		<face url="assets/face/辅助蛞蝓.png" big_url="assets/face/辅助蛞蝓_b.png" />
+	</fighter>
+
+	<fighter id="sd" name="水遁·水盾" comic_type="1">
+		<file url="assets/fighter/fz/水盾.swf" />
+		<face url="assets/face/水盾.png" big_url="assets/face/水盾_b.png" />
+	</fighter>
+
+	<fighter id="ldj" name="雷遁·雷电击" comic_type="1">
+		<file url="assets/fighter/fz/雷电击.swf" />
+		<face url="assets/face/雷电击.png" big_url="assets/face/雷电击_b.png" />
+	</fighter>
+
+	<fighter id="hhs" name="火遁·豪火矢" comic_type="1">
+		<file url="assets/fighter/fz/火柱.swf" />
+		<face url="assets/face/火柱.png" big_url="assets/face/火柱_b.png" />
+	</fighter>
+
+	<fighter id="qx" name="风遁·气旋" comic_type="1">
+		<file url="assets/fighter/fz/气旋.swf" />
+		<face url="assets/face/气旋.png" big_url="assets/face/气旋_b.png" />
+	</fighter>
+
+	<fighter id="ytl" name="因陀罗之矢" comic_type="1">
+		<file url="assets/fighter/fz/sasuke_xzz.swf" />
+		<face url="assets/face/ytlzs.png" big_url="assets/face/ytlzs_b.png" />
+	</fighter>
+
+	<fighter id="simenkai" name="夜凯" comic_type="1">
+		<file url="assets/fighter/fz/simenkai.swf" />
+		<face url="assets/face/simenkai.png" big_url="assets/face/simenkai_b.png" />
+	</fighter>
+
+	<fighter id="散" name="解术·散" comic_type="0">
+		<file url="assets/fighter/fz/beheading.swf" />
+		<face url="assets/face/beheading.png" big_url="assets/face/beheading_b.png" />
+	</fighter>
+
+	<fighter id="霸体" name="禁术·霸体" comic_type="0">
+		<file url="assets/fighter/fz/霸体神话改.swf" />
+		<face url="assets/face/bloodthirsty.png" big_url="assets/face/bloodthirsty_b.png" />
+	</fighter>
+
+	<fighter id="查克拉" name="密卷·查克拉" comic_type="0">
+		<file url="assets/fighter/fz/查克拉.swf" />
+		<face url="assets/face/silence.png" big_url="assets/face/silence_b.png" />
+	</fighter>
+
+	<fighter id="sztfy" name="封印术·四肢体封印" comic_type="0">
+		<file url="assets/fighter/fz/banAttack.swf" />
+		<face url="assets/face/banAttack.png" big_url="assets/face/banAttack_b.png" />
+	</fighter>
+
+	<fighter id="重开" name="败者食尘（重开）" comic_type="1">
+		<file url="assets/fighter/fz/败者食尘.swf" />
+		<face url="assets/face/败者食尘_1.png" big_url="assets/face/败者食尘_2.png" />
+	</fighter>
+
+	<fighter id="skj" name="时空间忍术" comic_type="0">
+		<file url="assets/fighter/fz/skjrs.swf" />
+		<face url="assets/face/sx.png" big_url="assets/face/sx_b.png" />
+	</fighter>
+
+	<fighter id="玖辛奈" name="玖辛奈·金钢封锁" comic_type="1">
+		<file url="assets/fighter/fz/玖辛奈辅助.swf" />
+		<face url="assets/face/玖辛奈.png" big_url="assets/face/shuimen_xc_b.png" />
+	</fighter>
+
+	<fighter id="卢本伟" name="卢本伟之枪" comic_type="1">
+		<file url="assets/fighter/fz/卢姥爷.swf" />
+		<face url="assets/face/卢姥爷.png" big_url="assets/face/卢姥爷_b.jpg" />
+   </fighter>
+
+	<fighter id="猿魔" name="通灵兽·猿魔" comic_type="1">
+		<file url="assets/fighter/fz/猿魔辅助.swf" />
+		<face url="assets/face/猿魔辅助.png" big_url="assets/face/猿魔辅助_b.png" />
+	</fighter>
+
+	<fighter id="忍龟" name="通灵兽·忍龟" comic_type="1">
+		<file url="assets/fighter/fz/忍龟辅助.swf" />
+		<face url="assets/face/忍龟辅助.png" big_url="assets/face/忍龟辅助_b.png" />
+	</fighter>
+
+	<fighter id="山椒鱼" name="通灵兽·山椒鱼" comic_type="1">
+		<file url="assets/fighter/fz/山椒鱼辅助.swf" />
+		<face url="assets/face/山椒鱼辅助.png" big_url="assets/face/山椒鱼辅助_b.png" />
+	</fighter>
+
+	<fighter id="mbys" name="梦比优斯奥特曼" comic_type="0">
+		<file url="assets/fighter/fz/mbys.swf" />
+		<face url="assets/face/mbys.png" big_url="assets/face/mbys2.png" />
+	</fighter>
+
+	<fighter id="lty" name="洛天依" comic_type="0">
+		<file url="assets/fighter/fz/洛天依.swf" />
+		<face url="assets/face/洛天依.png" big_url="assets/face/洛天依.png" />
+	</fighter>
+
+	<fighter id="迈特凯" name="迈特凯·双袭牙" comic_type="1">
+		<file url="assets/fighter/fz/迈特凯辅助.swf" />
+		<face url="assets/face/rzkaw.png" big_url="assets/face/rzk2.png" />
+	</fighter>
+
+	<fighter id="wxckl" name="密卷·无限查克拉" comic_type="1">
+		<file url="assets/fighter/fz/查克拉神话改.swf" />
+		<face url="assets/face/cklc.png" big_url="assets/face/cklc2.jpg" />
+	</fighter>
+
+	<fighter id="jwckl" name="波风水门·九尾查克拉" comic_type="0">
+		<file url="assets/fighter/fz/shuimen1.swf" />
+		<face url="assets/face/sidai_jw.png" big_url="assets/face/sidai_jw_b.png" />
+	</fighter>
+
+	<fighter id="dzt" name="法尼·瓦伦泰「召唤队友」" comic_type="0">
+		<file url="assets/fighter/fz/dazongt.swf" />
+		<face url="assets/face/dazongt.png" big_url="assets/face/dazongt2.png" />
+	</fighter>
+
+	<fighter id="yzfz" name="银色战车·镇魂曲「控制敌人」" comic_type="0">
+		<file url="assets/fighter/fz/yzfz.swf" />
+		<face url="assets/face/yzfz.png" big_url="assets/face/yzfz2.jpg" />
+	</fighter>
+
+	<fighter id="wyzs" name="水遁·雾影之术" comic_type="0">
+		<file url="assets/fighter/fz/神话改隐身.swf" />
+		<face url="assets/face/udongein.jpg" big_url="assets/face/udongein2.jpg" />
+	</fighter>
+
+	<fighter id="zlysg" name="自来也（十割）" comic_type="1"> 	
+		<file url="assets/fighter/fz/jiraiya2.swf" /> 		
+		<face url="assets/face/jiraiya.png" big_url="assets/face/jiraiya_b.png" />
+		 	</fighter>
+
+	<fighter id="托斯" name="托斯" comic_type="0">
+		<file url="assets/fighter/fz/ldtsz.swf" />
+		<face url="assets/face/shisui.png" big_url="assets/face/shisui_b.jpg" />
+	</fighter>
+
+	<fighter id="须佐" name="宇智波鼬·须佐能乎" comic_type="1">
+		<file url="assets/fighter/fz/须佐.swf" />
+		<face url="assets/face/itachihd.png" big_url="assets/face/itachihd_b.png" />
+	</fighter>
+
+	<fighter id="真数千手" name="木遁·真数千手" comic_type="0">
+		<file url="assets/fighter/fz/真数千手.swf" />
+		<face url="assets/face/真数千手1.jpg" big_url="assets/face/真数千手2.jpg" />
+	</fighter>
+
+	<fighter id="zz" name="宇智波佐助·天照" comic_type="1">
+		<file url="assets/fighter/fz/zz.swf" />
+		<face url="assets/face/sasuke_xx.png" big_url="assets/face/sasuke_xx_b.png" />
+	</fighter>
+
+	<fighter id="雷光剑化" name="密卷·雷光剑化" comic_type="0">
+		<file url="assets/fighter/fz/雷光剑化.swf" />
+		<face url="assets/face/雷光剑化1.png" big_url="assets/face/雷光剑化2.png" />
+	</fighter>
+
+	<fighter id="蛤蟆" name="通灵·蛤蟆仙人" comic_type="1">
+<file url="assets/fighter/fz/通灵·蛤蟆仙人.swf" />
+<face url="assets/face/通灵蛤蟆2.png" big_url="assets/face/通灵蛤蟆.png" />
+</fighter>
+
+	<fighter id="cow" name="通灵·公牛" comic_type="1">
+<file url="assets/fighter/fz/通灵·公牛.swf" />
+<face url="assets/face/公牛2.png" big_url="assets/face/公牛.png" />
+</fighter>
+
+	<fighter id="角都" name="角都·查克拉炮" comic_type="1">
+		<file url="assets/fighter/fz/角都辅助.swf" />
+		<face url="assets/face/jiaodu_yc.png" big_url="assets/face/jiaodu_yc_b.png" />
+	</fighter>
+
+	<fighter id="wxty" name="万象天引" comic_type="0">
+		<file url="assets/fighter/fz/吸.swf" />
+		<face url="assets/face/吸1.png" big_url="assets/face/吸1.png" />
+	</fighter>
+
+	<fighter id="ysqb" name="野兽前辈" comic_type="0">
+		<file url="assets/fighter/fz/恶臭.swf" />
+		<face url="assets/face/恶臭1.png" big_url="assets/face/恶臭2.png" />
+	</fighter>
+	<fighter id="乌鸦" name="通灵兽·乌鸦" comic_type="1">
+		<file url="assets/fighter/fz/乌鸦辅助.swf" />
+		<face url="assets/face/乌鸦辅助.png" big_url="assets/face/乌鸦辅助_b.png" />
+	</fighter>
+
+	<fighter id="bly" name="贝利亚奥特曼" comic_type="0">
+		<file url="assets/fighter/fz/bly.swf" />
+		<face url="assets/face/bly1.png" big_url="assets/face/bly2.png" />
+	</fighter>
+
+	<fighter id="sbrj" name="松本·乱菊" comic_type="0">
+		<file url="assets/fighter/fz/rangiku.swf" />
+		<face url="assets/face/rangiku.png" big_url="assets/face/rangiku_b.png" />
+	</fighter>
+
+	<fighter id="dyw" name="核弹·大伊万（慎用）" comic_type="1">
+		<file url="assets/fighter/fz/大伊万.swf" />
+		<face url="assets/face/大伊万.png" big_url="assets/face/大伊万_b.png" />
+	</fighter>
+
+	<fighter id="xjj" name="香蕉君" comic_type="0">
+		<file url="assets/fighter/fz/香蕉君.swf" />
+		<face url="assets/face/香蕉君1.png" big_url="assets/face/香蕉君2.png" />
+	</fighter>
+
+	<fighter id="滑稽" name="滑稽大帝" comic_type="1">
+		<file url="assets/fighter/fz/滑稽大帝.swf" />
+		<face url="assets/face/滑稽大帝1.png" big_url="assets/face/滑稽大帝2.png" />
+	</fighter>
 </assist_config>

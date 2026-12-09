@@ -4,852 +4,2167 @@
 		<img url="assets/map/random.png" />
 	</map>
 
-	<map id="现世傍晚" name="现世傍晚">
+<map id="现世傍晚" name="现世傍晚">
 		<file url="assets/map/现世傍晚.swf" />
 		<img url="assets/map/现世傍晚.png" />
-		<bgm url="assets/bgm/32.mp3"/>
+		<bgm url="assets/bgm/27.mp3"/>
 	</map>
 
-	<map id="颠倒流魂街" name="颠倒流魂街">
+<map id="颠倒流魂街" name="颠倒流魂街">
 		<file url="assets/map/颠倒流魂街.swf" />
 		<img url="assets/map/颠倒流魂街.png" />
 		<bgm url="assets/bgm/2.mp3"/>
 	</map>
 
-	<map id="红魔馆" name="红魔馆">
+<map id="红魔馆" name="红魔馆">
 		<file url="assets/map/红魔馆.swf" />
 		<img url="assets/map/红魔馆.png" />
 		<bgm url="assets/bgm/Luna Dial.mp3"/>
 	</map>
-	<map id="花果山" name="花果山">
+
+<map id="花果山" name="花果山">
 		<file url="assets/map/花果山.swf" />
 		<img url="assets/map/花果山.png" />
-		<bgm url="assets/bgm/2.mp3"/>
+		<bgm url="assets/bgm/乔鲁诺.mp3"/>
 	</map>
 
-
-	<map id="minghai" name="冥海">
+<map id="minghai" name="冥海">
 		<file url="assets/map/冥海.swf" />
 		<img url="assets/map/冥海.png" />
-		<bgm url="assets/bgm/16.mp3"/>
+		<bgm url="assets/bgm/BOSS1.mp3"/>
 	</map>
 
-	<map id="miku" name="初音未来">
+<map id="miku" name="初音未来">
 		<file url="assets/map/miku.swf" />
 		<img url="assets/map/miku.png" />
-		<bgm url="assets/bgm/21.mp3"/>
+		<bgm url="assets/bgm/BOSS2.mp3"/>
 	</map>
 
-	<map id="量子之海" name="量子之海">
+<map id="量子之海" name="量子之海">
 		<file url="assets/map/量子之海.swf" />
 		<img url="assets/map/量子之海.png" />
-		<bgm url="assets/bgm/31.mp3"/>
+		<bgm url="assets/bgm/BOSS3.mp3"/>
 	</map>
 
-	<map id="废旧街道" name="废旧街道">
+<map id="废旧街道" name="废旧街道">
 		<file url="assets/map/废旧街道.swf" />
 		<img url="assets/map/废旧街道.png" />
-		<bgm url="assets/bgm/32.mp3"/>
+		<bgm url="assets/bgm/DF.mp3"/>
 	</map>
 
-	<map id="zhuquejie" name="朱雀街">
+<map id="zhuquejie" name="朱雀街">
 		<file url="assets/map/zhuquejie.swf" />
 		<img url="assets/map/zhuquejie.png" />
 		<bgm url="assets/bgm/24.mp3"/>
 	</map>
 
-	<map id="jingyantin" name="静涎亭">
+<map id="jingyantin" name="静涎亭">
 		<file url="assets/map/jingyantin.swf" />
 		<img url="assets/map/jingyantin.png" />
-		<bgm url="assets/bgm/21.mp3"/>
+		<bgm url="assets/bgm/EXE3.mp3"/>
 	</map>
 
-	<map id="shuangji" name="双极">
+<map id="shuangji" name="双极">
 		<file url="assets/map/shuangji.swf" />
 		<img url="assets/map/shuangji.png" />
 		<bgm url="assets/bgm/23.mp3"/>
 	</map>
 
-	<map id="shihunjietongdao" name="尸魂界通道">
+<map id="shihunjietongdao" name="尸魂界通道">
 		<file url="assets/map/shihunjietongdao.swf" />
 		<img url="assets/map/shihunjietongdao.png" />
 		<bgm url="assets/bgm/20.mp3"/>
 	</map>
 
-	<map id="zoulang" name="十三番队">
+<map id="zoulang" name="十三番队">
 		<file url="assets/map/zoulang.swf" />
 		<img url="assets/map/zoulang.png" />
-		<bgm url="assets/bgm/32.mp3"/>
+		<bgm url="assets/bgm/EXE5.mp3"/>
 	</map>
 
-	<map id="muyecun" name="木叶村">
+<map id="muyecun" name="木叶村">
 		<file url="assets/map/muyecun.swf" />
 		<img url="assets/map/muyecun.png" />
 		<bgm url="assets/bgm/village.mp3"/>
 	</map>
 
-	<map id="wenquan" name="温泉">
+<map id="wenquan" name="温泉">
 		<file url="assets/map/wenquan.swf" />
 		<img url="assets/map/wenquan.png" />
 		<bgm url="assets/bgm/25.mp3"/>
 	</map>
 
-	<map id="pubu" name="火影瀑布">
+<map id="pubu" name="火影瀑布">
 		<file url="assets/map/pubu.swf" />
 		<img url="assets/map/pubu.png" />
 		<bgm url="assets/bgm/瀑布.mp3"/>
 	</map>
 
-	<map id="louding" name="楼顶">
+<map id="louding" name="楼顶">
 		<file url="assets/map/louding.swf" />
 		<img url="assets/map/louding.png" />
-		<bgm url="assets/bgm/城市.mp3"/>
+		<bgm url="assets/bgm/EXE.mp3"/>
 	</map>
 
-	<map id="yuzhibocun" name="宇智波村">
+<map id="yuzhibocun" name="宇智波村">
 		<file url="assets/map/yuzhibocun.swf" />
 		<img url="assets/map/yuzhibocun.png" />
 		<bgm url="assets/bgm/village.mp3"/>
 	</map>
 
-	<map id="senlin" name="森林">
+<map id="senlin" name="森林">
 		<file url="assets/map/senlin.swf" />
 		<img url="assets/map/senlin.png" />
 		<bgm url="assets/bgm/森林.mp3"/>
 	</map>
 
-	<map id="wuyingcun" name="水影村">
+<map id="wuyingcun" name="水影村">
 		<file url="assets/map/wuyingcun.swf" />
 		<img url="assets/map/wuyingcun.png" />
 		<bgm url="assets/bgm/30.mp3"/>
 	</map>
 
-	<map id="mugen" name="mugen大乱斗">
+<map id="mugen" name="mugen大乱斗">
 		<file url="assets/map/mugen.swf" />
 		<img url="assets/map/mugen.jpg" />
 		<bgm url="assets/bgm/信仰是为了虚幻之人.mp3"/>
 	</map>
 
-	<map id="xianshi_xi" name="现世_夕阳">
+<map id="xianshi_xi" name="现世_夕阳">
 		<file url="assets/map/xianshi_xi.swf" />
 		<img url="assets/map/xianshi_xi.png" />
 		<bgm url="assets/bgm/23.mp3"/>
 	</map>
 
-
-	<map id="zk" name="xzk空间">
+<map id="zk" name="xzk空间">
 		<file url="assets/map/xzk.swf" />
 		<img url="assets/map/xzk.jpg" />
 		<bgm url="assets/bgm/6.mp3"/>
 	</map>
 
-	<map id="练习场" name="练习场">
+<map id="练习场" name="练习场">
 		<file url="assets/map/练习场.swf" />
 		<img url="assets/map/练习场.jpg" />
-		<bgm url="assets/bgm/29.mp3"/>
+		<bgm url="assets/bgm/Flowering Night.mp3"/>
 	</map>
 
-	<map id="现世" name="现世">
+<map id="现世" name="现世">
 		<file url="assets/map/现世.swf" />
 		<img url="assets/map/现世.png" />
-		<bgm url="assets/bgm/22.mp3"/>
+		<bgm url="assets/bgm/Frisk.mp3"/>
 	</map>
 
-	<map id="流魂街" name="流魂街">
-		<file url="assets/map/流魂街.swf" />
-		<img url="assets/map/流魂街.jpg" />
-		<bgm url="assets/bgm/28.mp3"/>
-	</map>
-
-	<map id="静涎亭" name="静涎亭">
-		<file url="assets/map/静涎亭.swf" />
-		<img url="assets/map/静涎亭.jpg" />
-		<bgm url="assets/bgm/27.mp3"/>
-	</map>
-
-	<map id="双极" name="双极">
-		<file url="assets/map/双极.swf" />
-		<img url="assets/map/双极.jpg" />
-		<bgm url="assets/bgm/26.mp3"/>
-	</map>
-
-	<map id="尸魂界通道" name="尸魂界通道">
-		<file url="assets/map/尸魂界通道.swf" />
-		<img url="assets/map/尸魂界通道.jpg" />
-		<bgm url="assets/bgm/23.mp3"/>
-	</map>
-
-	<map id="斩魂刀冢" name="斩魂刀冢">
+<map id="斩魂刀冢" name="斩魂刀冢">
 		<file url="assets/map/斩魂刀冢.swf" />
 		<img url="assets/map/斩魂刀冢.jpg" />
-		<bgm url="assets/bgm/15.mp3"/>
+		<bgm url="assets/bgm/X.mp3"/>
 	</map>
 
-	<map id="十三番队" name="十三番队">
-		<file url="assets/map/十三番队.swf" />
-		<img url="assets/map/十三番队.jpg" />
-		<bgm url="assets/bgm/27.mp3"/>
-	</map>
-
-	<map id="内心白" name="内心世界 白">
+<map id="内心白" name="内心世界 白">
 		<file url="assets/map/内心白.swf" />
 		<img url="assets/map/内心白.jpg" />
 		<bgm url="assets/bgm/虚化.mp3"/>
 	</map>
 
-	<map id="木叶村" name="木叶村">
-		<file url="assets/map/木叶村.swf" />
-		<img url="assets/map/木叶村.jpg" />
-		<bgm url="assets/bgm/14.mp3"/>
-	</map>
-
-	<map id="温泉" name="温泉">
-		<file url="assets/map/温泉.swf" />
-		<img url="assets/map/温泉.jpg" />
-		<bgm url="assets/bgm/3.mp3"/>
-	</map>
-
-	<map id="瀑布" name="12瀑布">
-		<file url="assets/map/瀑布.swf" />
-		<img url="assets/map/瀑布.jpg" />
-		<bgm url="assets/bgm/瀑布.mp3"/>
-	</map>
-
-	<map id="楼顶" name="楼顶">
-		<file url="assets/map/楼顶.swf" />
-		<img url="assets/map/楼顶.jpg" />
-		<bgm url="assets/bgm/7.mp3"/>
-	</map>
-
-	<map id="宇智波村" name="宇智波村">
-		<file url="assets/map/宇智波村.swf" />
-		<img url="assets/map/宇智波村.jpg" />
-		<bgm url="assets/bgm/13.mp3"/>
-	</map>
-
-	<map id="雾影村" name="15雾影村">
-		<file url="assets/map/雾影村.swf" />
-		<img url="assets/map/雾影村.jpg" />
-		<bgm url="assets/bgm/2.mp3"/>
-	</map>
-
-	<map id="森林" name="森林">
-		<file url="assets/map/森林.swf" />
-		<img url="assets/map/森林.jpg" />
-		<bgm url="assets/bgm/森林.mp3"/>
-	</map>
-
-	<map id="树林" name="树林">
+<map id="树林" name="树林">
 		<file url="assets/map/树林.swf" />
 		<img url="assets/map/树林.jpg" />
-		<bgm url="assets/bgm/村子.mp3"/>
+		<bgm url="assets/bgm/Z.mp3"/>
 	</map>
 
-	<map id="沙漠" name="18沙漠">
+<map id="沙漠" name="18沙漠">
 		<file url="assets/map/沙漠.swf" />
 		<img url="assets/map/沙漠.jpg" />
 		<bgm url="assets/bgm/1.mp3"/>
 	</map>
 
-	<map id="海底" name="19海底">
+<map id="海底" name="19海底">
 		<file url="assets/map/海底.swf" />
 		<img url="assets/map/海底.jpg" />
-		<bgm url="assets/bgm/2.mp3"/>
+		<bgm url="assets/bgm/二乔.mp3"/>
 	</map>
 
-	<map id="现世夜晩" name="现世 夜晚">
+<map id="现世夜晩" name="现世 夜晚">
 		<file url="assets/map/现世夜晚.swf" />
 		<img url="assets/map/现世夜晚.png" />
-		<bgm url="assets/bgm/22.mp3"/>
+		<bgm url="assets/bgm/back.mp3"/>
 	</map>
 
-	<map id="内心" name="内心世界">
+<map id="内心" name="内心世界">
 		<file url="assets/map/内心.swf" />
 		<img url="assets/map/内心.jpg" />
-		<bgm url="assets/bgm/21.mp3"/>
+		<bgm url="assets/bgm/bleach.mp3"/>
 	</map>
 
-	<map id="歼景" name="千本樱·歼景">
+<map id="歼景" name="千本樱·歼景">
 		<file url="assets/map/歼景.swf" />
 		<img url="assets/map/歼景.jpg" />
-		<bgm url="assets/bgm/20.mp3"/>
+		<bgm url="assets/bgm/二段归刃.mp3"/>
 	</map>
 
-	<map id="虚夜宫" name="虚夜宫">
+<map id="虚夜宫" name="虚夜宫">
 		<file url="assets/map/虚夜宫.swf" />
 		<img url="assets/map/虚夜宫.jpg" />
-		<bgm url="assets/bgm/19.mp3"/>
+		<bgm url="assets/bgm/bleachboss.mp3"/>
 	</map>
 
-	<map id="荒芜之地" name="荒芜之地">
+<map id="荒芜之地" name="荒芜之地">
 		<file url="assets/map/荒芜之地.swf" />
 		<img url="assets/map/荒芜之地.jpg" />
 		<bgm url="assets/bgm/18.mp3"/>
 	</map>
 
-	<map id="决斗场" name="25决斗场">
+<map id="决斗场" name="25决斗场">
 		<file url="assets/map/决斗场.swf" />
 		<img url="assets/map/决斗场.jpg" />
 		<bgm url="assets/bgm/5.mp3"/>
 	</map>
 
-	<map id="木叶村1" name="木叶村">
+<map id="木叶村1" name="木叶村·火影岩">
 		<file url="assets/map/木叶村1.swf" />
-		<img url="assets/map/木叶村1.jpg" />
+		<img url="assets/map/木叶村1.png" />
 		<bgm url="assets/bgm/17.mp3"/>
 	</map>
 
-	<map id="木叶新春" name="27木叶村 新春">
+<map id="木叶新春" name="27木叶村 新春">
 		<file url="assets/map/木叶新春.swf" />
 		<img url="assets/map/木叶新春.png" />
-		<bgm url="assets/bgm/16.mp3"/>
+		<bgm url="assets/bgm/city.mp3"/>
 	</map>
 
-	<map id="忍校" name="28忍者学校">
+<map id="忍校" name="28忍者学校">
 		<file url="assets/map/忍校.swf" />
 		<img url="assets/map/忍校.jpg" />
-		<bgm url="assets/bgm/村子.mp3"/>
+		<bgm url="assets/bgm/coke.mp3"/>
 	</map>
 
-	<map id="鸣人桥" name="鸣人大桥">
-		<file url="assets/map/鸣人桥.swf" />
-		<img url="assets/map/鸣人桥.jpg" />
-		<bgm url="assets/bgm/9.mp3"/>
-	</map>
-
-	<map id="宇智波祖地" name="30宇智波祖地">
+<map id="宇智波祖地" name="30宇智波祖地">
 		<file url="assets/map/宇智波祖地.swf" />
 		<img url="assets/map/宇智波祖地.jpg" />
-		<bgm url="assets/bgm/1.mp3"/>
+		<bgm url="assets/bgm/五条悟.mp3"/>
 	</map>
 
-	<map id="九尾之乱" name="31九尾之乱">
+<map id="九尾之乱" name="31九尾之乱">
 		<file url="assets/map/九尾之乱.swf" />
 		<img url="assets/map/九尾之乱.jpg" />
-		<bgm url="assets/bgm/2.mp3"/>
+		<bgm url="assets/bgm/五档.mp3"/>
 	</map>
 
-	<map id="雨隐村" name="32雨隐村">
+<map id="雨隐村" name="32雨隐村">
 		<file url="assets/map/雨隐村.swf" />
 		<img url="assets/map/雨隐村.jpg" />
-		<bgm url="assets/bgm/26.mp3"/>
+		<bgm url="assets/bgm/continue.mp3"/>
 	</map>
 
-	<map id="忍界大战" name="33忍界大战">
+<map id="忍界大战" name="33忍界大战">
 		<file url="assets/map/忍界大战.swf" />
 		<img url="assets/map/忍界大战.jpg" />
 		<bgm url="assets/bgm/3.mp3"/>
 	</map>
 
-	<map id="沙漠1" name="沙漠">
+<map id="沙漠1" name="沙漠">
 		<file url="assets/map/沙漠1.swf" />
 		<img url="assets/map/沙漠1.jpg" />
 		<bgm url="assets/bgm/4.mp3"/>
 	</map>
 
-	<map id="木叶村崩坏" name="木叶村 崩坏">
+<map id="木叶村崩坏" name="木叶村 崩坏">
 		<file url="assets/map/木叶村崩坏.swf" />
 		<img url="assets/map/木叶村崩坏.jpg" />
-		<bgm url="assets/bgm/5.mp3"/>
+		<bgm url="assets/bgm/仗助.mp3"/>
 	</map>
 
-	<map id="瀑布1" name="瀑布">
+<map id="瀑布1" name="瀑布">
 		<file url="assets/map/瀑布1.swf" />
 		<img url="assets/map/瀑布1.jpg" />
-		<bgm url="assets/bgm/3.mp3"/>
+		<bgm url="assets/bgm/但丁.mp3"/>
 	</map>
 
-	<map id="树界降临" name="树界降临">
+<map id="树界降临" name="树界降临">
 		<file url="assets/map/树界降临.swf" />
 		<img url="assets/map/树界降临.jpg" />
-		<bgm url="assets/bgm/6.mp3"/>
+		<bgm url="assets/bgm/佐助.mp3"/>
 	</map>
 
-	<map id="神树" name="无限月读">
+<map id="神树" name="无限月读">
 		<file url="assets/map/神树.swf" />
 		<img url="assets/map/神树.jpg" />
 		<bgm url="assets/bgm/山洞.mp3"/>
 	</map>
 
-	<map id="擂台" name="39擂台">
+<map id="擂台" name="39擂台">
 		<file url="assets/map/擂台.swf" />
 		<img url="assets/map/擂台.jpg" />
-		<bgm url="assets/bgm/8.mp3"/>
+		<bgm url="assets/bgm/gura.mp3"/>
 	</map>
 
-	<map id="MUGEN V2" name="MUGEN V2">
+<map id="MUGEN V2" name="MUGEN V2">
 		<file url="assets/map/MUGEN V2.swf" />
 		<img url="assets/map/MUGEN V2.png" />
-		<bgm url="assets/bgm/9.mp3"/>
+		<bgm url="assets/bgm/ichigo.mp3"/>
 	</map>
 
-	<map id="night scene of the city" name="夜景城市">
+<map id="night scene of the city" name="夜景城市">
 		<file url="assets/map/night scene of the city.swf" />
 		<img url="assets/map/night scene of the city.png" />
-		<bgm url="assets/bgm/城市.mp3"/>
+		<bgm url="assets/bgm/kazuma.mp3"/>
 	</map>
 
-	<map id="蛇道" name="蛇道">
+<map id="蛇道" name="蛇道">
 		<file url="assets/map/蛇道.swf" />
 		<img url="assets/map/蛇道.jpg" />
-		<bgm url="assets/bgm/4.mp3"/>
+		<bgm url="assets/bgm/佩恩.mp3"/>
 	</map>
 
-	<map id="黑夜" name="黑夜">
+<map id="黑夜" name="黑夜">
 		<file url="assets/map/黑夜.swf" />
 		<img url="assets/map/黑夜.jpg" />
-		<bgm url="assets/bgm/黑暗.mp3"/>
+		<bgm url="assets/bgm/loading.mp3"/>
 	</map>
 
-	<map id="红月" name="红月">
+<map id="红月" name="红月">
 		<file url="assets/map/红月.swf" />
 		<img url="assets/map/红月.jpg" />
-		<bgm url="assets/bgm/刮风.mp3"/>
+		<bgm url="assets/bgm/minren.mp3"/>
 	</map>
 
-	<map id="死神13" name="死神13 梦境">
+<map id="死神13" name="死神13 梦境">
 		<file url="assets/map/死神13.swf" />
 		<img url="assets/map/死神13.jpg" />
-		<bgm url="assets/bgm/10.mp3"/>
+		<bgm url="assets/bgm/naruto.mp3"/>
 	</map>
 
-	<map id="黑帮摇" name="黑帮摇">
+<map id="黑帮摇" name="黑帮摇">
 		<file url="assets/map/黑帮摇.swf" />
 		<img url="assets/map/黑帮摇.jpg" />
 		<bgm url="assets/bgm/山洞.mp3"/>
 	</map>
 
-	<map id="地底" name="地底世界">
+<map id="地底" name="地底世界">
 		<file url="assets/map/地底.swf" />
 		<img url="assets/map/地底.jpg" />
 		<bgm url="assets/bgm/13.mp3"/>
 	</map>
 
-	<map id="城市崩坏" name="城市 崩坏">
+<map id="城市崩坏" name="城市 崩坏">
 		<file url="assets/map/城市崩坏.swf" />
 		<img url="assets/map/城市崩坏.jpg" />
-		<bgm url="assets/bgm/15.mp3"/>
+		<bgm url="assets/bgm/narutoboss.mp3"/>
 	</map>
 
-	<map id="都市" name="47都市">
+<map id="都市" name="47都市">
 		<file url="assets/map/都市.swf" />
 		<img url="assets/map/都市.jpg" />
-		<bgm url="assets/bgm/5.mp3"/>
+		<bgm url="assets/bgm/全然不信3.mp3"/>
 	</map>
 
-	<map id="樱花街道" name="48樱花街道">
+<map id="樱花街道" name="48樱花街道">
 		<file url="assets/map/樱花街道.swf" />
 		<img url="assets/map/樱花街道.jpg" />
-		<bgm url="assets/bgm/8.mp3"/>
+		<bgm url="assets/bgm/op.mp3"/>
 	</map>
 
-	<map id="机台" name="机台">
+<map id="机台" name="机台">
 		<file url="assets/map/机台.swf" />
 		<img url="assets/map/机台.jpg" />
-		<bgm url="assets/bgm/13.mp3"/>
+		<bgm url="assets/bgm/全然不信.mp3"/>
 	</map>
 
-	<map id="血场" name="血场">
+<map id="血场" name="血场">
 		<file url="assets/map/血场.swf" />
 		<img url="assets/map/血场.jpg" />
-		<bgm url="assets/bgm/16.mp3"/>
+		<bgm url="assets/bgm/pubu.mp3"/>
 	</map>
 
-	<map id="蟹堡皇" name="蟹堡皇">
+<map id="蟹堡皇" name="蟹堡皇">
 		<file url="assets/map/蟹堡皇.swf" />
 		<img url="assets/map/蟹堡皇.jpg" />
-		<bgm url="assets/bgm/30.mp3"/>
+		<bgm url="assets/bgm/八云紫.mp3"/>
 	</map>
 
-	<map id="羊村大门" name="羊村大门">
+<map id="羊村大门" name="羊村大门">
 		<file url="assets/map/羊村大门.swf" />
 		<img url="assets/map/羊村大门.jpg" />
-		<bgm url="assets/bgm/12.mp3"/>
+		<bgm url="assets/bgm/re0.mp3"/>
 	</map>
 
-	<map id="厄运丛林" name="厄运丛林">
+<map id="厄运丛林" name="厄运丛林">
 		<file url="assets/map/厄运丛林.swf" />
 		<img url="assets/map/厄运丛林.jpg" />
-		<bgm url="assets/bgm/28.mp3"/>
+		<bgm url="assets/bgm/sans.mp3"/>
 	</map>
 
-	<map id="贞德" name="54贞德">
+<map id="贞德" name="54贞德">
 		<file url="assets/map/贞德.swf" />
 		<img url="assets/map/贞德.jpg" />
-		<bgm url="assets/bgm/29.mp3"/>
+		<bgm url="assets/bgm/sasuke.mp3"/>
 	</map>
 
-	<map id="学校" name="55学校">
+<map id="学校" name="55学校">
 		<file url="assets/map/学校.swf" />
 		<img url="assets/map/学校.jpg" />
-		<bgm url="assets/bgm/30.mp3"/>
+		<bgm url="assets/bgm/八神庵.mp3"/>
 	</map>
 
-	<map id="超级玛里奥白" name="超级玛里奥白">
+<map id="超级玛里奥白" name="超级玛里奥白">
 		<file url="assets/map/超级玛里奥白.swf" />
 		<img url="assets/map/超级玛里奥白.jpg" />
-		<bgm url="assets/bgm/8.mp3"/>
+		<bgm url="assets/bgm/select.mp3"/>
 	</map>
 
-
-	<map id="团长" name="团长，车子己经准备好了！">
+<map id="团长" name="团长，车子己经准备好了！">
 		<file url="assets/map/团长.swf" />
 		<img url="assets/map/团长.jpg" />
-		<bgm url="assets/bgm/8.mp3"/>
+		<bgm url="assets/bgm/shandong.mp3"/>
 	</map>
 
-	<map id="pvz" name="pvz">
+<map id="pvz" name="pvz">
 		<file url="assets/map/pvz.swf" />
 		<img url="assets/map/pvz.jpg" />
-		<bgm url="assets/bgm/8.mp3"/>
+		<bgm url="assets/bgm/top_hh_theme.mp3"/>
 	</map>
 
-	<map id="木叶村2" name="木叶村2">
+<map id="木叶村2" name="木叶村2">
 		<file url="assets/map/木叶村2.swf" />
 		<img url="assets/map/木叶村2.png" />
-		<bgm url="assets/bgm/9.mp3"/>
+		<bgm url="assets/bgm/u.mp3"/>
 	</map>
 
-	<map id="崩解边界" name="崩解边界">
+<map id="崩解边界" name="崩解边界">
 		<file url="assets/map/崩解边界.swf" />
 		<img url="assets/map/崩解边界.png" />
-		<bgm url="assets/bgm/16.mp3"/>
+		<bgm url="assets/bgm/water.mp3"/>
 	</map>
 
-	<map id="迷途竹林" name="迷途竹林">
+<map id="迷途竹林" name="迷途竹林">
 		<file url="assets/map/迷途竹林.swf" />
 		<img url="assets/map/迷途竹林.png" />
 		<bgm url="assets/bgm/今昔幻想乡.mp3"/>
 	</map>
 
-	<map id="虚夜宫外" name="虚夜宫外">
+<map id="虚夜宫外" name="虚夜宫外">
 		<file url="assets/map/虚夜宫外.swf" />
 		<img url="assets/map/虚夜宫外.png" />
-		<bgm url="assets/bgm/16.mp3"/>
+		<bgm url="assets/bgm/win.mp3"/>
 	</map>
 
-	<map id="paris_night" name="夜景">
+<map id="paris_night" name="夜景">
 		<file url="assets/map/paris_night.swf" />
 		<img url="assets/map/paris_night.png" />
-		<bgm url="assets/bgm/16.mp3"/>
+		<bgm url="assets/bgm/wind.mp3"/>
 	</map>
 
-	<map id="时空之门" name="时空之门">
+<map id="时空之门" name="时空之门">
 		<file url="assets/map/时空之门.swf" />
 		<img url="assets/map/时空之门.jpg" />
-		<bgm url="assets/bgm/28.mp3"/>
+		<bgm url="assets/bgm/winloop.mp3"/>
 	</map>
 
-	<map id="境界" name="境界">
+<map id="境界" name="境界">
 		<file url="assets/map/境界.swf" />
 		<img url="assets/map/境界.jpg" />
 		<bgm url="assets/bgm/17.mp3"/>
 	</map>
 
-	<map id="终焉" name="终焉">
+<map id="终焉" name="终焉">
 		<file url="assets/map/终焉.swf" />
 		<img url="assets/map/终焉.jpg" />
-		<bgm url="assets/bgm/25.mp3"/>
+		<bgm url="assets/bgm/六魂羊.mp3"/>
 	</map>
 
-	<map id="SoulSociety_Rebellion" name="千年血战">
+<map id="SoulSociety_Rebellion" name="千年血战">
 		<file url="assets/map/Soul_Society_Rebellion.swf" />
 		<img url="assets/map/Soul_Society_Rebellion.png" />
-		<bgm url="assets/bgm/25.mp3"/>
+		<bgm url="assets/bgm/六魂羊爸.mp3"/>
 	</map>
 
-	<map id="产屋敷" name="产屋敷">
+<map id="产屋敷" name="产屋敷">
 		<file url="assets/map/产屋敷.swf" />
 		<img url="assets/map/产屋敷.png" />
 		<bgm url="assets/bgm/14.mp3"/>
 	</map>
 
-	<map id="碟屋后院" name="碟屋后院">
+<map id="碟屋后院" name="碟屋后院">
 		<file url="assets/map/碟屋后院.swf" />
 		<img url="assets/map/碟屋后院.png" />
-		<bgm url="assets/bgm/24.mp3"/>
+		<bgm url="assets/bgm/冬狮郎.mp3"/>
 	</map>
 
-	<map id="碟屋训练场" name="碟屋训练场">
+<map id="碟屋训练场" name="碟屋训练场">
 		<file url="assets/map/碟屋训练场.swf" />
 		<img url="assets/map/碟屋训练场.png" />
-		<bgm url="assets/bgm/16.mp3"/>
+		<bgm url="assets/bgm/一护.mp3"/>
 	</map>
 
-	<map id="房檐" name="房檐">
+<map id="房檐" name="房檐">
 		<file url="assets/map/房檐.swf" />
 		<img url="assets/map/房檐.png" />
 		<bgm url="assets/bgm/14.mp3"/>
 	</map>
 
-
-	<map id="鬼之屋外" name="鬼之屋外">
+<map id="鬼之屋外" name="鬼之屋外">
 		<file url="assets/map/鬼之屋外.swf" />
 		<img url="assets/map/鬼之屋外.png" />
-		<bgm url="assets/bgm/13.mp3"/>
+		<bgm url="assets/bgm/冲田总司.mp3"/>
 	</map>
 
-	<map id="吉原游郭·终章" name="72吉原游郭·终章">
+<map id="吉原游郭·终章" name="72吉原游郭·终章">
 		<file url="assets/map/吉原游郭·终章.swf" />
 		<img url="assets/map/吉原游郭·终章.png" />
-		<bgm url="assets/bgm/24.mp3"/>
+		<bgm url="assets/bgm/决心鱼.mp3"/>
 	</map>
 
-	<map id="练习场" name="73练习场">
-		<file url="assets/map/练习场.swf" />
-		<img url="assets/map/练习场.png" />
-		<bgm url="assets/bgm/12.mp3"/>
-	</map>
-
-
-	<map id="那田蜘蛛山" name="那田蜘蛛山">
+<map id="那田蜘蛛山" name="那田蜘蛛山">
 		<file url="assets/map/那田蜘蛛山.swf" />
 		<img url="assets/map/那田蜘蛛山.png" />
-		<bgm url="assets/bgm/8.mp3"/>
+		<bgm url="assets/bgm/一拳超人.mp3"/>
 	</map>
 
-	<map id="浅草" name="77浅草">
+<map id="浅草" name="77浅草">
 		<file url="assets/map/浅草.swf" />
 		<img url="assets/map/浅草.png" />
 		<bgm url="assets/bgm/11.mp3"/>
 	</map>
 
-	<map id="森林深处" name="森林深处">
+<map id="森林深处" name="森林深处">
 		<file url="assets/map/森林深处.swf" />
 		<img url="assets/map/森林深处.png" />
-		<bgm url="assets/bgm/10.mp3"/>
+		<bgm url="assets/bgm/七夜.mp3"/>
 	</map>
 
-	<map id="森林下雪" name="森林下雪">
+<map id="森林下雪" name="森林下雪">
 		<file url="assets/map/森林下雪.swf" />
 		<img url="assets/map/森林下雪.png" />
 		<bgm url="assets/bgm/沉睡的恐惧.mp3"/>
 	</map>
 
-	<map id="森林夜晚" name="森林夜晚">
+<map id="森林夜晚" name="森林夜晚">
 		<file url="assets/map/森林夜晚.swf" />
 		<img url="assets/map/森林夜晚.png" />
-		<bgm url="assets/bgm/10.mp3"/>
+		<bgm url="assets/bgm/三元归一.mp3"/>
 	</map>
 
-	<map id="炭治郎家" name="炭治郎家">
+<map id="炭治郎家" name="炭治郎家">
 		<file url="assets/map/炭治郎家.swf" />
 		<img url="assets/map/炭治郎家.png" />
-		<bgm url="assets/bgm/20.mp3"/>
+		<bgm url="assets/bgm/凌舞吧,袖白雪!.mp3"/>
 	</map>
 
-	<map id="藤之家" name="藤之家">
+<map id="藤之家" name="藤之家">
 		<file url="assets/map/藤之家.swf" />
 		<img url="assets/map/藤之家.png" />
-		<bgm url="assets/bgm/9.mp3"/>
+		<bgm url="assets/bgm/三千无名.mp3"/>
 	</map>
 
-
-	<map id="乌冬面小摊" name="乌冬面小摊">
+<map id="乌冬面小摊" name="乌冬面小摊">
 		<file url="assets/map/乌冬面小摊.swf" />
 		<img url="assets/map/乌冬面小摊.png" />
 		<bgm url="assets/bgm/7.mp3"/>
 	</map>
 
-	<map id="无限城" name="85无限城">
+<map id="无限城" name="85无限城">
 		<file url="assets/map/无限城.swf" />
 		<img url="assets/map/无限城.png" />
-		<bgm url="assets/bgm/19.mp3"/>
+		<bgm url="assets/bgm/两仪式.mp3"/>
 	</map>
 
-
-
-	<map id="西北山城的房子" name="西北山城的房子">
+<map id="西北山城的房子" name="西北山城的房子">
 		<file url="assets/map/西北山城的房子.swf" />
 		<img url="assets/map/西北山城的房子.png" />
-		<bgm url="assets/bgm/6.mp3"/>
+		<bgm url="assets/bgm/剑心.mp3"/>
 	</map>
 
-	<map id="狭雾山·巨岩前" name="狭雾山·巨岩前">
-		<file url="assets/map/狭雾山·巨岩前.swf" />
-		<img url="assets/map/狭雾山·巨岩前.png" />
-		<bgm url="assets/bgm/5.mp3"/>
-	</map>
-
-	<map id="蜘蛛家" name="蜘蛛家">
+<map id="蜘蛛家" name="蜘蛛家">
 		<file url="assets/map/蜘蛛家.swf" />
 		<img url="assets/map/蜘蛛家.png" />
 		<bgm url="assets/bgm/信仰是为了虚幻之人.mp3"/>
 	</map>
 
-	<map id="珠世诊所" name="珠世诊所">
+<map id="珠世诊所" name="珠世诊所">
 		<file url="assets/map/珠世诊所.swf" />
 		<img url="assets/map/珠世诊所.png" />
-		<bgm url="assets/bgm/12.mp3"/>
+		<bgm url="assets/bgm/乔尼.mp3"/>
 	</map>
 
-
-	<map id="柱众会议" name="柱众会议">
+<map id="柱众会议" name="柱众会议">
 		<file url="assets/map/柱众会议.swf" />
 		<img url="assets/map/柱众会议.png" />
-		<bgm url="assets/bgm/4.mp3"/>
+		<bgm url="assets/bgm/剑风传奇.mp3"/>
 	</map>
-
-	<map id="现世" name="现世">
-		<file url="assets/map/现世.swf" />
-		<img url="assets/map/现世.png" />
-		<bgm url="assets/bgm/3.mp3"/>
-	</map>
-
 
 <map id="月下小树" name="月下小树">
         <file url="assets/map/Mitsuki.swf" />
         <img url="assets/map/Mitsuki.jpg" />
-        <bgm url="assets/bgm/3.mp3"/>
+        <bgm url="assets/bgm/北斗神拳.mp3"/>
     </map>
-<map id="Soul_Society_Rebellion" name="Soul_Society_Rebellion">
-        <file url="assets/map/Soul_Society_Rebellion.swf" />
-        <img url="assets/map/Soul_Society_Rebellion.png" />
-        <bgm url="assets/bgm/1.mp3"/>
-    </map>
-<map id="benghuai" name="benghuai">
-        <file url="assets/map/benghuai.swf" />
-        <img url="assets/map/benghuai.png" />
-        <bgm url="assets/bgm/1.mp3"/>
-    </map>
+
 <map id="huimie" name="huimie">
         <file url="assets/map/huimie.swf" />
         <img url="assets/map/huimie.jpg" />
-        <bgm url="assets/bgm/1.mp3"/>
+        <bgm url="assets/bgm/千棘.mp3"/>
     </map>
+
 <map id="竹林深处" name="竹林深处">
         <file url="assets/map/inforest.swf" />
         <img url="assets/map/inforest.jpg" />
-        <bgm url="assets/bgm/5.mp3"/>
+        <bgm url="assets/bgm/卍解!千本樱景严.mp3"/>
     </map>
-<map id="jianchang" name="jianchang">
-        <file url="assets/map/jianchang.swf" />
-        <img url="assets/map/jianchang.png" />
-        <bgm url="assets/bgm/1.mp3"/>
-    </map>
+
 <map id="liuhunjie" name="liuhunjie">
         <file url="assets/map/liuhunjie.swf" />
         <img url="assets/map/liuhunjie.png" />
-        <bgm url="assets/bgm/1.mp3"/>
+        <bgm url="assets/bgm/华丽的恶魔之舞.mp3"/>
     </map>
+
 <map id="pubu3" name="pubu3">
         <file url="assets/map/pubu3.swf" />
         <img url="assets/map/random.png" />
-        <bgm url="assets/bgm/1.mp3"/>
+        <bgm url="assets/bgm/卡比.mp3"/>
     </map>
+
 <map id="xianshi" name="xianshi">
         <file url="assets/map/xianshi.swf" />
         <img url="assets/map/xianshi.png" />
-        <bgm url="assets/bgm/1.mp3"/>
+        <bgm url="assets/bgm/吉良吉影.mp3"/>
     </map>
+
 <map id="传说" name="孤高的传说">
         <file url="assets/map/传说.swf" />
         <img url="assets/map/传说.png" />
-        <bgm url="assets/bgm/1.mp3"/>
+        <bgm url="assets/bgm/呆毛王.mp3"/>
     </map>
+
 <map id="佩恩入侵" name="木叶村·崩坏">
         <file url="assets/map/佩恩入侵.swf" />
         <img url="assets/map/佩恩入侵.png" />
-        <bgm url="assets/bgm/1.mp3"/>
+        <bgm url="assets/bgm/咲夜.mp3"/>
     </map>
+
 <map id="公园空地" name="公园空地">
         <file url="assets/map/公园空地.swf" />
         <img url="assets/map/公园空地.png" />
-        <bgm url="assets/bgm/1.mp3"/>
+        <bgm url="assets/bgm/哆啦A梦.mp3"/>
     </map>
-<map id="夜桥" name="桥·都市">
-        <file url="assets/map/夜桥.swf" />
-        <img url="assets/map/夜桥.png" />
-        <bgm url="assets/bgm/3.mp3"/>
-    </map>
+
 <map id="宇宙平台" name="宇宙平台">
         <file url="assets/map/宇宙平台.swf" />
         <img url="assets/map/宇宙平台.png" />
-        <bgm url="assets/bgm/7.mp3"/>
+        <bgm url="assets/bgm/哆啦A梦黑化.mp3"/>
     </map>
+
 <map id="山" name="山">
         <file url="assets/map/山.swf" />
         <img url="assets/map/山.png" />
-        <bgm url="assets/bgm/1.mp3"/>
+        <bgm url="assets/bgm/喰种.mp3"/>
     </map>
-<map id="崩" name="木叶村·神罗天征">
-        <file url="assets/map/崩.swf" />
-        <img url="assets/map/崩.png" />
-        <bgm url="assets/bgm/1.mp3"/>
-    </map>
+
 <map id="忍者决斗场" name="忍者决斗场">
         <file url="assets/map/忍者决斗场.swf" />
         <img url="assets/map/忍者决斗场.png" />
-        <bgm url="assets/bgm/7.mp3"/>
+        <bgm url="assets/bgm/四谷.mp3"/>
     </map>
+
 <map id="无差别战场" name="无差别战场">
         <file url="assets/map/无差别战场.swf" />
         <img url="assets/map/无差别战场.png" />
-        <bgm url="assets/bgm/7.mp3"/>
+        <bgm url="assets/bgm/圣斗士.mp3"/>
     </map>
+
 <map id="月球" name="月球">
         <file url="assets/map/月球.swf" />
         <img url="assets/map/月球.png" />
-        <bgm url="assets/bgm/3.mp3"/>
+        <bgm url="assets/bgm/地球姬.mp3"/>
     </map>
-<map id="新春" name="木叶村空地">
-        <file url="assets/map/木叶新春决斗场.swf" />
-        <img url="assets/map/木叶新春决斗场.png" />
-        <bgm url="assets/bgm/1.mp3"/>
-    </map>
-<map id="木叶大坑" name="木叶大坑决斗场">
-        <file url="assets/map/木坑.swf" />
-        <img url="assets/map/木坑.png" />
-        <bgm url="assets/bgm/village.mp3"/>
-    </map>
+
 <map id="木叶森林" name="木叶森林">
         <file url="assets/map/木森.swf" />
         <img url="assets/map/木森.png" />
-        <bgm url="assets/bgm/5.mp3"/>
+        <bgm url="assets/bgm/坂上智代.mp3"/>
     </map>
+
 <map id="桥" name="桥">
         <file url="assets/map/桥.swf" />
         <img url="assets/map/桥.png" />
-        <bgm url="assets/bgm/6.mp3"/>
+        <bgm url="assets/bgm/塞尔达.mp3"/>
     </map>
+
 <map id="森" name="死亡森林">
         <file url="assets/map/森.swf" />
         <img url="assets/map/森.png" />
-        <bgm url="assets/bgm/5.mp3"/>
+        <bgm url="assets/bgm/大乔.mp3"/>
     </map>
-<map id="火影瀑布" name="火影瀑布">
-        <file url="assets/map/火影瀑布.swf" />
-        <img url="assets/map/火影瀑布.png" />
-        <bgm url="assets/bgm/6.mp3"/>
-    </map>
+
 <map id="王座" name="王座">
         <file url="assets/map/王座.swf" />
         <img url="assets/map/王座.jpg" />
-        <bgm url="assets/bgm/1.mp3"/>
+        <bgm url="assets/bgm/大将co.mp3"/>
     </map>
+
 <map id="神威空间" name="神威空间">
         <file url="assets/map/神威.swf" />
         <img url="assets/map/神威.png" />
-        <bgm url="assets/bgm/7.mp3"/>
+        <bgm url="assets/bgm/大总统.mp3"/>
     </map>
+
 <map id="训练室" name="训练室">
         <file url="assets/map/训练室.swf" />
         <img url="assets/map/训练室.png" />
-        <bgm url="assets/bgm/7.mp3"/>
+        <bgm url="assets/bgm/大筒木一式.mp3"/>
     </map>
-<map id="雨隐" name="雨隐村">
-        <file url="assets/map/雨隐.swf" />
-        <img url="assets/map/雨隐.png" />
-        <bgm url="assets/bgm/1.mp3"/>
-    </map>
+
 <map id="鸣人大桥" name="鸣人大桥">
         <file url="assets/map/鸣人大桥.swf" />
         <img url="assets/map/鸣人大桥.png" />
-        <bgm url="assets/bgm/6.mp3"/>
+        <bgm url="assets/bgm/天子衣玖.mp3"/>
     </map>
+
 <map id="鹿森" name="鹿之森林">
         <file url="assets/map/鹿森.swf" />
         <img url="assets/map/鹿森.png" />
-        <bgm url="assets/bgm/5.mp3"/>
+        <bgm url="assets/bgm/天气预报.mp3"/>
     </map>
+
+<map id="外网_1" name="白帆战船">
+		<file url="assets/map/任天堂动漫外网地图/1.swf" />
+		<img url="assets/map/任天堂动漫外网地图/1.png" />
+		<bgm url="assets/bgm/妖尾.mp3"/>
+	</map>
+
+<map id="外网_2" name="冰封之城">
+		<file url="assets/map/任天堂动漫外网地图/2.swf" />
+		<img url="assets/map/任天堂动漫外网地图/2.png" />
+		<bgm url="assets/bgm/妹红.mp3"/>
+	</map>
+
+<map id="外网_3" name="炎龙之门">
+		<file url="assets/map/任天堂动漫外网地图/3.swf" />
+		<img url="assets/map/任天堂动漫外网地图/3.png" />
+		<bgm url="assets/bgm/宁次.mp3"/>
+	</map>
+
+<map id="外网_4" name="神眼神殿">
+		<file url="assets/map/任天堂动漫外网地图/4.swf" />
+		<img url="assets/map/任天堂动漫外网地图/4.png" />
+		<bgm url="assets/bgm/宇佐大人的白旗.mp3"/>
+	</map>
+
+<map id="外网_5" name="石庭废墟">
+		<file url="assets/map/任天堂动漫外网地图/5.swf" />
+		<img url="assets/map/任天堂动漫外网地图/5.png" />
+		<bgm url="assets/bgm/宝可梦1.mp3"/>
+	</map>
+
+<map id="外网_6" name="星门">
+		<file url="assets/map/任天堂动漫外网地图/6.swf" />
+		<img url="assets/map/任天堂动漫外网地图/6.png" />
+		<bgm url="assets/bgm/家庭教师.mp3"/>
+	</map>
+
+<map id="外网_7" name="赤云祭坛">
+		<file url="assets/map/任天堂动漫外网地图/7.swf" />
+		<img url="assets/map/任天堂动漫外网地图/7.png" />
+		<bgm url="assets/bgm/封锁吧,黑翼大魔.mp3"/>
+	</map>
+
+<map id="外网_8" name="夜樱宝塔">
+		<file url="assets/map/任天堂动漫外网地图/8.swf" />
+		<img url="assets/map/任天堂动漫外网地图/8.png" />
+		<bgm url="assets/bgm/小乌.mp3"/>
+	</map>
+
+<map id="外网_9" name="巨剑之野">
+		<file url="assets/map/任天堂动漫外网地图/9.swf" />
+		<img url="assets/map/任天堂动漫外网地图/9.png" />
+		<bgm url="assets/bgm/小李.mp3"/>
+	</map>
+
+<map id="外网_10" name="和风厅堂">
+		<file url="assets/map/任天堂动漫外网地图/10.swf" />
+		<img url="assets/map/任天堂动漫外网地图/10.png" />
+		<bgm url="assets/bgm/小樱.mp3"/>
+	</map>
+
+<map id="外网_11" name="冰晶女神">
+		<file url="assets/map/任天堂动漫外网地图/11.swf" />
+		<img url="assets/map/任天堂动漫外网地图/11.png" />
+		<bgm url="assets/bgm/小花.mp3"/>
+	</map>
+
+<map id="外网_12" name="晴空草原">
+		<file url="assets/map/任天堂动漫外网地图/12.swf" />
+		<img url="assets/map/任天堂动漫外网地图/12.png" />
+		<bgm url="assets/bgm/少女曾见的日本原风景.mp3"/>
+	</map>
+
+<map id="外网_12sdf" name="冰穹">
+		<file url="assets/map/任天堂动漫外网地图/12sdf.swf" />
+		<img url="assets/map/任天堂动漫外网地图/12sdf.png" />
+		<bgm url="assets/bgm/川澄舞.mp3"/>
+	</map>
+
+<map id="外网_13" name="翠绿丘陵">
+		<file url="assets/map/任天堂动漫外网地图/13.swf" />
+		<img url="assets/map/任天堂动漫外网地图/13.png" />
+		<bgm url="assets/bgm/巴麻美.mp3"/>
+	</map>
+
+<map id="外网_14" name="黄昏古堡">
+		<file url="assets/map/任天堂动漫外网地图/14.swf" />
+		<img url="assets/map/任天堂动漫外网地图/14.png" />
+		<bgm url="assets/bgm/市丸银.mp3"/>
+	</map>
+
+<map id="外网_15" name="蓝色回廊">
+		<file url="assets/map/任天堂动漫外网地图/15.swf" />
+		<img url="assets/map/任天堂动漫外网地图/15.png" />
+		<bgm url="assets/bgm/希耶尔.mp3"/>
+	</map>
+
+<map id="外网_16" name="荒漠石柱">
+		<file url="assets/map/任天堂动漫外网地图/16.swf" />
+		<img url="assets/map/任天堂动漫外网地图/16.png" />
+		<bgm url="assets/bgm/帕派瑞斯.mp3"/>
+	</map>
+
+<map id="外网_17" name="火盆祭坛">
+		<file url="assets/map/任天堂动漫外网地图/17.swf" />
+		<img url="assets/map/任天堂动漫外网地图/17.png" />
+		<bgm url="assets/bgm/帕秋莉.mp3"/>
+	</map>
+
+<map id="外网_18" name="极光石堡">
+		<file url="assets/map/任天堂动漫外网地图/18.swf" />
+		<img url="assets/map/任天堂动漫外网地图/18.png" />
+		<bgm url="assets/bgm/带土.mp3"/>
+	</map>
+
+<map id="外网_19" name="浮冰断崖">
+		<file url="assets/map/任天堂动漫外网地图/19.swf" />
+		<img url="assets/map/任天堂动漫外网地图/19.png" />
+		<bgm url="assets/bgm/平子.mp3"/>
+	</map>
+
+<map id="外网_20" name="月下和风">
+		<file url="assets/map/任天堂动漫外网地图/20.swf" />
+		<img url="assets/map/任天堂动漫外网地图/20.png" />
+		<bgm url="assets/bgm/幽幽子.mp3"/>
+	</map>
+
+<map id="外网_21" name="废墟教堂">
+		<file url="assets/map/任天堂动漫外网地图/21.swf" />
+		<img url="assets/map/任天堂动漫外网地图/21.png" />
+		<bgm url="assets/bgm/幽梦.mp3"/>
+	</map>
+
+<map id="外网_22" name="樱下石像">
+		<file url="assets/map/任天堂动漫外网地图/22.swf" />
+		<img url="assets/map/任天堂动漫外网地图/22.png" />
+		<bgm url="assets/bgm/影狼.mp3"/>
+	</map>
+
+<map id="外网_23" name="绿林巨石">
+		<file url="assets/map/任天堂动漫外网地图/23.swf" />
+		<img url="assets/map/任天堂动漫外网地图/23.png" />
+		<bgm url="assets/bgm/影级.mp3"/>
+	</map>
+
+<map id="外网_24" name="霓虹夜市">
+		<file url="assets/map/任天堂动漫外网地图/24.swf" />
+		<img url="assets/map/任天堂动漫外网地图/24.png" />
+		<bgm url="assets/bgm/彼岸归航.mp3"/>
+	</map>
+
+<map id="外网_25" name="赤林长街">
+		<file url="assets/map/任天堂动漫外网地图/25.swf" />
+		<img url="assets/map/任天堂动漫外网地图/25.png" />
+		<bgm url="assets/bgm/忍蛙.mp3"/>
+	</map>
+
+<map id="外网_26" name="蓝夜钢桥">
+		<file url="assets/map/任天堂动漫外网地图/26.swf" />
+		<img url="assets/map/任天堂动漫外网地图/26.png" />
+		<bgm url="assets/bgm/恋恋.mp3"/>
+	</map>
+
+<map id="外网_27" name="血根树洞">
+		<file url="assets/map/任天堂动漫外网地图/27.swf" />
+		<img url="assets/map/任天堂动漫外网地图/27.png" />
+		<bgm url="assets/bgm/我独自升级.mp3"/>
+	</map>
+
+<map id="外网_28" name="金字塔">
+		<file url="assets/map/任天堂动漫外网地图/28.swf" />
+		<img url="assets/map/任天堂动漫外网地图/28.png" />
+		<bgm url="assets/bgm/承太郎.mp3"/>
+	</map>
+
+<map id="外网_29" name="光柱神殿">
+		<file url="assets/map/任天堂动漫外网地图/29.swf" />
+		<img url="assets/map/任天堂动漫外网地图/29.png" />
+		<bgm url="assets/bgm/拉赫莱蒂.mp3"/>
+	</map>
+
+<map id="外网_30" name="火海城郭">
+		<file url="assets/map/任天堂动漫外网地图/30.swf" />
+		<img url="assets/map/任天堂动漫外网地图/30.png" />
+		<bgm url="assets/bgm/拳皇.mp3"/>
+	</map>
+
+<map id="外网_31" name="灰城天际">
+		<file url="assets/map/任天堂动漫外网地图/31.swf" />
+		<img url="assets/map/任天堂动漫外网地图/31.png" />
+		<bgm url="assets/bgm/文文.mp3"/>
+	</map>
+
+<map id="外网_32" name="荒桥枯木">
+		<file url="assets/map/任天堂动漫外网地图/32.swf" />
+		<img url="assets/map/任天堂动漫外网地图/32.png" />
+		<bgm url="assets/bgm/斑.mp3"/>
+	</map>
+
+<map id="外网_151" name="紫界之眼">
+		<file url="assets/map/任天堂动漫外网地图/151.swf" />
+		<img url="assets/map/任天堂动漫外网地图/151.png" />
+		<bgm url="assets/bgm/方头.mp3"/>
+	</map>
+
+<map id="外网_152" name="余晖拱廊">
+		<file url="assets/map/任天堂动漫外网地图/152.swf" />
+		<img url="assets/map/任天堂动漫外网地图/152.png" />
+		<bgm url="assets/bgm/早苗.mp3"/>
+	</map>
+
+<map id="外网_153" name="白色机舱">
+		<file url="assets/map/任天堂动漫外网地图/153.swf" />
+		<img url="assets/map/任天堂动漫外网地图/153.png" />
+		<bgm url="assets/bgm/昶羽.mp3"/>
+	</map>
+
+<map id="外网_154" name="冰宫龙像">
+		<file url="assets/map/任天堂动漫外网地图/154.swf" />
+		<img url="assets/map/任天堂动漫外网地图/154.png" />
+		<bgm url="assets/bgm/普奇.mp3"/>
+	</map>
+
+<map id="外网_155" name="雪山佛像">
+		<file url="assets/map/任天堂动漫外网地图/155.swf" />
+		<img url="assets/map/任天堂动漫外网地图/155.png" />
+		<bgm url="assets/bgm/暗影大人.mp3"/>
+	</map>
+
+<map id="外网_156" name="蓝殿佛像">
+		<file url="assets/map/任天堂动漫外网地图/156.swf" />
+		<img url="assets/map/任天堂动漫外网地图/156.png" />
+		<bgm url="assets/bgm/林克.mp3"/>
+	</map>
+
+<map id="外网_157" name="青瓦古寺">
+		<file url="assets/map/任天堂动漫外网地图/157.swf" />
+		<img url="assets/map/任天堂动漫外网地图/157.png" />
+		<bgm url="assets/bgm/桐人.mp3"/>
+	</map>
+
+<map id="外网_158" name="列柱回廊">
+		<file url="assets/map/任天堂动漫外网地图/158.swf" />
+		<img url="assets/map/任天堂动漫外网地图/158.png" />
+		<bgm url="assets/bgm/死神通用1.mp3"/>
+	</map>
+
+<map id="外网_159" name="虚空碑">
+		<file url="assets/map/任天堂动漫外网地图/159.swf" />
+		<img url="assets/map/任天堂动漫外网地图/159.png" />
+		<bgm url="assets/bgm/死神通用2.mp3"/>
+	</map>
+
+<map id="外网_160" name="雪原村落">
+		<file url="assets/map/任天堂动漫外网地图/160.swf" />
+		<img url="assets/map/任天堂动漫外网地图/160.png" />
+		<bgm url="assets/bgm/死神通用3.mp3"/>
+	</map>
+
+<map id="外网_161" name="金色废墟">
+		<file url="assets/map/任天堂动漫外网地图/161.swf" />
+		<img url="assets/map/任天堂动漫外网地图/161.png" />
+		<bgm url="assets/bgm/死神通用4.mp3"/>
+	</map>
+
+<map id="外网_162" name="熔岩洞窟">
+		<file url="assets/map/任天堂动漫外网地图/162.swf" />
+		<img url="assets/map/任天堂动漫外网地图/162.png" />
+		<bgm url="assets/bgm/死神通用5.mp3"/>
+	</map>
+
+<map id="外网_163" name="火宅长廊">
+		<file url="assets/map/任天堂动漫外网地图/163.swf" />
+		<img url="assets/map/任天堂动漫外网地图/163.png" />
+		<bgm url="assets/bgm/水门.mp3"/>
+	</map>
+
+<map id="外网_164" name="风化石柱">
+		<file url="assets/map/任天堂动漫外网地图/164.swf" />
+		<img url="assets/map/任天堂动漫外网地图/164.png" />
+		<bgm url="assets/bgm/沃特水.mp3"/>
+	</map>
+
+<map id="外网_165" name="残破农家">
+		<file url="assets/map/任天堂动漫外网地图/165.swf" />
+		<img url="assets/map/任天堂动漫外网地图/165.png" />
+		<bgm url="assets/bgm/派大星.mp3"/>
+	</map>
+
+<map id="外网_166" name="青苔瀑布">
+		<file url="assets/map/任天堂动漫外网地图/166.swf" />
+		<img url="assets/map/任天堂动漫外网地图/166.png" />
+		<bgm url="assets/bgm/海绵宝宝.mp3"/>
+	</map>
+
+<map id="外网_167" name="月下墓园">
+		<file url="assets/map/任天堂动漫外网地图/167.swf" />
+		<img url="assets/map/任天堂动漫外网地图/167.png" />
+		<bgm url="assets/bgm/海贼通用.mp3"/>
+	</map>
+
+<map id="外网_168" name="冰封石柱">
+		<file url="assets/map/任天堂动漫外网地图/168.swf" />
+		<img url="assets/map/任天堂动漫外网地图/168.png" />
+		<bgm url="assets/bgm/游佐惠美.mp3"/>
+	</map>
+
+<map id="外网_169" name="悬手之间">
+		<file url="assets/map/任天堂动漫外网地图/169.swf" />
+		<img url="assets/map/任天堂动漫外网地图/169.png" />
+		<bgm url="assets/bgm/游戏王.mp3"/>
+	</map>
+
+<map id="外网_170" name="地下通道">
+		<file url="assets/map/任天堂动漫外网地图/170.swf" />
+		<img url="assets/map/任天堂动漫外网地图/170.png" />
+		<bgm url="assets/bgm/火影通用1.mp3"/>
+	</map>
+
+<map id="外网_171" name="绿色回廊">
+		<file url="assets/map/任天堂动漫外网地图/171.swf" />
+		<img url="assets/map/任天堂动漫外网地图/171.png" />
+		<bgm url="assets/bgm/火影通用2.mp3"/>
+	</map>
+
+<map id="外网_172" name="紫晶神殿">
+		<file url="assets/map/任天堂动漫外网地图/172.swf" />
+		<img url="assets/map/任天堂动漫外网地图/172.png" />
+		<bgm url="assets/bgm/火影通用3.mp3"/>
+	</map>
+
+<map id="外网_173" name="雪原剑冢">
+		<file url="assets/map/任天堂动漫外网地图/173.swf" />
+		<img url="assets/map/任天堂动漫外网地图/173.png" />
+		<bgm url="assets/bgm/火影通用4.mp3"/>
+	</map>
+
+<map id="外网_174" name="青草丘陵">
+		<file url="assets/map/任天堂动漫外网地图/174.swf" />
+		<img url="assets/map/任天堂动漫外网地图/174.png" />
+		<bgm url="assets/bgm/火影通用5.mp3"/>
+	</map>
+
+<map id="外网_175" name="荒漠残骸">
+		<file url="assets/map/任天堂动漫外网地图/175.swf" />
+		<img url="assets/map/任天堂动漫外网地图/175.png" />
+		<bgm url="assets/bgm/灭却师一护.mp3"/>
+	</map>
+
+<map id="外网_176" name="秋林断崖">
+		<file url="assets/map/任天堂动漫外网地图/176.swf" />
+		<img url="assets/map/任天堂动漫外网地图/176.png" />
+		<bgm url="assets/bgm/灵梦.mp3"/>
+	</map>
+
+<map id="外网_177" name="六角光柱">
+		<file url="assets/map/任天堂动漫外网地图/177.swf" />
+		<img url="assets/map/任天堂动漫外网地图/177.png" />
+		<bgm url="assets/bgm/灵梦EX.mp3"/>
+	</map>
+
+<map id="外网_178" name="赤色环城">
+		<file url="assets/map/任天堂动漫外网地图/178.swf" />
+		<img url="assets/map/任天堂动漫外网地图/178.png" />
+		<bgm url="assets/bgm/炭治郎.mp3"/>
+	</map>
+
+<map id="外网_179" name="美杜莎神殿">
+		<file url="assets/map/任天堂动漫外网地图/179.swf" />
+		<img url="assets/map/任天堂动漫外网地图/179.png" />
+		<bgm url="assets/bgm/爱丽丝.mp3"/>
+	</map>
+
+<map id="外网_180" name="名画回廊">
+		<file url="assets/map/任天堂动漫外网地图/180.swf" />
+		<img url="assets/map/任天堂动漫外网地图/180.png" />
+		<bgm url="assets/bgm/牛若丸.mp3"/>
+	</map>
+
+<map id="外网_181" name="雷云天使">
+		<file url="assets/map/任天堂动漫外网地图/181.swf" />
+		<img url="assets/map/任天堂动漫外网地图/181.png" />
+		<bgm url="assets/bgm/犬夜叉.mp3"/>
+	</map>
+
+<map id="外网_182" name="冰封柱廊">
+		<file url="assets/map/任天堂动漫外网地图/182.swf" />
+		<img url="assets/map/任天堂动漫外网地图/182.png" />
+		<bgm url="assets/bgm/狂三.mp3"/>
+	</map>
+
+<map id="外网_183" name="白城">
+		<file url="assets/map/任天堂动漫外网地图/183.swf" />
+		<img url="assets/map/任天堂动漫外网地图/183.png" />
+		<bgm url="assets/bgm/猎天使魔女.mp3"/>
+	</map>
+
+<map id="外网_184" name="赤红城塞">
+		<file url="assets/map/任天堂动漫外网地图/184.swf" />
+		<img url="assets/map/任天堂动漫外网地图/184.png" />
+		<bgm url="assets/bgm/琥珀.mp3"/>
+	</map>
+
+<map id="外网_185" name="红云漩涡">
+		<file url="assets/map/任天堂动漫外网地图/185.swf" />
+		<img url="assets/map/任天堂动漫外网地图/185.png" />
+		<bgm url="assets/bgm/琪露诺.mp3"/>
+	</map>
+
+<map id="外网_186" name="纹章大厅">
+		<file url="assets/map/任天堂动漫外网地图/186.swf" />
+		<img url="assets/map/任天堂动漫外网地图/186.png" />
+		<bgm url="assets/bgm/电锯人.mp3"/>
+	</map>
+
+<map id="外网_187" name="残环神殿">
+		<file url="assets/map/任天堂动漫外网地图/187.swf" />
+		<img url="assets/map/任天堂动漫外网地图/187.png" />
+		<bgm url="assets/bgm/白哉.mp3"/>
+	</map>
+
+<map id="外网_188" name="斜阳古城">
+		<file url="assets/map/任天堂动漫外网地图/188.swf" />
+		<img url="assets/map/任天堂动漫外网地图/188.png" />
+		<bgm url="assets/bgm/福葛.mp3"/>
+	</map>
+
+<map id="外网_189" name="自由女神">
+		<file url="assets/map/任天堂动漫外网地图/189.swf" />
+		<img url="assets/map/任天堂动漫外网地图/189.png" />
+		<bgm url="assets/bgm/秋叶.mp3"/>
+	</map>
+
+<map id="外网_190" name="浮空都市">
+		<file url="assets/map/任天堂动漫外网地图/190.swf" />
+		<img url="assets/map/任天堂动漫外网地图/190.png" />
+		<bgm url="assets/bgm/秦心.mp3"/>
+	</map>
+
+<map id="外网_191" name="纹章之墙">
+		<file url="assets/map/任天堂动漫外网地图/191.swf" />
+		<img url="assets/map/任天堂动漫外网地图/191.png" />
+		<bgm url="assets/bgm/索尼克.mp3"/>
+	</map>
+
+<map id="外网_192" name="炎门">
+		<file url="assets/map/任天堂动漫外网地图/192.swf" />
+		<img url="assets/map/任天堂动漫外网地图/192.png" />
+		<bgm url="assets/bgm/红A.mp3"/>
+	</map>
+
+<map id="外网_193" name="雪城远景">
+		<file url="assets/map/任天堂动漫外网地图/193.swf" />
+		<img url="assets/map/任天堂动漫外网地图/193.png" />
+		<bgm url="assets/bgm/红美铃.mp3"/>
+	</map>
+
+<map id="外网_194" name="蓝冰堡垒">
+		<file url="assets/map/任天堂动漫外网地图/194.swf" />
+		<img url="assets/map/任天堂动漫外网地图/194.png" />
+		<bgm url="assets/bgm/约战.mp3"/>
+	</map>
+
+<map id="外网_195" name="星海月影">
+		<file url="assets/map/任天堂动漫外网地图/195.swf" />
+		<img url="assets/map/任天堂动漫外网地图/195.png" />
+		<bgm url="assets/bgm/练习模式.mp3"/>
+	</map>
+
+<map id="外网_196" name="冰晶王座">
+		<file url="assets/map/任天堂动漫外网地图/196.swf" />
+		<img url="assets/map/任天堂动漫外网地图/196.png" />
+		<bgm url="assets/bgm/结城理.mp3"/>
+	</map>
+
+<map id="外网_197" name="水都夜巷">
+		<file url="assets/map/任天堂动漫外网地图/197.swf" />
+		<img url="assets/map/任天堂动漫外网地图/197.png" />
+		<bgm url="assets/bgm/继国缘一.mp3"/>
+	</map>
+
+<map id="外网_198" name="紫能光球">
+		<file url="assets/map/任天堂动漫外网地图/198.swf" />
+		<img url="assets/map/任天堂动漫外网地图/198.png" />
+		<bgm url="assets/bgm/维吉尔.mp3"/>
+	</map>
+
+<map id="外网_199" name="星球废墟">
+		<file url="assets/map/任天堂动漫外网地图/199.swf" />
+		<img url="assets/map/任天堂动漫外网地图/199.png" />
+		<bgm url="assets/bgm/羊爸.mp3"/>
+	</map>
+
+<map id="外网_200" name="捧火老妪">
+		<file url="assets/map/任天堂动漫外网地图/200.swf" />
+		<img url="assets/map/任天堂动漫外网地图/200.png" />
+		<bgm url="assets/bgm/考尔比.mp3"/>
+	</map>
+
+<map id="外网_555" name="烛火祭殿">
+		<file url="assets/map/任天堂动漫外网地图/555.swf" />
+		<img url="assets/map/任天堂动漫外网地图/555.png" />
+		<bgm url="assets/bgm/自在极意功.mp3"/>
+	</map>
+
+<map id="外网_Castlevania" name="恶魔城">
+		<file url="assets/map/任天堂动漫外网地图/Castlevania.swf" />
+		<img url="assets/map/任天堂动漫外网地图/Castlevania.png" />
+		<bgm url="assets/bgm/自来也.mp3"/>
+	</map>
+
+<map id="外网_MC" name="我的世界">
+		<file url="assets/map/任天堂动漫外网地图/MC.swf" />
+		<img url="assets/map/任天堂动漫外网地图/MC.png" />
+		<bgm url="assets/bgm/芙兰朵露.mp3"/>
+	</map>
+
+<map id="外网_Minecraft" name="我的世界原版">
+		<file url="assets/map/任天堂动漫外网地图/Minecraft.swf" />
+		<img url="assets/map/任天堂动漫外网地图/Minecraft.png" />
+		<bgm url="assets/bgm/花京院.mp3"/>
+	</map>
+
+<map id="外网_ash" name="火山灰">
+		<file url="assets/map/任天堂动漫外网地图/ash.swf" />
+		<img url="assets/map/任天堂动漫外网地图/ash.png" />
+		<bgm url="assets/bgm/若鹭姬.mp3"/>
+	</map>
+
+<map id="外网_barrenhill" name="荒山">
+		<file url="assets/map/任天堂动漫外网地图/barrenhill.swf" />
+		<img url="assets/map/任天堂动漫外网地图/barrenhill.png" />
+		<bgm url="assets/bgm/草薙京.mp3"/>
+	</map>
+
+<map id="外网_beijie" name="北街">
+		<file url="assets/map/任天堂动漫外网地图/beijie.swf" />
+		<img url="assets/map/任天堂动漫外网地图/beijie.png" />
+		<bgm url="assets/bgm/萃香.mp3"/>
+	</map>
+
+<map id="外网_beijiewangxing" name="北街夜景">
+		<file url="assets/map/任天堂动漫外网地图/beijiewangxing.swf" />
+		<img url="assets/map/任天堂动漫外网地图/beijiewangxing.png" />
+		<bgm url="assets/bgm/葛力姆乔.mp3"/>
+	</map>
+
+<map id="外网_bird" name="飞鸟">
+		<file url="assets/map/任天堂动漫外网地图/bird.swf" />
+		<img url="assets/map/任天堂动漫外网地图/bird.png" />
+		<bgm url="assets/bgm/蓝染.mp3"/>
+	</map>
+
+<map id="外网_black" name="漆黑">
+		<file url="assets/map/任天堂动漫外网地图/black.swf" />
+		<img url="assets/map/任天堂动漫外网地图/black.png" />
+		<bgm url="assets/bgm/蕾米莉亚.mp3"/>
+	</map>
+
+<map id="外网_bridge" name="石桥">
+		<file url="assets/map/任天堂动漫外网地图/bridge.swf" />
+		<img url="assets/map/任天堂动漫外网地图/bridge.png" />
+		<bgm url="assets/bgm/赤瞳.mp3"/>
+	</map>
+
+<map id="外网_buggy_city" name="破败之城">
+		<file url="assets/map/任天堂动漫外网地图/buggy_city.swf" />
+		<img url="assets/map/任天堂动漫外网地图/buggy_city.png" />
+		<bgm url="assets/bgm/超电磁炮.mp3"/>
+	</map>
+
+<map id="外网_bvn" name="BVN之地">
+		<file url="assets/map/任天堂动漫外网地图/bvn.swf" />
+		<img url="assets/map/任天堂动漫外网地图/bvn.png" />
+		<bgm url="assets/bgm/迈特凯.mp3"/>
+	</map>
+
+<map id="外网_chengshi1" name="城市一角">
+		<file url="assets/map/任天堂动漫外网地图/chengshi1.swf" />
+		<img url="assets/map/任天堂动漫外网地图/chengshi1.png" />
+		<bgm url="assets/bgm/迪亚波罗.mp3"/>
+	</map>
+
+<map id="外网_chika" name="地下街">
+		<file url="assets/map/任天堂动漫外网地图/chika.swf" />
+		<img url="assets/map/任天堂动漫外网地图/chika.png" />
+		<bgm url="assets/bgm/迪奥.mp3"/>
+	</map>
+
+<map id="外网_choice" name="洞穴白花">
+		<file url="assets/map/任天堂动漫外网地图/choice.swf" />
+		<img url="assets/map/任天堂动漫外网地图/choice.png" />
+		<bgm url="assets/bgm/造梦.mp3"/>
+	</map>
+
+<map id="外网_city" name="都市">
+		<file url="assets/map/任天堂动漫外网地图/city.swf" />
+		<img url="assets/map/任天堂动漫外网地图/city.png" />
+		<bgm url="assets/bgm/钟离.mp3"/>
+	</map>
+
+<map id="外网_clock_tower" name="钟楼">
+		<file url="assets/map/任天堂动漫外网地图/clock_tower.swf" />
+		<img url="assets/map/任天堂动漫外网地图/clock_tower.png" />
+		<bgm url="assets/bgm/铃仙.mp3"/>
+	</map>
+
+<map id="外网_color" name="石墙竹影">
+		<file url="assets/map/任天堂动漫外网地图/color.swf" />
+		<img url="assets/map/任天堂动漫外网地图/color.png" />
+		<bgm url="assets/bgm/银时.mp3"/>
+	</map>
+
+<map id="外网_contra" name="魂斗罗">
+		<file url="assets/map/任天堂动漫外网地图/contra.swf" />
+		<img url="assets/map/任天堂动漫外网地图/contra.png" />
+		<bgm url="assets/bgm/阿布德尔.mp3"/>
+	</map>
+
+<map id="外网_crystal_tower" name="水晶塔">
+		<file url="assets/map/任天堂动漫外网地图/crystal_tower.swf" />
+		<img url="assets/map/任天堂动漫外网地图/crystal_tower.png" />
+		<bgm url="assets/bgm/阿空.mp3"/>
+	</map>
+
+<map id="外网_cunzi" name="村庄">
+		<file url="assets/map/任天堂动漫外网地图/cunzi.swf" />
+		<img url="assets/map/任天堂动漫外网地图/cunzi.png" />
+		<bgm url="assets/bgm/雨龙.mp3"/>
+	</map>
+
+<map id="外网_damen" name="浮空要塞">
+		<file url="assets/map/任天堂动漫外网地图/damen.swf" />
+		<img url="assets/map/任天堂动漫外网地图/damen.png" />
+		<bgm url="assets/bgm/鬼灭.mp3"/>
+	</map>
+
+<map id="外网_daojian" name="刀剑">
+		<file url="assets/map/任天堂动漫外网地图/daojian.swf" />
+		<img url="assets/map/任天堂动漫外网地图/daojian.png" />
+		<bgm url="assets/bgm/魔理沙.mp3"/>
+	</map>
+
+<map id="外网_darker" name="幽蓝大厅">
+		<file url="assets/map/任天堂动漫外网地图/darker.swf" />
+		<img url="assets/map/任天堂动漫外网地图/darker.png" />
+		<bgm url="assets/bgm/鸣人.mp3"/>
+	</map>
+
+<map id="外网_dasenlin" name="大森林">
+		<file url="assets/map/任天堂动漫外网地图/dasenlin.swf" />
+		<img url="assets/map/任天堂动漫外网地图/dasenlin.png" />
+		<bgm url="assets/bgm/黑死牟.mp3"/>
+	</map>
+
+<map id="外网_desert" name="沙漠·2">
+		<file url="assets/map/任天堂动漫外网地图/desert.swf" />
+		<img url="assets/map/任天堂动漫外网地图/desert.png" />
+		<bgm url="assets/bgm/鼬.mp3"/>
+	</map>
+
+<map id="外网_desert2" name="沙漠之夜">
+		<file url="assets/map/任天堂动漫外网地图/desert2.swf" />
+		<img url="assets/map/任天堂动漫外网地图/desert2.png" />
+		<bgm url="assets/bgm/龙珠通用.mp3"/>
+	</map>
+
+<map id="外网_fairy_guild" name="妖精公会">
+		<file url="assets/map/任天堂动漫外网地图/fairy_guild.swf" />
+		<img url="assets/map/任天堂动漫外网地图/fairy_guild.png" />
+		<bgm url="assets/bgm/1.mp3"/>
+	</map>
+
+<map id="外网_fairy_guild_inside" name="妖精公会内">
+		<file url="assets/map/任天堂动漫外网地图/fairy_guild_inside.swf" />
+		<img url="assets/map/任天堂动漫外网地图/fairy_guild_inside.png" />
+		<bgm url="assets/bgm/2.mp3"/>
+	</map>
+
+<map id="外网_fairy_hwy" name="妖精高速">
+		<file url="assets/map/任天堂动漫外网地图/fairy_hwy.swf" />
+		<img url="assets/map/任天堂动漫外网地图/fairy_hwy.png" />
+		<bgm url="assets/bgm/3.mp3"/>
+	</map>
+
+<map id="外网_feichuan" name="飞船">
+		<file url="assets/map/任天堂动漫外网地图/feichuan.swf" />
+		<img url="assets/map/任天堂动漫外网地图/feichuan.png" />
+		<bgm url="assets/bgm/4.mp3"/>
+	</map>
+
+<map id="外网_fgo" name="FGO">
+		<file url="assets/map/任天堂动漫外网地图/fgo.swf" />
+		<img url="assets/map/任天堂动漫外网地图/fgo.png" />
+		<bgm url="assets/bgm/5.mp3"/>
+	</map>
+
+<map id="外网_fog" name="浓雾">
+		<file url="assets/map/任天堂动漫外网地图/fog.swf" />
+		<img url="assets/map/任天堂动漫外网地图/fog.png" />
+		<bgm url="assets/bgm/6.mp3"/>
+	</map>
+
+<map id="外网_gangkou" name="港口">
+		<file url="assets/map/任天堂动漫外网地图/gangkou.swf" />
+		<img url="assets/map/任天堂动漫外网地图/gangkou.png" />
+		<bgm url="assets/bgm/7.mp3"/>
+	</map>
+
+<map id="外网_gateofhades" name="冥界之门">
+		<file url="assets/map/任天堂动漫外网地图/gateofhades.swf" />
+		<img url="assets/map/任天堂动漫外网地图/gateofhades.png" />
+		<bgm url="assets/bgm/11.mp3"/>
+	</map>
+
+<map id="外网_goblincity" name="哥布林城">
+		<file url="assets/map/任天堂动漫外网地图/goblincity.swf" />
+		<img url="assets/map/任天堂动漫外网地图/goblincity.png" />
+		<bgm url="assets/bgm/13.mp3"/>
+	</map>
+
+<map id="外网_goblinhouse" name="哥布林屋">
+		<file url="assets/map/任天堂动漫外网地图/goblinhouse.swf" />
+		<img url="assets/map/任天堂动漫外网地图/goblinhouse.png" />
+		<bgm url="assets/bgm/14.mp3"/>
+	</map>
+
+<map id="外网_goblinhouseout" name="哥布林屋外">
+		<file url="assets/map/任天堂动漫外网地图/goblinhouseout.swf" />
+		<img url="assets/map/任天堂动漫外网地图/goblinhouseout.png" />
+		<bgm url="assets/bgm/17.mp3"/>
+	</map>
+
+<map id="外网_guichu" name="巨骷髅">
+		<file url="assets/map/任天堂动漫外网地图/guichu.swf" />
+		<img url="assets/map/任天堂动漫外网地图/guichu.png" />
+		<bgm url="assets/bgm/18.mp3"/>
+	</map>
+
+<map id="外网_hanghai" name="航海">
+		<file url="assets/map/任天堂动漫外网地图/hanghai.swf" />
+		<img url="assets/map/任天堂动漫外网地图/hanghai.png" />
+		<bgm url="assets/bgm/20.mp3"/>
+	</map>
+
+<map id="外网_heiwan" name="山城黄昏">
+		<file url="assets/map/任天堂动漫外网地图/heiwan.swf" />
+		<img url="assets/map/任天堂动漫外网地图/heiwan.png" />
+		<bgm url="assets/bgm/23.mp3"/>
+	</map>
+
+<map id="外网_huangdi" name="浮空岛">
+		<file url="assets/map/任天堂动漫外网地图/huangdi.swf" />
+		<img url="assets/map/任天堂动漫外网地图/huangdi.png" />
+		<bgm url="assets/bgm/24.mp3"/>
+	</map>
+
+<map id="外网_ice" name="冰原">
+		<file url="assets/map/任天堂动漫外网地图/ice.swf" />
+		<img url="assets/map/任天堂动漫外网地图/ice.png" />
+		<bgm url="assets/bgm/25.mp3"/>
+	</map>
+
+<map id="外网_ichigo_nxsj" name="一护牛头">
+		<file url="assets/map/任天堂动漫外网地图/ichigo_nxsj.swf" />
+		<img url="assets/map/任天堂动漫外网地图/ichigo_nxsj.png" />
+		<bgm url="assets/bgm/27.mp3"/>
+	</map>
+
+<map id="外网_jiamianjidi" name="假面基地">
+		<file url="assets/map/任天堂动漫外网地图/jiamianjidi.swf" />
+		<img url="assets/map/任天堂动漫外网地图/jiamianjidi.png" />
+		<bgm url="assets/bgm/30.mp3"/>
+	</map>
+
+<map id="外网_jianchang" name="剑场">
+		<file url="assets/map/任天堂动漫外网地图/jianchang.swf" />
+		<img url="assets/map/任天堂动漫外网地图/jianchang.png" />
+		<bgm url="assets/bgm/BOSS1.mp3"/>
+	</map>
+
+<map id="外网_jie" name="云中神庙">
+		<file url="assets/map/任天堂动漫外网地图/jie.swf" />
+		<img url="assets/map/任天堂动漫外网地图/jie.png" />
+		<bgm url="assets/bgm/BOSS2.mp3"/>
+	</map>
+
+<map id="外网_jingshenshiguangxunlianwu" name="精神时光屋">
+		<file url="assets/map/任天堂动漫外网地图/jingshenshiguangxunlianwu.swf" />
+		<img url="assets/map/任天堂动漫外网地图/jingshenshiguangxunlianwu.png" />
+		<bgm url="assets/bgm/BOSS3.mp3"/>
+	</map>
+
+<map id="外网_jingyantin" name="静涎亭·2">
+		<file url="assets/map/任天堂动漫外网地图/jingyantin.swf" />
+		<img url="assets/map/任天堂动漫外网地图/jingyantin.png" />
+		<bgm url="assets/bgm/DF.mp3"/>
+	</map>
+
+<map id="外网_jingyanting" name="静涎亭·二">
+		<file url="assets/map/任天堂动漫外网地图/jingyanting.swf" />
+		<img url="assets/map/任天堂动漫外网地图/jingyanting.png" />
+		<bgm url="assets/bgm/EXE3.mp3"/>
+	</map>
+
+<map id="外网_jojo" name="JOJO">
+		<file url="assets/map/任天堂动漫外网地图/jojo.swf" />
+		<img url="assets/map/任天堂动漫外网地图/jojo.png" />
+		<bgm url="assets/bgm/EXE5.mp3"/>
+	</map>
+
+<map id="外网_kong" name="虚空孤堡">
+		<file url="assets/map/任天堂动漫外网地图/kong.swf" />
+		<img url="assets/map/任天堂动漫外网地图/kong.png" />
+		<bgm url="assets/bgm/EXE.mp3"/>
+	</map>
+
+<map id="外网_liuhunjie" name="流魂街">
+		<file url="assets/map/任天堂动漫外网地图/liuhunjie.swf" />
+		<img url="assets/map/任天堂动漫外网地图/liuhunjie.png" />
+		<bgm url="assets/bgm/Flowering Night.mp3"/>
+	</map>
+
+<map id="外网_louding" name="楼顶·2">
+		<file url="assets/map/任天堂动漫外网地图/louding.swf" />
+		<img url="assets/map/任天堂动漫外网地图/louding.png" />
+		<bgm url="assets/bgm/Frisk.mp3"/>
+	</map>
+
+<map id="外网_maliao" name="马里奥">
+		<file url="assets/map/任天堂动漫外网地图/maliao.swf" />
+		<img url="assets/map/任天堂动漫外网地图/maliao.png" />
+		<bgm url="assets/bgm/Linked Horizon - 紅蓮の弓矢 (红莲之弓矢) [mqms2].mp3"/>
+	</map>
+
+<map id="外网_map666" name="冰封断桥">
+		<file url="assets/map/任天堂动漫外网地图/map666.swf" />
+		<img url="assets/map/任天堂动漫外网地图/map666.png" />
+		<bgm url="assets/bgm/Luna Dial.mp3"/>
+	</map>
+
+<map id="外网_marine" name="海军">
+		<file url="assets/map/任天堂动漫外网地图/marine.swf" />
+		<img url="assets/map/任天堂动漫外网地图/marine.png" />
+		<bgm url="assets/bgm/X.mp3"/>
+	</map>
+
+<map id="外网_marine_city" name="海兵之城">
+		<file url="assets/map/任天堂动漫外网地图/marine_city.swf" />
+		<img url="assets/map/任天堂动漫外网地图/marine_city.png" />
+		<bgm url="assets/bgm/Z.mp3"/>
+	</map>
+
+<map id="外网_mishi" name="赤廊黑洞">
+		<file url="assets/map/任天堂动漫外网地图/mishi.swf" />
+		<img url="assets/map/任天堂动漫外网地图/mishi.png" />
+		<bgm url="assets/bgm/back.mp3"/>
+	</map>
+
+<map id="外网_muyecun" name="木叶村·2">
+		<file url="assets/map/任天堂动漫外网地图/muyecun.swf" />
+		<img url="assets/map/任天堂动漫外网地图/muyecun.png" />
+		<bgm url="assets/bgm/bleach.mp3"/>
+	</map>
+
+<map id="外网_muyezhi" name="紫藤庭">
+		<file url="assets/map/任天堂动漫外网地图/muyezhi.swf" />
+		<img url="assets/map/任天堂动漫外网地图/muyezhi.png" />
+		<bgm url="assets/bgm/bleachboss.mp3"/>
+	</map>
+
+<map id="外网_nami_home" name="娜美之家">
+		<file url="assets/map/任天堂动漫外网地图/nami_home.swf" />
+		<img url="assets/map/任天堂动漫外网地图/nami_home.png" />
+		<bgm url="assets/bgm/city.mp3"/>
+	</map>
+
+<map id="外网_naruto" name="火影">
+		<file url="assets/map/任天堂动漫外网地图/naruto.swf" />
+		<img url="assets/map/任天堂动漫外网地图/naruto.png" />
+		<bgm url="assets/bgm/coke.mp3"/>
+	</map>
+
+<map id="外网_phantom_guild" name="幻影公会">
+		<file url="assets/map/任天堂动漫外网地图/phantom_guild.swf" />
+		<img url="assets/map/任天堂动漫外网地图/phantom_guild.png" />
+		<bgm url="assets/bgm/congratulation.mp3"/>
+	</map>
+
+<map id="外网_po" name="蓝阶圣殿">
+		<file url="assets/map/任天堂动漫外网地图/po.swf" />
+		<img url="assets/map/任天堂动漫外网地图/po.png" />
+		<bgm url="assets/bgm/continue.mp3"/>
+	</map>
+
+<map id="外网_pojiu" name="落日古堡">
+		<file url="assets/map/任天堂动漫外网地图/pojiu.swf" />
+		<img url="assets/map/任天堂动漫外网地图/pojiu.png" />
+		<bgm url="assets/bgm/gura.mp3"/>
+	</map>
+
+<map id="外网_pubu233" name="瀑布之三">
+		<file url="assets/map/任天堂动漫外网地图/pubu233.swf" />
+		<img url="assets/map/任天堂动漫外网地图/pubu233.png" />
+		<bgm url="assets/bgm/ichigo.mp3"/>
+	</map>
+
+<map id="外网_pvz" name="植物大战僵尸">
+		<file url="assets/map/任天堂动漫外网地图/pvz.swf" />
+		<img url="assets/map/任天堂动漫外网地图/pvz.png" />
+		<bgm url="assets/bgm/kazuma.mp3"/>
+	</map>
+
+<map id="外网_railway" name="铁道">
+		<file url="assets/map/任天堂动漫外网地图/railway.swf" />
+		<img url="assets/map/任天堂动漫外网地图/railway.png" />
+		<bgm url="assets/bgm/loading.mp3"/>
+	</map>
+
+<map id="外网_rain" name="雨">
+		<file url="assets/map/任天堂动漫外网地图/rain.swf" />
+		<img url="assets/map/任天堂动漫外网地图/rain.png" />
+		<bgm url="assets/bgm/minren.mp3"/>
+	</map>
+
+<map id="外网_red" name="赤红">
+		<file url="assets/map/任天堂动漫外网地图/red.swf" />
+		<img url="assets/map/任天堂动漫外网地图/red.png" />
+		<bgm url="assets/bgm/naruto.mp3"/>
+	</map>
+
+<map id="外网_s3" name="夜街商店">
+		<file url="assets/map/任天堂动漫外网地图/s3.swf" />
+		<img url="assets/map/任天堂动漫外网地图/s3.png" />
+		<bgm url="assets/bgm/narutoboss.mp3"/>
+	</map>
+
+<map id="外网_sanren" name="三人">
+		<file url="assets/map/任天堂动漫外网地图/sanren.swf" />
+		<img url="assets/map/任天堂动漫外网地图/sanren.png" />
+		<bgm url="assets/bgm/op.mp3"/>
+	</map>
+
+<map id="外网_seabed" name="海底">
+		<file url="assets/map/任天堂动漫外网地图/seabed.swf" />
+		<img url="assets/map/任天堂动漫外网地图/seabed.png" />
+		<bgm url="assets/bgm/pubu.mp3"/>
+	</map>
+
+<map id="外网_seaside" name="海边">
+		<file url="assets/map/任天堂动漫外网地图/seaside.swf" />
+		<img url="assets/map/任天堂动漫外网地图/seaside.png" />
+		<bgm url="assets/bgm/re0.mp3"/>
+	</map>
+
+<map id="外网_senlin" name="森林·2">
+		<file url="assets/map/任天堂动漫外网地图/senlin.swf" />
+		<img url="assets/map/任天堂动漫外网地图/senlin.png" />
+		<bgm url="assets/bgm/sans.mp3"/>
+	</map>
+
+<map id="外网_shangdian" name="商店">
+		<file url="assets/map/任天堂动漫外网地图/shangdian.swf" />
+		<img url="assets/map/任天堂动漫外网地图/shangdian.png" />
+		<bgm url="assets/bgm/sasuke.mp3"/>
+	</map>
+
+<map id="外网_shenshu" name="神树">
+		<file url="assets/map/任天堂动漫外网地图/shenshu.swf" />
+		<img url="assets/map/任天堂动漫外网地图/shenshu.png" />
+		<bgm url="assets/bgm/select.mp3"/>
+	</map>
+
+<map id="外网_shihunjie" name="尸魂界">
+		<file url="assets/map/任天堂动漫外网地图/shihunjie.swf" />
+		<img url="assets/map/任天堂动漫外网地图/shihunjie.png" />
+		<bgm url="assets/bgm/shandong.mp3"/>
+	</map>
+
+<map id="外网_shihunjietongdao" name="尸魂界通道·2">
+		<file url="assets/map/任天堂动漫外网地图/shihunjietongdao.swf" />
+		<img url="assets/map/任天堂动漫外网地图/shihunjietongdao.png" />
+		<bgm url="assets/bgm/top_hh_theme.mp3"/>
+	</map>
+
+<map id="外网_shuangji" name="双极·2">
+		<file url="assets/map/任天堂动漫外网地图/shuangji.swf" />
+		<img url="assets/map/任天堂动漫外网地图/shuangji.png" />
+		<bgm url="assets/bgm/u.mp3"/>
+	</map>
+
+<map id="外网_snow" name="雪原">
+		<file url="assets/map/任天堂动漫外网地图/snow.swf" />
+		<img url="assets/map/任天堂动漫外网地图/snow.png" />
+		<bgm url="assets/bgm/village.mp3"/>
+	</map>
+
+<map id="外网_star" name="星空">
+		<file url="assets/map/任天堂动漫外网地图/star.swf" />
+		<img url="assets/map/任天堂动漫外网地图/star.png" />
+		<bgm url="assets/bgm/water.mp3"/>
+	</map>
+
+<map id="外网_suiji" name="金面帷幕">
+		<file url="assets/map/任天堂动漫外网地图/suiji.swf" />
+		<img url="assets/map/任天堂动漫外网地图/suiji.png" />
+		<bgm url="assets/bgm/win.mp3"/>
+	</map>
+
+<map id="外网_sunny" name="晴天">
+		<file url="assets/map/任天堂动漫外网地图/sunny.swf" />
+		<img url="assets/map/任天堂动漫外网地图/sunny.png" />
+		<bgm url="assets/bgm/wind.mp3"/>
+	</map>
+
+<map id="外网_sunny_inside" name="晴天室内">
+		<file url="assets/map/任天堂动漫外网地图/sunny_inside.swf" />
+		<img url="assets/map/任天堂动漫外网地图/sunny_inside.png" />
+		<bgm url="assets/bgm/winloop.mp3"/>
+	</map>
+
+<map id="外网_taikong" name="太空">
+		<file url="assets/map/任天堂动漫外网地图/taikong.swf" />
+		<img url="assets/map/任天堂动漫外网地图/taikong.png" />
+		<bgm url="assets/bgm/一护.mp3"/>
+	</map>
+
+<map id="外网_tiananmen" name="天安门">
+		<file url="assets/map/任天堂动漫外网地图/tiananmen.swf" />
+		<img url="assets/map/任天堂动漫外网地图/tiananmen.png" />
+		<bgm url="assets/bgm/一拳超人.mp3"/>
+	</map>
+
+<map id="外网_tianxiadiyiwudoudahuileitai" name="天下第一武道会">
+		<file url="assets/map/任天堂动漫外网地图/tianxiadiyiwudoudahuileitai.swf" />
+		<img url="assets/map/任天堂动漫外网地图/tianxiadiyiwudoudahuileitai.png" />
+		<bgm url="assets/bgm/七夜.mp3"/>
+	</map>
+
+<map id="外网_volcano" name="火山">
+		<file url="assets/map/任天堂动漫外网地图/volcano.swf" />
+		<img url="assets/map/任天堂动漫外网地图/volcano.png" />
+		<bgm url="assets/bgm/三元归一.mp3"/>
+	</map>
+
+<map id="外网_wenquan" name="温泉·2">
+		<file url="assets/map/任天堂动漫外网地图/wenquan.swf" />
+		<img url="assets/map/任天堂动漫外网地图/wenquan.png" />
+		<bgm url="assets/bgm/三千无名.mp3"/>
+	</map>
+
+<map id="外网_windows_7" name="Win7桌面">
+		<file url="assets/map/任天堂动漫外网地图/windows_7.swf" />
+		<img url="assets/map/任天堂动漫外网地图/windows_7.png" />
+		<bgm url="assets/bgm/两仪式.mp3"/>
+	</map>
+
+<map id="外网_woods" name="树林·2">
+		<file url="assets/map/任天堂动漫外网地图/woods.swf" />
+		<img url="assets/map/任天堂动漫外网地图/woods.png" />
+		<bgm url="assets/bgm/乔尼.mp3"/>
+	</map>
+
+<map id="外网_wuyingcun" name="雾影村">
+		<file url="assets/map/任天堂动漫外网地图/wuyingcun.swf" />
+		<img url="assets/map/任天堂动漫外网地图/wuyingcun.png" />
+		<bgm url="assets/bgm/乔鲁诺.mp3"/>
+	</map>
+
+<map id="外网_www" name="审判女神">
+		<file url="assets/map/任天堂动漫外网地图/www.swf" />
+		<img url="assets/map/任天堂动漫外网地图/www.png" />
+		<bgm url="assets/bgm/二乔.mp3"/>
+	</map>
+
+<map id="外网_xianshi" name="现世·2">
+		<file url="assets/map/任天堂动漫外网地图/xianshi.swf" />
+		<img url="assets/map/任天堂动漫外网地图/xianshi.png" />
+		<bgm url="assets/bgm/二段归刃.mp3"/>
+	</map>
+
+<map id="外网_xianshi2" name="现世之二">
+		<file url="assets/map/任天堂动漫外网地图/xianshi2.swf" />
+		<img url="assets/map/任天堂动漫外网地图/xianshi2.png" />
+		<bgm url="assets/bgm/五条悟.mp3"/>
+	</map>
+
+<map id="外网_xianshi-xi" name="现世·西">
+		<file url="assets/map/任天堂动漫外网地图/xianshi-xi.swf" />
+		<img url="assets/map/任天堂动漫外网地图/xianshi-xi.png" />
+		<bgm url="assets/bgm/五档.mp3"/>
+	</map>
+
+<map id="外网_xianshi_night" name="现世之夜">
+		<file url="assets/map/任天堂动漫外网地图/xianshi_night.swf" />
+		<img url="assets/map/任天堂动漫外网地图/xianshi_night.png" />
+		<bgm url="assets/bgm/今昔幻想乡.mp3"/>
+	</map>
+
+<map id="外网_xingkong" name="星河">
+		<file url="assets/map/任天堂动漫外网地图/xingkong.swf" />
+		<img url="assets/map/任天堂动漫外网地图/xingkong.png" />
+		<bgm url="assets/bgm/仗助.mp3"/>
+	</map>
+
+<map id="外网_xiumudazhai" name="朽木大宅">
+		<file url="assets/map/任天堂动漫外网地图/xiumudazhai.swf" />
+		<img url="assets/map/任天堂动漫外网地图/xiumudazhai.png" />
+		<bgm url="assets/bgm/但丁.mp3"/>
+	</map>
+
+<map id="外网_xuhuan" name="巨像之面">
+		<file url="assets/map/任天堂动漫外网地图/xuhuan.swf" />
+		<img url="assets/map/任天堂动漫外网地图/xuhuan.png" />
+		<bgm url="assets/bgm/佐助.mp3"/>
+	</map>
+
+<map id="外网_xuye" name="虚夜">
+		<file url="assets/map/任天堂动漫外网地图/xuye.swf" />
+		<img url="assets/map/任天堂动漫外网地图/xuye.png" />
+		<bgm url="assets/bgm/佩恩.mp3"/>
+	</map>
+
+<map id="外网_yanbi" name="岩壁">
+		<file url="assets/map/任天堂动漫外网地图/yanbi.swf" />
+		<img url="assets/map/任天堂动漫外网地图/yanbi.png" />
+		<bgm url="assets/bgm/信仰是为了虚幻之人.mp3"/>
+	</map>
+
+<map id="外网_yaoyuan" name="遥远">
+		<file url="assets/map/任天堂动漫外网地图/yaoyuan.swf" />
+		<img url="assets/map/任天堂动漫外网地图/yaoyuan.png" />
+		<bgm url="assets/bgm/全然不信3.mp3"/>
+	</map>
+
+<map id="外网_yewai" name="野外">
+		<file url="assets/map/任天堂动漫外网地图/yewai.swf" />
+		<img url="assets/map/任天堂动漫外网地图/yewai.png" />
+		<bgm url="assets/bgm/全然不信.mp3"/>
+	</map>
+
+<map id="外网_yexugong" name="夜虚宫">
+		<file url="assets/map/任天堂动漫外网地图/yexugong.swf" />
+		<img url="assets/map/任天堂动漫外网地图/yexugong.png" />
+		<bgm url="assets/bgm/八云紫.mp3"/>
+	</map>
+
+<map id="外网_yuzhibocun" name="宇智波村·2">
+		<file url="assets/map/任天堂动漫外网地图/yuzhibocun.swf" />
+		<img url="assets/map/任天堂动漫外网地图/yuzhibocun.png" />
+		<bgm url="assets/bgm/八神庵.mp3"/>
+	</map>
+
+<map id="外网_yuzhoudahuileitai" name="宇宙大擂台">
+		<file url="assets/map/任天堂动漫外网地图/yuzhoudahuileitai.swf" />
+		<img url="assets/map/任天堂动漫外网地图/yuzhoudahuileitai.png" />
+		<bgm url="assets/bgm/六魂羊.mp3"/>
+	</map>
+
+<map id="外网_zhandou" name="星夜钟楼">
+		<file url="assets/map/任天堂动漫外网地图/zhandou.swf" />
+		<img url="assets/map/任天堂动漫外网地图/zhandou.png" />
+		<bgm url="assets/bgm/六魂羊爸.mp3"/>
+	</map>
+
+<map id="外网_zoro_city" name="索隆之城">
+		<file url="assets/map/任天堂动漫外网地图/zoro_city.swf" />
+		<img url="assets/map/任天堂动漫外网地图/zoro_city.png" />
+		<bgm url="assets/bgm/冬狮郎.mp3"/>
+	</map>
+
+<map id="外网_zoulang" name="长廊">
+		<file url="assets/map/任天堂动漫外网地图/zoulang.swf" />
+		<img url="assets/map/任天堂动漫外网地图/zoulang.png" />
+		<bgm url="assets/bgm/冲田总司.mp3"/>
+	</map>
+
+<map id="外网_zudi" name="祖地">
+		<file url="assets/map/任天堂动漫外网地图/zudi.swf" />
+		<img url="assets/map/任天堂动漫外网地图/zudi.png" />
+		<bgm url="assets/bgm/决心鱼.mp3"/>
+	</map>
+
+<map id="外网_哈哈哈" name="哈哈哈">
+		<file url="assets/map/任天堂动漫外网地图/哈哈哈.swf" />
+		<img url="assets/map/任天堂动漫外网地图/哈哈哈.png" />
+		<bgm url="assets/bgm/凌舞吧,袖白雪!.mp3"/>
+	</map>
+
+<map id="外网_黑暗之城" name="黑暗之城">
+		<file url="assets/map/任天堂动漫外网地图/黑暗之城.swf" />
+		<img url="assets/map/任天堂动漫外网地图/黑暗之城.png" />
+		<bgm url="assets/bgm/剑心.mp3"/>
+	</map>
+	<map id="yzsm" name="鼬佐宿命之战">
+		<file url="assets/map/yzsm.swf" />
+		<img url="assets/map/yzsm.png" />
+	<bgm url="assets/bgm/3.mp3" rate="10"/>
+	</map>
+
+	<map id="swkj" name="神威空间">
+		<file url="assets/map/swkj.swf" />
+		<img url="assets/map/swkj.png" />
+		<bgm url="assets/bgm/5.mp3" rate="10"/>
+	</map>
+
+	<map id="csdt" name="测试地图">
+		<file url="assets/map/czdt.swf" />
+		<img url="assets/map/csdt.png" />
+		<bgm url="assets/bgm/5.mp3" rate="10"/>
+	</map>
+
+	<map id="sp" name="审判长廊">
+		<file url="assets/map/sp.swf" />
+		<img url="assets/map/sp.png" />
+		<bgm url="assets/bgm/1.mp3" rate="10"/>
+	</map>
+
+	<map id="win7" name="win7电脑桌面">
+		<file url="assets/map/win7.swf" />
+		<img url="assets/map/win7.png" />
+		<bgm url="assets/bgm/1.mp3" rate="10"/>
+	</map>
+
+	<map id="lt" name="擂台">
+	<file url="assets/map/boxingring.swf" />
+	<img url="assets/map/boxingring.jpg" />
+    <bgm url="assets/bgm/1.mp3" rate="10"/>
+	</map>
+
+	<map id="jdc" name="忍者决斗场">
+		<file url="assets/map/jdc.swf" />
+		<img url="assets/map/jdc.jpg" />
+		<bgm url="assets/bgm/1.mp3" rate="10"/>
+	</map>
+
+	<map id="aj" name="埃及金字塔">
+		<file url="assets/map/aj.swf" />
+		<img url="assets/map/aj.png" />
+		<bgm url="assets/bgm/1.mp3" rate="10"/>
+	</map>
+
+	<map id="sjjl" name="树界降临">
+		<file url="assets/map/sjjl.swf" />
+		<img url="assets/map/sjjl.jpg" />
+		<bgm url="assets/bgm/1.mp3" rate="10"/>
+	</map>
+
+	<map id="myxc" name="木叶新春">
+		<file url="assets/map/myxc.swf" />
+		<img url="assets/map/myxc.png" />
+		<bgm url="assets/bgm/1.mp3" rate="10"/>
+	</map>
+
+	<map id="neixin" name="内心世界">
+		<file url="assets/map/neixin.data" />
+		<img url="assets/map/neixin.png" />
+		<bgm url="assets/bgm/1.mp3" rate="10"/>
+	</map>
+
+	<map id="swsl" name="死亡森林">
+		<file url="assets/map/swsl.swf" />
+		<img url="assets/map/swsl.jpg" />
+		<bgm url="assets/bgm/2.mp3" rate="10"/>
+	</map>
+
+	<map id="zjgzz" name="终结谷之战">
+		<file url="assets/map/zjgzz.swf" />
+		<img url="assets/map/zjgzz.png" />
+		<bgm url="assets/bgm/2.mp3" rate="10"/>
+	</map>
+
+	<map id="xly" name="训练营">
+		<file url="assets/map/xly.swf" />
+		<img url="assets/map/xly.png" />
+		<bgm url="assets/bgm/3.mp3" rate="10"/>
+	</map>
+
+	<map id="rjdz" name="第四次忍界大战">
+		<file url="assets/map/rjdz.swf" />
+		<img url="assets/map/rjdz.png" />
+		<bgm url="assets/bgm/3.mp3" rate="10"/>
+	</map>
+
+	<map id="ldd" name="龙地洞">
+		<file url="assets/map/ldd.swf" />
+		<img url="assets/map/ldd.png" />
+		<bgm url="assets/bgm/3.mp3" rate="10"/>
+	</map>
+
+	<map id="wxyd" name="无限月读">
+		<file url="assets/map/wxyd.swf" />
+		<img url="assets/map/wxyd.jpg" />
+		<bgm url="assets/bgm/3.mp3" rate="10"/>
+	</map>
+
+	<map id="hhy" name="后花园">
+		<file url="assets/map/hhy.swf" />
+		<img url="assets/map/hhy.png" />
+		<bgm url="assets/bgm/4.mp3" rate="10"/>
+	</map>
+
+	<map id="sm" name="沙坑">
+		<file url="assets/map/sm.swf" />
+		<img url="assets/map/sm.png" />
+		<bgm url="assets/bgm/" rate="10"/>
+	</map>
+
+	<map id="smkj" name="异界空间">
+		<file url="assets/map/training.swf" />
+		<img url="assets/map/training.png" />
+		<bgm url="assets/bgm/5.mp3" rate="10"/>
+	</map>
+
+	<map id="s" name="流水">
+		<file url="assets/map/s.swf" />
+		<img url="assets/map/s.png" />
+		<bgm url="assets/bgm/2.mp3" rate="10"/>
+	</map>
+
+	<map id="yg" name="月光">
+		<file url="assets/map/yg.swf" />
+		<img url="assets/map/yg.png" />
+		<bgm url="assets/bgm/2.mp3" rate="10"/>
+	</map>
+
+	<map id="宫殿" name="宫殿">
+		<file url="assets/map/宫殿.swf" />
+		<img url="assets/map/宫殿.png" />
+		<bgm url="assets/bgm/2.mp3" rate="10"/>
+	</map>
+
+	<map id="hhc" name="航海船">
+		<file url="assets/map/hhc.swf" />
+		<img url="assets/map/hhc.png" />
+		<bgm url="assets/bgm/2.mp3" rate="10"/>
+	</map>
+
+	<map id="school" name="忍者学校教学楼">
+		<file url="assets/map/school.swf" />
+		<img url="assets/map/school.png" />
+	<bgm url="assets/bgm/4.mp3" rate="10"/>
+	</map>
+
+	<map id="jw" name="九尾牢笼">
+		<file url="assets/map/jw.swf" />
+		<img url="assets/map/jw.png" />
+		<bgm url="assets/bgm/2.mp3" rate="10"/>
+	</map>
+
+	<map id="rjdzzc" name=".战场">
+		<file url="assets/map/rjdzzc.swf" />
+		<img url="assets/map/rjdzzc.png" />
+		<bgm url="assets/bgm/3.mp3" rate="10"/>
+	</map>
+
+	<map id="bs" name="冰山">
+		<file url="assets/map/bs.swf" />
+		<img url="assets/map/bs.png" />
+		<bgm url="assets/bgm/3.mp3" rate="10"/>
+	</map>
+
+	<map id="dswjd" name="大蛇丸的基地">
+		<file url="assets/map/dswjd.swf" />
+		<img url="assets/map/dswjd.png" />
+		<bgm url="assets/bgm/3.mp3" rate="10"/>
+	</map>
+
+	<map id="ml" name="超级马里奥">
+		<file url="assets/map/ml.swf" />
+		<img url="assets/map/ml.png" />
+		<bgm url="assets/bgm/3.mp3" rate="10"/>
+	</map>
+
+	<map id="xueshan" name="雪山">
+		<file url="assets/map/xueshan.swf" />
+		<img url="assets/map/xueshan.png" />
+		<bgm url="assets/bgm/3.mp3" rate="10"/>
+	</map>
+
+	<map id="szg" name="沙之国">
+		<file url="assets/map/szg.swf" />
+		<img url="assets/map/szg.png" />
+		<bgm url="assets/bgm/4.mp3" rate="10"/>
+	</map>
+
+	<map id="zrks" name="中忍考试">
+		<file url="assets/map/zrks.swf" />
+		<img url="assets/map/zrks.png" />
+		<bgm url="assets/bgm/4.mp3" rate="10"/>
+	</map>
+
+	<map id="syc" name="砂隐村">
+		<file url="assets/map/syc.swf" />
+		<img url="assets/map/syc.png" />
+		<bgm url="assets/bgm/5.mp3" rate="10"/>
+	</map>
+
+	<map id="yy" name="雨隐村">
+		<file url="assets/map/yy.swf" />
+		<img url="assets/map/yy.png" />
+		<bgm url="assets/bgm/5.mp3" rate="10"/>
+	</map>
+
+	<map id="shamo" name="沙漠">
+		<file url="assets/map/shamo.swf" />
+		<img url="assets/map/shamo.png" />
+		<bgm url="assets/bgm/5.mp3" rate="10"/>
+	</map>
+
+	<map id="hl" name="荒林">
+		<file url="assets/map/hl.swf" />
+		<img url="assets/map/hl.png" />
+		<bgm url="assets/bgm/5.mp3" rate="10"/>
+	</map>
+
+	<map id="diaoqiao" name="天地桥">
+		<file url="assets/map/diaoqiao.swf" />
+		<img url="assets/map/diaoqiao.png" />
+		<bgm url="assets/bgm/5.mp3" rate="10"/>
+	</map>
+
+	<map id="h" name="黄昏">
+		<file url="assets/map/h.swf" />
+		<img url="assets/map/h.png" />
+		<bgm url="assets/bgm/5.mp3" rate="10"/>
+	</map>
+
+	<map id="dq" name="大桥">
+		<file url="assets/map/dq.swf" />
+		<img url="assets/map/dq.png" />
+		<bgm url="assets/bgm/5.mp3" rate="10"/>
+	</map>
+	<map id="sl" name="树林">
+		<file url="assets/map/sl.swf" />
+		<img url="assets/map/sl.png" />
+		<bgm url="assets/bgm/3.mp3" rate="10"/>
+	</map>
+
+	<map id="jwbl" name="九尾暴乱">
+		<file url="assets/map/jwbl.swf" />
+		<img url="assets/map/jwbl.png" />
+		<bgm url="assets/bgm/3.mp3" rate="10"/>
+	</map>
 </map_config>
