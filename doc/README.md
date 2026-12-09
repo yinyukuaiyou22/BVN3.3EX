@@ -35,6 +35,8 @@ doc/
 ├── decisions-人物包整合.md       人物包按作者分组重写 fighter.xml/select.xml 的结论与待定问题（select 排版不变）
 ├── decisions-ai-link-chain.md   HELL/CRAZY 随机纽带连招的决策与执行记录（2026-10-12/13）
 ├── decisions-agents-md-slim.md  AGENTS.md 精简决策（三段骨架的来源；基线 tag snapshot/pre-agents-slim-2026-11-02-1034）
+├── decisions-screenpad-control-visibility.md  屏幕按键切人后显隐跟随真实 P1 通道（结论 + 理由 + 待定）
+├── decisions-screenpad-control-persistence.md 屏幕按键控制权回退（restart/TAG/joyTarget）的修理方案对比与验收矩阵
 ├── 未入包角色清单.md            精简包缺口：2026-11-01 基准下 352 个 / 5612 MB 未入包，附作者与体积
 ├── 37-extended/                  3.7 扩展版参考源码的拆解与移植参考（6 册 + 术语表，2026-11-17 建）
 │   ├── 00-README.md                目标/约束/优先级 + 事实基线 + 六册导航
@@ -128,6 +130,8 @@ doc/
 | 人物包整合（按作者分组重写 fighter.xml/select.xml） | [`decisions-人物包整合.md`](decisions-人物包整合.md) |
 | HELL/CRAZY 随机纽带连招 | [`decisions-ai-link-chain.md`](decisions-ai-link-chain.md) + `CLAUDE.md`「随机纽带连招约定」 |
 | AGENTS.md 为什么这么瘦 / 三段骨架怎么来的 | [`decisions-agents-md-slim.md`](decisions-agents-md-slim.md) |
+| 切到 2P 后必杀/卍解/辅助键不显示 | [`decisions-screenpad-control-visibility.md`](decisions-screenpad-control-visibility.md) |
+| 切到 2P 后重启战斗/TAG 换人控制回退、切换按钮不同步 | [`decisions-screenpad-control-persistence.md`](decisions-screenpad-control-persistence.md) |
 | 类/方法签名速查 | [`_api_doc.txt`](_api_doc.txt) |
 | 走查工程结构 / 模块清单 | [`architecture.md`](architecture.md) |
 | 改移动端 UI / 触控 / 手柄 / 选人 / Debugger / 打 APK | [`runtime-pitfalls.md`](runtime-pitfalls.md)（无法解释的点不动 / 旧图不刷新 / 按钮消失 / 日志抓不到，先看它） |
