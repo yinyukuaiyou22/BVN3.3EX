@@ -24,6 +24,8 @@
 2. TAG 换人 `addFighter()`（`GameCtrl.as:404-447`）同样按队伍重建控制器；TAG 模式切到 2P 后换人，新上场的 P2 角色会读回 `"P2"` 通道。
 3. 切换按钮（颜色/文字）仍按 `_controllingP1` 显示，未与实际路由同步；上述回退发生时，按钮可能显示与实际控制方不一致。
 
+以上 1-3 的修理方案见 [`decisions-screenpad-control-persistence.md`](decisions-screenpad-control-persistence.md)。
+
 ## 验收
 
 - 练习模式：P1 选不能卍解的角色、P2 选能卍解的角色，P2 气满 → 切到 P2，卍解键出现；切回 P1，卍解键消失。
