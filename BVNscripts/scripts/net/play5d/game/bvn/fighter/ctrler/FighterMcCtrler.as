@@ -150,6 +150,12 @@ package net.play5d.game.bvn.fighter.ctrler
          this._actionCtrler = param1;
       }
       
+      /** 只读：当前动作控制器（屏幕按键据此判断谁在读 P1 通道） */
+      public function getActionCtrler() : IFighterActionCtrl
+      {
+         return this._actionCtrler;
+      }
+      
       /** 换人模式：外部时停期间封输入（由 TagModeCtrler 开关，结束时务必复位） */
       public function setTagFreeze(param1:Boolean) : void
       {
