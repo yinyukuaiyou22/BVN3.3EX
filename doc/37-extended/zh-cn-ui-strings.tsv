@@ -1,0 +1,227 @@
+id	section	key_path	original	chinese	context_limit
+1	主菜单	GameInterfaceManager.getGameMenu / ARCADE MODE	ARCADE MODE	街机模式	主菜单
+2	主菜单	GameInterfaceManager.getGameMenu / SINGLE MODE	SINGLE MODE	单人模式	街机模式子项
+3	主菜单	GameInterfaceManager.getGameMenu / TEAM MODE	TEAM MODE	组队模式	街机模式子项
+4	主菜单	GameInterfaceManager.getGameMenu / BATTLE MODE	BATTLE MODE	对战模式	主菜单
+5	主菜单	GameInterfaceManager.getGameMenu / 1 VS 1	1 VS 1	1 对 1	对战/观战子项
+6	主菜单	GameInterfaceManager.getGameMenu / 1 VS 2	1 VS 2	1 对 2	对战/观战子项
+7	主菜单	GameInterfaceManager.getGameMenu / 2 VS 2	2 VS 2	2 对 2	对战/观战子项
+8	主菜单	GameInterfaceManager.getGameMenu / Team Mode	Team Mode	组队模式	对战/观战子项
+9	主菜单	GameInterfaceManager.getGameMenu / MULTIPLAYER	MULTIPLAYER	多人模式	主菜单
+10	主菜单	GameInterfaceManager.getGameMenu / Local 1 VS 1	Local 1 VS 1	本地 1 对 1	多人模式子项
+11	主菜单	GameInterfaceManager.getGameMenu / Local 3 VS 3	Local 3 VS 3	本地 3 对 3	多人模式子项
+12	主菜单	GameInterfaceManager.getGameMenu / MUSOU	MUSOU	无双模式	主菜单
+13	主菜单	GameInterfaceManager.getGameMenu / STORY MODE	STORY MODE	故事模式	无双模式子项
+14	主菜单	GameInterfaceManager.getGameMenu / WATCHMODE	WATCHMODE	观战模式	主菜单
+15	主菜单	GameInterfaceManager.getGameMenu / ENDLESS MODE	ENDLESS MODE	无尽模式	新 UI 已过滤，仅备查
+16	主菜单	GameInterfaceManager.getGameMenu / TRAINING	TRAINING	训练模式	主菜单
+17	主菜单	GameInterfaceManager.getGameMenu / OPTION	OPTION	设置	主菜单
+18	主菜单	GameInterfaceManager.getGameMenu / OTHER	OTHER	其他	主菜单
+19	主菜单	GameInterfaceManager.getGameMenu / CHANGELOG	CHANGELOG	更新日志	其他子项
+20	主菜单	GameInterfaceManager.getGameMenu / CREDITS	CREDITS	制作人员	其他子项
+21	主菜单描述	MenuBtnGroup.DESCRIPTIONS["ARCADE MODE"]	Fight your way up the ladder.	一路挑战，登顶联赛。	主菜单描述
+22	主菜单描述	MenuBtnGroup.DESCRIPTIONS["SINGLE MODE"]	Take on the ladder with one fighter.	单人挑战联赛。	主菜单描述
+23	主菜单描述	MenuBtnGroup.DESCRIPTIONS["TAG TEAM"]	Take on the ladder with a full tag team.	以完整队伍挑战联赛。	主菜单描述（键名保留）
+24	主菜单描述	MenuBtnGroup.DESCRIPTIONS["TEAM MODE"]	Take on the ladder with a full tag team.	以完整队伍挑战联赛。	新增键，匹配实际菜单 TEAM MODE
+25	主菜单描述	MenuBtnGroup.DESCRIPTIONS["BATTLE MODE"]	Fight the computer with the rules you choose.	自选规则，对战电脑。	主菜单描述
+26	主菜单描述	MenuBtnGroup.DESCRIPTIONS["BATTLE MODE>1 VS 1"]	One fighter against one opponent.	一名角色对一名对手。	对战模式描述
+27	主菜单描述	MenuBtnGroup.DESCRIPTIONS["BATTLE MODE>1 VS 2"]	One fighter against two opponents.	一名角色对两名对手。	对战模式描述
+28	主菜单描述	MenuBtnGroup.DESCRIPTIONS["BATTLE MODE>2 VS 2"]	Two fighters against two opponents.	两名角色对两名对手。	对战模式描述
+29	主菜单描述	MenuBtnGroup.DESCRIPTIONS["BATTLE MODE>TAG TEAM"]	A full tag team against a full tag team.	完整队伍对完整队伍。	对战模式描述（键名保留）
+30	主菜单描述	MenuBtnGroup.DESCRIPTIONS["BATTLE MODE>TEAM MODE"]	A full tag team against a full tag team.	完整队伍对完整队伍。	新增键，匹配实际菜单 Team Mode
+31	主菜单描述	MenuBtnGroup.DESCRIPTIONS["MULTIPLAYER"]	Play against a friend on the same device.	同一设备上与朋友对战。	多人模式描述
+32	主菜单描述	MenuBtnGroup.DESCRIPTIONS["LOCAL 1 VS 1"]	Two players, one fighter each.	两名玩家，各选一名角色。	多人模式描述
+33	主菜单描述	MenuBtnGroup.DESCRIPTIONS["LOCAL 3 VS 3"]	Two players, tag teams of three.	两名玩家，各带三名角色组队。	多人模式描述
+34	主菜单描述	MenuBtnGroup.DESCRIPTIONS["MUSOU"]	Fight through the story map.	在故事地图上战斗。	无双模式描述
+35	主菜单描述	MenuBtnGroup.DESCRIPTIONS["STORY MODE"]	Battle after battle across the world map.	穿越世界地图，连续作战。	故事模式描述
+36	主菜单描述	MenuBtnGroup.DESCRIPTIONS["WATCHMODE"]	Sit back and watch the computer fight.	观战电脑对战。	观战模式描述
+37	主菜单描述	MenuBtnGroup.DESCRIPTIONS["WATCHMODE>1 VS 1"]	Watch two fighters go head to head.	观看两名角色单挑。	观战模式描述
+38	主菜单描述	MenuBtnGroup.DESCRIPTIONS["WATCHMODE>1 VS 2"]	Watch one fighter face two opponents.	观看一名角色对战两名对手。	观战模式描述
+39	主菜单描述	MenuBtnGroup.DESCRIPTIONS["WATCHMODE>2 VS 2"]	Watch two teams of two fight it out.	观看两支两人队伍对战。	观战模式描述
+40	主菜单描述	MenuBtnGroup.DESCRIPTIONS["WATCHMODE>TAG TEAM"]	Watch two full tag teams clash.	观看两支完整队伍交锋。	观战模式描述（键名保留）
+41	主菜单描述	MenuBtnGroup.DESCRIPTIONS["WATCHMODE>TEAM MODE"]	Watch two full tag teams clash.	观看两支完整队伍交锋。	新增键，匹配实际菜单 Team Mode
+42	主菜单描述	MenuBtnGroup.DESCRIPTIONS["TRAINING"]	Practice combos and test your moves.	练习连招，测试招式。	训练模式描述
+43	主菜单描述	MenuBtnGroup.DESCRIPTIONS["OPTION"]	Adjust HUD, gamepad, gameplay, audio and graphics.	调整 HUD、手柄、玩法、音频与画面。	设置入口描述
+44	主菜单描述	MenuBtnGroup.DESCRIPTIONS["OTHER"]	Read the changelog and meet the people behind the game.	查看更新日志与制作人员。	其他入口描述
+45	主菜单描述	MenuBtnGroup.DESCRIPTIONS["CHANGELOG"]	See what is new in this version.	查看本版更新内容。	更新日志描述
+46	主菜单描述	MenuBtnGroup.DESCRIPTIONS["CREDITS"]	Meet the people behind the game.	认识游戏背后的制作团队。	制作人员描述
+47	主菜单提示	MenuBtnGroup._prompts	UP / DOWN : SELECT     OK : CONFIRM     BACK : RETURN	上下：选择     OK：确认     返回：退出	底部操作提示
+48	设置分页	OptionsData.tab(gameplay)	Gameplay	玩法	设置分页
+49	设置分页	OptionsData.tab(graphics)	Graphics	画面	设置分页
+50	设置分页	OptionsData.tab(camera)	Camera	镜头	设置分页
+51	设置分页	OptionsData.tab(audio)	Audio	音频	设置分页
+52	设置分页	OptionsData.tab(controls)	Controls	操作	设置分页
+53	设置标签	OptionsData / GameInterfaceManager	Com Level	电脑难度	玩法
+54	设置标签	OptionsData / GameInterfaceManager	Fighter HP	角色血量	玩法
+55	设置标签	OptionsData / GameInterfaceManager	Fight Time	回合时间	玩法
+56	设置标签	OptionsData / GameInterfaceManager	Rounds	回合数	玩法
+57	设置标签	OptionsData / GameInterfaceManager	Screen Mode	屏幕模式	玩法
+58	设置标签	OptionsData / GameInterfaceManager	Map Resolution	地图分辨率	画面
+59	设置标签	OptionsData / GameInterfaceManager	Frame Rate	帧率	画面
+60	设置标签	OptionsData / GameInterfaceManager	Reflection	地面反射	画面
+61	设置标签	OptionsData / GameInterfaceManager	Shadow	阴影	画面
+62	设置标签	OptionsData / GameInterfaceManager	Motion Blur	动态模糊	画面
+63	设置标签	OptionsData / GameInterfaceManager	Screen Shake	屏幕震动	画面
+64	设置标签	OptionsData / GameInterfaceManager	Performance Mode	性能模式	画面
+65	设置标签	OptionsData / GameInterfaceManager	Shine	辉光	画面
+66	设置标签	OptionsData / GameInterfaceManager	Anti-Aliasing	抗锯齿	画面
+67	设置标签	OptionsData / GameInterfaceManager	Map Cache	地图缓存	画面
+68	设置标签	OptionsData / GameInterfaceManager	Quality	画质	桌面端旧项，移动端不显示
+69	设置标签	OptionsData / GameInterfaceManager	Camera Distance	镜头距离	镜头
+70	设置标签	OptionsData / GameInterfaceManager	Scaled Fighter Camera	角色缩放镜头	镜头
+71	设置标签	OptionsData / GameInterfaceManager	Closest Zoom	最近缩放	镜头
+72	设置标签	OptionsData / GameInterfaceManager	Dynamic Camera	动态镜头	镜头
+73	设置标签	OptionsData / GameInterfaceManager	Sound Effects	音效	音频
+74	设置标签	OptionsData / GameInterfaceManager	Music	音乐	音频
+75	设置标签	OptionsData / GameInterfaceManager	P1 Key Set	P1 按键设置	操作
+76	设置标签	OptionsData / GameInterfaceManager	P2 Key Set	P2 按键设置	操作
+77	设置标签	OptionsData / GameInterfaceManager	Operate Mode	操作模式	操作
+78	设置标签	OptionsData / GameInterfaceManager	Apply And Return	应用并返回	多个分页底部
+79	设置标签	OptionsData / GameInterfaceManager	HUD Layout	HUD 布局	旧设置项
+80	设置标签	OptionsData / GameInterfaceManager	Gamepad	手柄	旧设置项
+81	设置标签	OptionsData / GameInterfaceManager	Check Update	检查更新	旧设置项
+82	设置值	OptionsData.opt / choice	Very Easy	非常简单	电脑难度
+83	设置值	OptionsData.opt / choice	Easy	简单	电脑难度
+84	设置值	OptionsData.opt / choice	Normal	普通	电脑难度/操作模式
+85	设置值	OptionsData.opt / choice	Hard	困难	电脑难度
+86	设置值	OptionsData.opt / choice	Very Hard	非常困难	电脑难度
+87	设置值	OptionsData.opt / choice	Super Hard	超级困难	电脑难度
+88	设置值	OptionsData.opt / choice	No Hope	绝望	电脑难度
+89	设置值	OptionsData.opt / choice	Hell	地狱	电脑难度
+90	设置值	OptionsData.opt / choice	30s	30 秒	回合时间
+91	设置值	OptionsData.opt / choice	60s	60 秒	回合时间
+92	设置值	OptionsData.opt / choice	90s	90 秒	回合时间
+93	设置值	OptionsData.opt / choice	120s	120 秒	回合时间
+94	设置值	OptionsData.opt / choice	180s	180 秒	回合时间
+95	设置值	OptionsData.opt / choice	∞	∞	保留符号
+96	设置值	OptionsData.opt / choice	1 Round	1 回合	回合数
+97	设置值	OptionsData.opt / choice	3 Rounds	3 回合	回合数
+98	设置值	OptionsData.opt / choice	5 Rounds	5 回合	回合数
+99	设置值	OptionsData.opt / choice	Fullscreen	全屏	屏幕模式
+100	设置值	OptionsData.opt / choice	PS2	PS2	保留
+101	设置值	OptionsData.opt / choice	16:9	16:9	保留
+102	设置值	OptionsData.opt / choice	18:9	18:9	保留
+103	设置值	OptionsData.opt / choice	21:9	21:9	保留
+104	设置值	OptionsData.opt / choice	Fill	填充	屏幕模式
+105	设置值	OptionsData.opt / choice	50%	50%	地图分辨率
+106	设置值	OptionsData.opt / choice	75%	75%	地图分辨率
+107	设置值	OptionsData.opt / choice	100%	100%	地图分辨率
+108	设置值	OptionsData.opt / choice	24	24	帧率
+109	设置值	OptionsData.opt / choice	30	30	帧率
+110	设置值	OptionsData.opt / choice	45	45	帧率
+111	设置值	OptionsData.opt / choice	60	60	帧率
+112	设置值	OptionsData.opt / choice	Off	关闭	多个开关
+113	设置值	OptionsData.opt / choice	On	开启	多个开关
+114	设置值	OptionsData.opt / choice	Low	低	画质/辉光/反射
+115	设置值	OptionsData.opt / choice	Medium	中	画质/辉光
+116	设置值	OptionsData.opt / choice	High	高	画质/辉光/反射
+117	设置值	OptionsData.opt / choice	Best	最佳	画质
+118	设置值	OptionsData.opt / choice	BG Only	仅背景	地图缓存
+119	设置值	OptionsData.opt / choice	BG + Map	背景 + 地图	地图缓存
+120	设置值	OptionsData.opt / choice	Far	远	镜头距离
+121	设置值	OptionsData.opt / choice	Close	近	镜头距离
+122	设置值	OptionsData.opt / choice	Very Close	很近	镜头距离
+123	设置值	OptionsData.opt / choice	No Limit	无限制	最近缩放
+124	设置值	OptionsData.opt / choice	Classic	经典	操作模式
+125	设置描述	OptionsData.desc / getSettingMenu.desc	Difficulty of computer opponents.	电脑对手的难度。	玩法
+126	设置描述	OptionsData.desc / getSettingMenu.desc	Health of every fighter compared to normal.	所有角色的血量倍率。	玩法
+127	设置描述	OptionsData.desc / getSettingMenu.desc	Time limit of each round.	每回合的时间限制。	玩法
+128	设置描述	OptionsData.desc / getSettingMenu.desc	Number of rounds needed to win a match.	赢得一场比赛所需回合数。	玩法
+129	设置描述	OptionsData.desc / getSettingMenu.desc	Fullscreen stretches to the whole screen. PS2 keeps the original ratio. 16:9, 18:9 and 21:9 fit a box of that ratio. Fill zooms to cover the screen and may crop the edges.	全屏拉伸；PS2 保持原比例；16:9/18:9/21:9 按比例适配；填充会放大并可能裁边。	玩法
+130	设置描述	OptionsData.desc / getSettingMenu.desc	Texture resolution of the cached map. Lower is lighter but blurrier. Applies from the next match.	缓存地图的纹理分辨率。越低越省性能但越模糊，下一场生效。	画面
+131	设置描述	OptionsData.desc / getSettingMenu.desc	Target frames per second.	目标帧率。	画面
+132	设置描述	OptionsData.desc / getSettingMenu.desc	Mirror reflection of fighters on the floor of MUGEN stages. Applies from the next match.	MUGEN 地图地面上的角色倒影，下一场生效。	画面
+133	设置描述	OptionsData.desc / getSettingMenu.desc	Draw shadows under fighters.	在角色脚下绘制阴影。	画面
+134	设置描述	OptionsData.desc / getSettingMenu.desc	Blur trails on fast moves.	快速移动时产生残影。	画面
+135	设置描述	OptionsData.desc / getSettingMenu.desc	Shake the screen on heavy hits.	重击时震动屏幕。	画面
+136	设置描述	OptionsData.desc / getSettingMenu.desc	Reduce effects for smoother play on slow devices.	减少特效，让低配设备更流畅。	画面
+137	设置描述	OptionsData.desc / getSettingMenu.desc	Glow strength on effects.	特效辉光强度。	画面
+138	设置描述	OptionsData.desc / getSettingMenu.desc	Smooth jagged edges.	平滑锯齿边缘。	画面
+139	设置描述	OptionsData.desc / getSettingMenu.desc	GPU-cache the map layers. Off is the original rendering. Applies from the next match.	用 GPU 缓存地图图层；关闭为原始渲染，下一场生效。	画面
+140	设置描述	OptionsData.desc / getSettingMenu.desc	Overall rendering quality.	整体渲染质量。	桌面端旧项
+141	设置描述	OptionsData.desc / getSettingMenu.desc	How close the camera stays to the fighters. Closer also limits how far apart the fighters can move. Applies from the next match.	镜头与角色的距离；越近，角色可分开的距离越小，下一场生效。	镜头
+142	设置描述	OptionsData.desc / getSettingMenu.desc	On stages with scaled-up fighters, pull the camera back to match. Off keeps the original zoom.	角色放大的地图上自动拉远镜头；关闭保持原始缩放。	镜头
+143	设置描述	OptionsData.desc / getSettingMenu.desc	How close the camera may zoom in when fighters are near each other, on stages with scaled-up fighters. Lower is farther. 1.0x shows the whole stage.	角色靠近时镜头可拉近的极限；数值越低越远，1.0x 显示完整地图。	镜头
+144	设置描述	OptionsData.desc / getSettingMenu.desc	Cinematic zoom and letterbox on assists, Wankai and Super Bisha.	辅助、卍解与超必杀时使用电影式缩放与黑边。	镜头
+145	设置描述	OptionsData.desc / getSettingMenu.desc	Volume of sound effects and voices.	音效与语音音量。	音频
+146	设置描述	OptionsData.desc / getSettingMenu.desc	Volume of background music.	背景音乐音量。	音频
+147	设置描述	OptionsData.desc / getSettingMenu.desc	Change the keyboard keys of player 1.	修改玩家 1 的键盘按键。	操作
+148	设置描述	OptionsData.desc / getSettingMenu.desc	Change the keyboard keys of player 2.	修改玩家 2 的键盘按键。	操作
+149	设置描述	OptionsData.desc / getSettingMenu.desc	Normal or classic command input.	普通或经典指令输入。	操作
+150	设置描述	OptionsData.desc / getSettingMenu.desc	Save the settings and go back to the menu.	保存设置并返回菜单。	多个分页
+151	设置描述	OptionsData.desc / getSettingMenu.desc	Move and resize the on-screen buttons.	移动并调整屏幕按键大小。	旧设置项
+152	设置描述	OptionsData.desc / getSettingMenu.desc	Map the buttons of your controller.	映射手柄按键。	旧设置项
+153	设置描述	OptionsData.desc / getSettingMenu.desc	Open the update page.	打开更新页面。	旧设置项
+154	设置页文案	OptionsScreen	OPTIONS	选项	设置页竖排标题
+155	设置页文案	OptionsScreen	Return	返回	触摸/键盘/手柄提示
+156	设置页文案	OptionsScreen	Tap Arrows / Drag Slider To Change	点击箭头 / 拖动滑块调整	触摸提示
+157	设置页文案	OptionsScreen	Select	选择	键盘/手柄提示
+158	设置页文案	OptionsScreen	Change	调整	键盘/手柄提示
+159	设置页文案	OptionsScreen	Confirm	确认	键盘/手柄提示
+160	设置页文案	OptionsScreen	Select Section	选择分页	键盘提示
+161	设置页文案	OptionsScreen	Select Setting	选择设置项	键盘提示
+162	设置页文案	OptionsScreen	Change Setting	调整设置	键盘提示
+163	补丁说明	GameInterfaceManager CHANGELOG 标题	Pre Release Patch Fix	预发布修复补丁	补丁弹窗标题
+164	补丁说明	GameInterfaceManager CHANGELOG 行	Fix Some Incorrect Camera	修复部分镜头问题	补丁弹窗正文
+165	补丁说明	GameInterfaceManager CHANGELOG 行	Optimizing Mugen Stage	优化 MUGEN 地图	补丁弹窗正文
+166	补丁说明	GameInterfaceManager CHANGELOG 行	Add Reflection Graphics	新增地面反射效果	补丁弹窗正文
+167	补丁说明	GameInterfaceManager CHANGELOG 行	Re-Adjust Tag Team Logic	调整组队模式逻辑	补丁弹窗正文
+168	补丁说明	GameInterfaceManager CHANGELOG 行	Add Compatibility to run 3d Stage	新增 3D 地图兼容	补丁弹窗正文
+169	补丁弹窗	ChangelogPopup	TAP ANYWHERE TO CLOSE	点击任意处关闭	底部提示
+170	暂停菜单	PauseMenuUI.TITLE	PAUSE	暂停	左侧面板大标题
+171	暂停菜单	PauseMenuUI.SUBTITLE	GAME PAUSED	游戏已暂停	左侧面板副标题
+172	暂停菜单	PauseDialog 按钮	CONTINUE	继续游戏	显示 text，label 保留
+173	暂停菜单	PauseDialog 按钮	MOVE LIST	招式表	显示 text，label 保留
+174	暂停菜单	PauseDialog 按钮	RESTART BATTLE	重新开始	显示 text，label 保留
+175	暂停菜单	PauseDialog 按钮	BACK TO MENU	返回主菜单	label 为 GAME TITLE
+176	暂停菜单	PauseDialog.confrim	BACK TITLE?	返回主菜单？	主文案
+177	暂停菜单	PauseDialog.confrim	Back to Menu?	返回主菜单	副文案
+178	暂停菜单	PauseDialog.confrim	RESTART BATTLE?	重新开始？	主文案
+179	暂停菜单	PauseDialog.confrim	Restart Match?	重新开始对局	副文案
+180	无双暂停	MosouPauseDialog 按钮	CONTINUE	继续游戏	显示 text，label 保留
+181	无双暂停	MosouPauseDialog 按钮	MOVE LIST	招式表	显示 text，label 保留
+182	无双暂停	MosouPauseDialog 按钮	BACK TO MAP	返回地图	显示 text，label 保留
+183	无双暂停	MosouPauseDialog.confrim	BACK MAP?	返回地图？	主文案
+184	无双暂停	MosouPauseDialog.confrim	Back to Map?	返回地图	副文案
+185	确认弹窗	ConfrimUI 按钮	YES	确定	label 保留 YES
+186	确认弹窗	ConfrimUI 按钮	NO	取消	label 保留 NO
+187	确认弹窗	AlertUI 按钮	OK	确定	label 保留 OK
+188	招式表	MoveListSp.TITLE	MOVE LIST	招式表	页面标题
+189	招式表	MoveListSp.SUBTITLE	CONTROLS	操作说明	页面副标题
+190	招式表	MoveListSp.DATA 分类	MOVEMENT	移动	分类页签
+191	招式表	MoveListSp.DATA 分类	ACTION	动作	分类页签
+192	招式表	MoveListSp.DATA 分类	SKILL	技能	分类页签
+193	招式表	MoveListSp.DATA 分类	ULTIMATE	必杀	分类页签
+194	招式表	MoveListSp.DATA 分类	SYSTEM	系统	分类页签
+195	招式表	MoveListSp.DATA 行	Move Up	向上移动	desc 摇杆上
+196	招式表	MoveListSp.DATA 行	Move Down	向下移动	desc 摇杆下
+197	招式表	MoveListSp.DATA 行	Move Left	向左移动	desc 摇杆左
+198	招式表	MoveListSp.DATA 行	Move Right	向右移动	desc 摇杆右
+199	招式表	MoveListSp.DATA 行	Jump	跳跃	desc 叉键
+200	招式表	MoveListSp.DATA 行	Dash	冲刺	desc 圆键
+201	招式表	MoveListSp.DATA 行	Attack	攻击	desc 方键
+202	招式表	MoveListSp.DATA 行	Up Attack	上+攻击	desc 摇杆上 + 方键
+203	招式表	MoveListSp.DATA 行	Down Attack	下+攻击	desc 摇杆下 + 方键
+204	招式表	MoveListSp.DATA 行	Skill	技能	desc 三角键
+205	招式表	MoveListSp.DATA 行	Up Skill	上+技能	desc 摇杆上 + 三角键
+206	招式表	MoveListSp.DATA 行	Down Skill	下+技能	desc 摇杆下 + 三角键
+207	招式表	MoveListSp.DATA 行	Ultimate Skill	必杀技	desc R2
+208	招式表	MoveListSp.DATA 行	Up Ultimate Skill	上+必杀技	desc 摇杆上 + R2
+209	招式表	MoveListSp.DATA 行	Super Ultimate Skill	超必杀技	desc 摇杆下 + R2
+210	招式表	MoveListSp.DATA 行	Assist / Switch	援助·换人	desc L2
+211	招式表	MoveListSp.DATA 行	Awakening	觉醒	desc L1
+212	招式表	MoveListSp.DATA 行	Pause	暂停	desc START
+213	招式表	MoveListSp 空数据	NO DATA	暂无数据	空表提示
+214	招式表	MoveListSp 返回按钮	BACK	返回	label 保留 BACK
+215	招式表	MoveListSp 触摸提示	DRAG TO SCROLL	拖动滚动	底部提示
+216	招式表	MoveListSp 键鼠提示	UP / DOWN : SCROLL      LEFT / RIGHT : CATEGORY      OK : BACK	上下：滚动      左右：分类      OK：返回	底部提示
+217	开场Logo	LogoIntroView	PRESENTS	出品	VectorText 改字体位图
+218	开场Logo	LogoIntroView	UNLEASH YOURE SHONEN WITHIN	唤醒你心中的少年	VectorText 改字体位图
+219	开场Logo	OpeningVideoPlayer	TAP AGAIN TO SKIP	再次点击跳过	VectorText 改字体位图
+220	标题页	TitleScreenUI	Tap	点击屏幕	运行时栅格化位图
+221	标题页	TitleScreenUI	The Screen	开始游戏	运行时栅格化位图
+222	标题页	TitleScreenUI	Press	按任意键	键盘分支
+223	标题页	TitleScreenUI	Any Button	开始游戏	键盘分支
+224	对战加载页	VersusLoadingUI.PROMPT_TEXT	PRESS CONFIRM TO START	点击屏幕开始	底部提示
+225	对战加载页	VersusLoadingUI	NOW LOADING	加载中	底部提示
+226	字体	SkewBtn.FONT	Arial	Droid Sans Fallback	暂停菜单/弹窗/招式表共用
