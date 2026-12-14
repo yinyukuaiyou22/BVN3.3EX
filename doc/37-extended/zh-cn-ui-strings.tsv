@@ -225,3 +225,69 @@ id	section	key_path	original	chinese	context_limit
 224	对战加载页	VersusLoadingUI.PROMPT_TEXT	PRESS CONFIRM TO START	点击屏幕开始	底部提示
 225	对战加载页	VersusLoadingUI	NOW LOADING	加载中	底部提示
 226	字体	SkewBtn.FONT	Arial	Droid Sans Fallback	暂停菜单/弹窗/招式表共用
+227	手柄设置	GamePadSetUI 标题	GAMEPAD	手柄设置	页面大标题
+228	手柄设置	GamePadSetUI 触摸提示	Tap To Select  /  Tap Again To Change	点击选择  /  再点一次修改	底部提示
+229	手柄设置	GamePadSetUI 键鼠提示	Up/Down Select     Left/Right Change     OK Confirm     Back Cancel	上下选择    左右修改    OK 确认    返回取消	底部提示
+230	手柄设置	GamePadSetUI 设备选项	None (Screenpad)	无（屏幕按键）	手柄名称下拉首项
+231	手柄设置	GamePadSetUI 行	Target Player	目标玩家	列表行
+232	手柄设置	GamePadSetUI 选项	Player 1	玩家 1	目标玩家选项
+233	手柄设置	GamePadSetUI 选项	Player 2	玩家 2	目标玩家选项
+234	手柄设置	GamePadSetUI 行描述	Which player to configure.	选择要配置的玩家。	描述
+235	手柄设置	GamePadSetUI 行	Gamepad Name	手柄名称	列表行
+236	手柄设置	GamePadSetUI 行描述	Which controller this player uses.	选择该玩家使用的手柄。	描述
+237	手柄设置	GamePadSetUI 行	Switch P1/P2	切换 P1/P2	列表行
+238	手柄设置	GamePadSetUI 行	Set All	全部设置	列表行
+239	手柄设置	GamePadSetUI 行	Set Default	恢复默认	列表行
+240	手柄设置	GamePadSetUI 行	Apply	应用	列表行
+241	手柄设置	GamePadSetUI 行	Cancel	取消	列表行
+242	手柄设置	GamePadSetUI 映射	Up Analog	摇杆上	按键映射名/对话框标题
+243	手柄设置	GamePadSetUI 映射	Down Analog	摇杆下	按键映射名
+244	手柄设置	GamePadSetUI 映射	Left Analog	摇杆左	按键映射名
+245	手柄设置	GamePadSetUI 映射	Right Analog	摇杆右	按键映射名
+246	手柄设置	GamePadSetUI 映射	Up Dpad	十字键上	按键映射名
+247	手柄设置	GamePadSetUI 映射	Down Dpad	十字键下	按键映射名
+248	手柄设置	GamePadSetUI 映射	Left Dpad	十字键左	按键映射名
+249	手柄设置	GamePadSetUI 映射	Right Dpad	十字键右	按键映射名
+250	手柄设置	GamePadSetUI 映射	ATTACK	攻击	按键映射名
+251	手柄设置	GamePadSetUI 映射	JUMP	跳跃	按键映射名
+252	手柄设置	GamePadSetUI 映射	DASH	冲刺	按键映射名
+253	手柄设置	GamePadSetUI 映射	SKILL	技能	按键映射名
+254	手柄设置	GamePadSetUI 映射	ULTIMATE SKILL	必杀技	按键映射名
+255	手柄设置	GamePadSetUI 映射	ASSIST/SWITCH	援助/换人	按键映射名
+256	手柄设置	GamePadSetUI 映射	AWAKENING	觉醒	按键映射名
+257	手柄设置	GamePadSetUI 映射	START	开始键	按键映射名
+258	手柄设置	GamePadSetUI 映射	SELECT	选择键	按键映射名
+259	手柄设置	GamePadSetUI 提示	NOW SETTING PLAYER	正在设置玩家	弹窗主文案
+260	手柄设置	GamePadSetUI 提示	NO JOYSTICK CONNECTED	未检测到手柄	弹窗主文案
+261	手柄设置	GamePadSetUI 提示	SET JOYSTICK Pn DEFAULT SUCCESS	手柄 Pn 已恢复默认	弹窗主文案
+262	HUD布局	SetScreenBtnView 行	SCREENPAD TYPE	按键类型	列表行
+263	HUD布局	SetScreenBtnView 选项	CLASSIC	经典	按键类型选项
+264	HUD布局	SetScreenBtnView 选项	JOYPAD	摇杆	按键类型选项
+265	HUD布局	SetScreenBtnView 行	OPACITY	透明度	列表行
+266	HUD布局	SetScreenBtnView 行	SP SKILL	SP 技能	列表行
+267	HUD布局	SetScreenBtnView 选项	AUTO	自动	SP技能/卍解/特殊选项
+268	HUD布局	SetScreenBtnView 选项	ALWAYS	常显	SP技能/卍解/特殊选项
+269	HUD布局	SetScreenBtnView 行	WANKAI	卍解	列表行
+270	HUD布局	SetScreenBtnView 行	SPECIAL	特殊	列表行
+271	HUD布局	SetScreenBtnView 行	CUSTOM	自定义	列表行，label 保留
+272	HUD布局	SetScreenBtnView 行	APPLY	应用	列表行，label 保留
+273	HUD布局	SetScreenBtnView 确认	Custom already set, are you sure ?	自定义布局已存在，确定要覆盖吗？	覆盖确认主文案
+274	HUD布局	SetScreenBtnView 确认	Kustomisai seleai,apakah kamu ingin simpan？	覆盖后原布局会丢失	覆盖确认副文案
+275	按键设置	SetCtrlBtnUI 映射	UP	上	对话框标题
+276	按键设置	SetCtrlBtnUI 映射	DOWN	下	对话框标题
+277	按键设置	SetCtrlBtnUI 映射	LEFT	左	对话框标题
+278	按键设置	SetCtrlBtnUI 映射	RIGHT	右	对话框标题
+279	按键设置	SetCtrlBtnUI 映射	ATTACK	攻击	对话框标题
+280	按键设置	SetCtrlBtnUI 映射	JUMP	跳跃	对话框标题
+281	按键设置	SetCtrlBtnUI 映射	DASH	冲刺	对话框标题
+282	按键设置	SetCtrlBtnUI 映射	SKILL	技能	对话框标题
+283	按键设置	SetCtrlBtnUI 映射	SUPER SKILL	大招	对话框标题
+284	按键设置	SetCtrlBtnUI 映射	SPECIAL	特殊	对话框标题
+285	按键设置	SetBtnGroup 底部	SET ALL	全部设置	label 保留
+286	按键设置	SetBtnGroup 底部	SET DEFAULT	恢复默认	label 保留
+287	按键设置	SetBtnGroup 底部	APPLY	应用	label 保留
+288	按键设置	SetBtnGroup 底部	CANCEL	取消	label 保留
+289	按键对话框	SetBtnDialog	PRESS A KEY / BUTTON TO ASSIGN	按键盘或手柄按键以指定	提示
+290	战斗	ContinueBtn	CONTINUE	继续游戏	label 保留
+291	手柄图	GamePadArt	MOVES	摇杆	图示标签
+292	手柄图	GamePadArt	MOVES2	十字键	图示标签
