@@ -83,6 +83,13 @@ AI 难度相关约定：`AI_level` 共 7 档（1 VERY EASY … 6 HELL、7 CRAZY�
 
 随机纽带连招约定（2026-10-13 新增）：HELL/CRAZY 下 `FighterAILogic.updateLinkAI()` 在**非出招态**（`NORNAL`/`JUMP_ING`）从可用纽带里随机挑一个非基础动作执行，order 取 999 压过同帧其它候选，概率门 HELL 6/10、CRAZY 10/10；**只能做在非出招态**，因为 `doAction()` 每次起手都 `clearAction()` 清空全部纽带；**2026-11-28 节流**：接招成功后 `_linkGap`（40 拍；AI 逻辑 30Hz，≈1.33 秒）内不再掷（成功路径必须 `return`，别把冷却清 0 又落回掷骰段 —— 那等于每帧必接），目标无敌/击飞/倒地/死亡不掷，池里还有别的候选时不连续复读同一招；判定面来自角色 MC 的 `AImain`，**AImain 缺失时必须走距离回退**（`FighterMC.initHitRange()` 会因缺 AImain 抛错）。详见 `doc/crazy-ai/crazy-ai.md` §10 与 `doc/decisions-ai-link-chain.md`。
 
+## 书本选人
+
+- 资源使用 `FlaUi/新翻页-双页.fla`，用 `tools/xfl-ui/publish_select_book.jsfl` 独立发布，再核对并更新 `EmbeddedAssets.as` 引用的 `_assets/swf/select.swf`。主舞台只留样件，分类和搜索暂为占位。
+- `SelectStageConfigVO` 支持在 `char_list`、`assist_list` 下逐屏写 `page`，每屏分 `left`、`right`。每侧顺写最多 16 个 `item`，或写最多 4 个 `row`，每行最多 4 格。空 `item` 可留位。示例见 [双页配置](doc/select-book.example.xml)。
+- `SelectCharListConfigVO.bookLayout()` 在外部角色追加后生成独立视图。手排页之后追加新屏，旧名单按非空项顺序先左后右，旧版偏移不叠加。原始名单继续供可选性查询使用。
+- `SelectFighterStage` 计算分页和光标坐标，`SelectUIFactory` 与 `SelectedFighterUI` 使用独立的 bookP1、bookP2，队伍排序仍用原元件。键盘跨书脊保持同行。
+
 ## 外部资源契约
 
 Android 包名是 `air.com.bvn.yy798`，外置根目录是 `/storage/emulated/0/Android/media/air.com.bvn.yy798/BVN/assets/`。目录约定为 `config/`、`fighter/`、`face/`、`map/`、`bgm/`、`sounds/`。

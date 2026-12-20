@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 写法示例。合并到现有 select.xml，角色 ID 要与实际人物包对应。 -->
+<select_config>
+  <stage_setting>
+    <layout x="0" y="0" width="800" height="600" left="0" right="0" top="0" bottom="0"/>
+  </stage_setting>
+  <char_list>
+    <page>
+      <left>
+        <item>京乐春水（御狐）</item>
+        <item>水门（御狐）</item>
+      </left>
+      <right>
+        <row><item>东风谷·早苗（御狐）</item><item/><item>十六夜·咲夜（御狐）</item></row>
+        <row><item>红美铃（御狐）</item></row>
+      </right>
+    </page>
+    <page>
+      <left><item>风见·幽香（御狐）</item></left>
+      <right><item>朽木·白哉（林海）</item></right>
+    </page>
+  </char_list>
+  <assist_list>
+    <page>
+      <left><item>yachiru_fz</item></left>
+      <right><item>nemu</item></right>
+    </page>
+  </assist_list>
+</select_config>
