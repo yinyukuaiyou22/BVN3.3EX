@@ -186,6 +186,16 @@ package net.play5d.game.bvn.state
          {
             this._gameLayer.addChild(this._map.frontLayer);
          }
+         // 2026-12-03：图层被移出 mapMc 后，老人物包仍按 3.3 的结构访问
+         // getMap().mapMc.map / .front / getMap().bgLayer —— 补回同名引用，
+         // 否则帧脚本抛 #1010，nextFrame 回滚到坏帧，动作永远收不了尾。
+         try
+         {
+            this._map.bindLegacyAlias();
+         }
+         catch(mapAliasErr:Error)
+         {
+         }
          this._cameraFocus = [];
          var _isDuo:Boolean = GameMode.isDuoMode() || GameMode.is1v2Mode();
          // 换人模式（TAG）：一队一个共享血池，先按「两人默认值之和」重置，再逐个摆位置。

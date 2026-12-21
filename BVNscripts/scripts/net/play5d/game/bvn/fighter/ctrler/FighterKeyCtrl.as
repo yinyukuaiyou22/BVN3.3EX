@@ -2,6 +2,7 @@ package net.play5d.game.bvn.fighter.ctrler
 {
    import net.play5d.game.bvn.ctrl.game_ctrls.*;
    import net.play5d.game.bvn.data.GameData;
+   import net.play5d.game.bvn.data.GameMode;
    import net.play5d.game.bvn.input.*;
    import net.play5d.game.bvn.interfaces.*;
    
@@ -158,6 +159,11 @@ package net.play5d.game.bvn.fighter.ctrler
       
       public function assist() : Boolean
       {
+         // 换人模式(TAG)：召唤辅助被禁用，辅助键专用于换人（见 tagSwitch）
+         if(GameMode.isTagMode())
+         {
+            return false;
+         }
          // 2026-09-09 竞技规则移植：isChangeSpecialKey=true 时灵替 = special 且不按上
          if(!GameData.I.config.isChangeSpecialKey)
          {
@@ -168,12 +174,30 @@ package net.play5d.game.bvn.fighter.ctrler
       
       public function specailSkill() : Boolean
       {
+         // 换人模式(TAG)：单按辅助留给换人，灵技必须带方向（上或下）
+         if(GameMode.isTagMode())
+         {
+            return Boolean(GameInputer.special(this.inputType,0)) && (Boolean(GameInputer.up(this.inputType,0)) || Boolean(GameInputer.down(this.inputType,0)));
+         }
          // 2026-09-09 竞技规则移植：isChangeSpecialKey=true 时灵技 = special + 上/下
          if(!GameData.I.config.isChangeSpecialKey)
          {
             return GameInputer.special(this.inputType,0);
          }
          return Boolean(GameInputer.special(this.inputType,0)) && (Boolean(GameInputer.up(this.inputType,0)) || Boolean(GameInputer.down(this.inputType,0)));
+      }
+      
+      /**
+       * 换人模式(TAG)：单按辅助键换人。
+       * 用 justDown(param=1) 取按下边沿 —— 长按只切一次；显式排除上/下，避免与灵技同帧抢同一按键。
+       */
+      public function tagSwitch() : Boolean
+      {
+         if(!GameMode.isTagMode())
+         {
+            return false;
+         }
+         return Boolean(GameInputer.special(this.inputType,1)) && !Boolean(GameInputer.up(this.inputType,0)) && !Boolean(GameInputer.down(this.inputType,0));
       }
       
       public function attackAIR() : Boolean

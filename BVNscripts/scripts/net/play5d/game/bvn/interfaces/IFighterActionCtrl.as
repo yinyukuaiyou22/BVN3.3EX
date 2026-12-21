@@ -72,6 +72,9 @@ package net.play5d.game.bvn.interfaces
       function ghostJump() : Boolean;
       
       function ghostJumpDown() : Boolean;
+      
+      /** 换人模式(TAG)：请求把在场地角色换成后备角色（单按辅助键） */
+      function tagSwitch() : Boolean;
    }
 }
 

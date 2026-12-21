@@ -5,6 +5,8 @@ package net.play5d.game.bvn.state
    import flash.display.DisplayObject;
    import flash.events.*;
    import flash.geom.Point;
+   import flash.text.TextField;
+   import flash.text.TextFormat;
    import flash.system.Capabilities;
    import flash.utils.*;
    import net.play5d.game.bvn.*;
@@ -25,25 +27,11 @@ import net.play5d.game.bvn.mob.views.ViewManager;
       
       public static var AUTO_FINISH:Boolean = true;
 
-      /** 当前选人阶段（0=角色选人, 1=辅助选人）— 供 select.swf 帧脚本 clear() 判断（辅助阶段移除翻页按钮） */
       public static var SELECT_STATE:int = 0;
-
-      /** 当前每页高度（buildList 时动态计算） */
       public static var PAGE_HEIGHT:Number = 600;
-      /** 当前总页数 */
-      public static var TOTAL_PAGES:int = 5;
-      /** 当前页号（0-based，用于翻页动画） */
+      public static var TOTAL_PAGES:int = 1;
       public static var CURRENT_PAGE:int = 0;
 
-      /**
-       * 选人角色格的物理占位尺寸（单个格子多大，**不是**「一行几个」）。
-       * 2026-10-10：新增。用于把「每页几行」从硬编码改为按视口推导：
-       *   rowsPerPage = floor((可用视口高 - CELL_SIZE.y) / CELL_SIZE.y) + 1
-       * 取值 60 与 SelectStageConfigVO.unitSize 的兜底值、SelectFighterItem 内多处 60 兜底一致
-       * （slt_item_mc ≈60，face 渲染 50×50）。
-       */
-      private static const CELL_SIZE:Point = new Point(60, 60);
-      
       private static const SELECT_STATE_FIGHTER:int = 0;
       
       private static const SELECT_STATE_ASSIST:int = 1;
@@ -82,12 +70,9 @@ import net.play5d.game.bvn.mob.views.ViewManager;
       public var p1PlugPoint:Point;
       public var p2PlugPoint:Point;
 
-      // 分页控制
-      private var _pagEnabled:Boolean = true;
-      private var _pagSelect:int = 0;
-      private var _pagSpeed:int = 100;
-      private var _pagArr:Array = [];
-      private var _pagInitialized:Boolean = false;
+      private var pageLabel:TextField;
+      private static const STEP_X:int = 68;
+      private static const STEP_Y:int = 95;
 
       public function SelectFighterStage()
       {
@@ -100,11 +85,11 @@ import net.play5d.game.bvn.mob.views.ViewManager;
       {
          return this._ui;
       }
-      
+
       public function build() : void
       {
-         this._ui = ResUtils.I.createDisplayObject(ResUtils.I.select,ResUtils.SELECT);
          this._config = GameData.I.config.select_config;
+         this._ui = ResUtils.I.createDisplayObject(ResUtils.I.select,ResUtils.SELECT);
          GameRender.add(this.render);
          GameInputer.focus();
          GameInputer.enabled = false;
@@ -125,13 +110,7 @@ import net.play5d.game.bvn.mob.views.ViewManager;
          Debugger.log("初始化选人");
          this.clear();
          this._selectState = 0;
-         SELECT_STATE = 0;   // 批次6.10/6.11：静态状态恒为 0（select.swf 帧脚本 clear() 读取；设 1 会触发每帧 removeChild → #2025 刷屏，见 initAssist 注释）
-         // 重置分页状态
-         CURRENT_PAGE = 0;
-         if(this._ui && this._ui.hasOwnProperty("bg") && this._ui.bg)
-         {
-            this._ui.bg.y = 0;
-         }
+         SELECT_STATE = 0;
          this.buildList(this._config.charList);
          GameData.I.p1Select = new SelectVO();
          if(Boolean(GameMode.isVsPeople()) || Boolean(GameMode.isVsCPU()))
@@ -146,16 +125,7 @@ import net.play5d.game.bvn.mob.views.ViewManager;
       {
          Debugger.log("初始化辅助");
          this.clear();
-         this._selectState = 1;
-         // 批次6.11：不再设置 SELECT_STATE=1 —— select.swf 帧脚本 clear() 每帧 removeChild(up/down)，
-         // 第二次起抛 ArgumentError #2025 刷屏（帧脚本无 contains 守卫，编译产物不可改）。
-         // 保持 SELECT_STATE=0 → clear() 跳过移除；辅助界面翻页由主程序 render 分页段支持（批次 6.8 设计）。
-         // 重置分页状态
-         CURRENT_PAGE = 0;
-         if(this._ui && this._ui.hasOwnProperty("bg") && this._ui.bg)
-         {
-            this._ui.bg.y = 0;
-         }
+         this._selectState = SELECT_STATE = 1;
          this.buildList(this._config.assistList);
          GameInputer.enabled = false;
          setTimeout(this.initSelecter,this._tweenTime);
@@ -247,68 +217,18 @@ import net.play5d.game.bvn.mob.views.ViewManager;
          var _loc5_:Number = NaN;
          var _loc6_:Number = NaN;
          var _loc7_:Number = NaN;
-         var _loc8_:Number = this._config.x + this._config.left;
-         var _loc9_:Number = this._config.y + this._config.top;
-         // 网格步距（自由网格模式，取自 3.9 的自适应公式；实际赋值见下方 displayedVCount 之后）
-         var _loc10_:Number = 45;
-         var _loc11_:Number = 60;
-         var _loc12_:Array = param1.list;
-         this._curListConfig = param1;
+         this._curListConfig = param1.bookLayout();
+         var _loc12_:Array = this._curListConfig.list;
          this._itemObj = {};
          var _loc13_:Number = GameConfig.GAME_SIZE.x / 2 - 30;
          var _loc14_:Number = GameConfig.GAME_SIZE.y / 2 - 30;
-
-         // ===== 页高 / 每页行数：全部由 select.xml 的 layout 推导，代码里没有固定值 =====
-         // 2026-10-10 修复「行间距相当大」：原实现把 rowsPerPage 写死为 6，行距却用整幅画布高 layout.height 计算：
-         //   gapY = (layout.height - unitSize.y - top - bottom) / (rowsPerPage - 1)
-         // 当外部 select.xml 把 layout.height 写成 1380（整幅画布高）时，
-         // gapY = (1380 - 60 - 50 - 110) / 5 = 232，而视口只有 600 高 → 一屏最多看到 2 行、行间大片空白。
-         //
-         // 现行模型（把「页」的尺寸交给 XML 决定，程序自己识别）：
-         //   页高 PAGE_HEIGHT = min(layout.height, GameConfig.GAME_SIZE.y)
-         //     —— 上限取视口高：翻页滑动步长 bg.y 只有落在视口高以内，每页内容才完整可见且翻页能对齐
-         //        （步长 > 视口时，第 2 页起的内容会滚出屏幕，末行永久看不到）。
-         //   每页行数 = 可用页高 / 单个格子高
-         //   ✅ 想让每页多/少几行、或想调行距：只改 select.xml 的 layout height/top/bottom，本函数自动跟随。
-         var viewportH:Number = Math.min(this._config.height, GameConfig.GAME_SIZE.y);
-         var usableH:Number = viewportH - this._config.top - this._config.bottom;
-         if(usableH < CELL_SIZE.y) { usableH = CELL_SIZE.y; }
-         var rowsPerPage:int = Math.floor(usableH / CELL_SIZE.y);
-         if(rowsPerPage < 1) { rowsPerPage = 1; }
-
-         var maxY:int = 0;
-         for each(var _itemVO:SelectCharListItemVO in _loc12_)
-         {
-            if(_itemVO.y > maxY) { maxY = _itemVO.y; }
-         }
-         // 实际参与垂直布局的行数：取「列表声明行数、每页行数、实际最大行号 + 1」三者最小
-         var displayedVCount:int = Math.min(param1.VCount, rowsPerPage, maxY + 1);
-         if(displayedVCount < 1) { displayedVCount = 1; }
-         
-         // ===== 自由网格：列距/行距按「页」尺寸与行列数自适应 =====
-         // 列距：HCount 列在 layout 可用宽内均匀铺开（item.x 是列号）
-         _loc10_ = param1.HCount > 1 ? (this._config.width - this._config.unitSize.x - this._config.left - this._config.right) / (param1.HCount - 1) : 0;
-         // 行距：只由「可见行数 + 页高」推导。
-         // ⚠️ 不要改回 3.9 的整幅 layout.height 公式：3.9 是整列直排（layout.height = 全部行铺满所需高度），
-         //    本项目是分页（每页只显示 rowsPerPage 行），两者不是同一个量。
-         // 不变量：间距*行数 + 末行格高 = 页高 - 顶边距 - 底边距（末行完整落在视口内，底边距得以保留）
-         _loc11_ = displayedVCount > 1 ? (viewportH - this._config.unitSize.y - this._config.top - this._config.bottom) / (displayedVCount - 1) : CELL_SIZE.y;
-         if(_loc10_ < 0) { _loc10_ = 0; }
-         if(_loc11_ < CELL_SIZE.y) { _loc11_ = CELL_SIZE.y; }
-         
-         // 2026-10-10：PAGE_HEIGHT 改为由 layout 推导（不再是硬编码 600），并与容器定位共用同一个量，
-         // 避免「行距用一个高、页号偏移用另一个高」的错位。
-         // ⚠️ select.swf 内嵌帧脚本（DoABC）在加载时**各读一次** PAGE_HEIGHT / TOTAL_PAGES 并缓存到局部
-         //    （见 tools/script/patch_pagination.as），因此本值在选人界面构建时必须已稳定；
-         //    改这里只影响同一套 select.xml 配置下的一致性，跨配置切换需重启应用。
-         PAGE_HEIGHT = viewportH;
-         // 页数按"行数 / 每页行数"算——原来用 maxY * 行距 / PAGE_HEIGHT，行距一改页数就跟着变
-         // （自适应行距把 assist_list 多算出一个空页），与本函数的网格步距解耦。
-         TOTAL_PAGES = Math.max(1, Math.ceil((maxY + 1) / rowsPerPage));
+         PAGE_HEIGHT = GameConfig.GAME_SIZE.y;
+         TOTAL_PAGES = Math.max(1,Math.ceil(this._curListConfig.VCount / 4));
          CURRENT_PAGE = 0;
-         Debugger.log("[SelectFighterStage] pages:", TOTAL_PAGES, "pageHeight:", PAGE_HEIGHT, "rowsPerPage:", rowsPerPage,
-                      "layoutH:", this._config.height, "usableH:", usableH,
-                      "HCount:", param1.HCount, "VCount:", param1.VCount, "gapX:", _loc10_, "gapY:", _loc11_);
+         this._ui.bg.y = 0;
+         pageLabel.visible = true;
+         updatePageControls();
+         Debugger.log("[SelectFighterStage] book pages:",TOTAL_PAGES,"items:",_loc12_.length);
 
          while(_loc2_ < _loc12_.length)
          {
@@ -316,15 +236,9 @@ import net.play5d.game.bvn.mob.views.ViewManager;
             _loc4_ = this.addFighterItem(_loc3_);
             if(Boolean(_loc4_))
             {
-               _loc5_ = _loc8_ + _loc10_ * (_loc4_.selectData.x);
-               var pageIdx:int = int(_loc4_.selectData.y / rowsPerPage);
-               var yInPage:int = int(_loc4_.selectData.y % rowsPerPage);
-               _loc6_ = _loc9_ + _loc11_ * yInPage + pageIdx * PAGE_HEIGHT;
-               if(Boolean(_loc4_.selectData.offset))
-               {
-                  _loc5_ += _loc4_.selectData.offset.x;
-                  _loc6_ += _loc4_.selectData.offset.y;
-               }
+               // 逻辑坐标按画面连续编号，只有绘制时给书脊留出额外间距。
+               _loc5_ = (_loc3_.x < 4 ? 122 : 424) + (_loc3_.x % 4) * STEP_X;
+               _loc6_ = 134 + (_loc3_.y % 4) * STEP_Y + int(_loc3_.y / 4) * PAGE_HEIGHT;
                _loc4_.ui.scaleX = 0;
                _loc4_.ui.scaleY = 0;
                _loc4_.ui.x = _loc13_;
@@ -356,8 +270,8 @@ import net.play5d.game.bvn.mob.views.ViewManager;
                            var offsets:Array = [new Point(0,-1),new Point(0,1),new Point(1,0),new Point(-1,0),new Point(1,1),new Point(-1,1),new Point(-1,-1),new Point(1,-1)];
                            var offsetRatio:Point = offsets[i % offsets.length];
                            pItem.gridOffset = offsetRatio.clone();
-                           var pX:Number = _loc5_ + offsetRatio.x * _loc10_;
-                           var pY:Number = _loc6_ + offsetRatio.y * _loc11_;
+                           var pX:Number = _loc5_ + offsetRatio.x * STEP_X;
+                           var pY:Number = _loc6_ + offsetRatio.y * STEP_Y;
                            pItem.ui.x = _loc5_;
                            pItem.ui.y = _loc6_;
                            pItem.ui.scaleX = 0;
@@ -386,16 +300,6 @@ import net.play5d.game.bvn.mob.views.ViewManager;
             }
             _loc2_++;
          }
-         // 重新计算分页位置
-         _pagArr = [0];
-         for (var pi:int = 1; pi < TOTAL_PAGES; pi++) {
-            _pagArr.push(pi * -PAGE_HEIGHT);
-         }
-         CURRENT_PAGE = 0;
-         // 不覆盖 goNext/goPrev（stg_select 类方法是 final 的不可运行时替换）
-         // 2026-10-10 更正：帧脚本实际读的是 SelectFighterStage.PAGE_HEIGHT（构建期已由 layout 推导覆盖），
-         // 旧注释里的「静态默认值 500」是历史遗留，当前静态默认值与推导口径见文件头 PAGE_HEIGHT 声明。
-         Debugger.log("[SelectFighterStage] pagination pages:", TOTAL_PAGES, "pageHeight:", PAGE_HEIGHT, "positions:", _pagArr);
       }
 
       // 批次6.8（方案B）：addFighterItem 扩展 — isPlugin/parentItem/pluginIndex 用于构建人物子框
@@ -411,9 +315,9 @@ import net.play5d.game.bvn.mob.views.ViewManager;
             Debugger.log("SelectFighterStage.addFighterItem :: 未找到角色数据：" + param1.fighterID);
             return null;
          }
-         var _loc3_:Number = 60;
-         var _loc4_:Number = 60;
          var _loc5_:SelectFighterItem = new SelectFighterItem(_loc2_,param1);
+         _loc5_.ui.leftFrame.visible = param1.x < 4;
+         _loc5_.ui.rightFrame.visible = param1.x >= 4;
          if(GameConfig.TOUCH_MODE)
          {
             _loc5_.addEventListener("touchTap",this.selectFighterTouchHandler);
@@ -721,7 +625,7 @@ import net.play5d.game.bvn.mob.views.ViewManager;
          this._p1Slt.selectTimesCount = this._p1Slt.isSelectAssist ? 1 : GameMode.getSelectCount(1);
          this._ui.addChild(this._p1Slt.ui);
          this._ui.addChild(this._p1Slt.group);
-         this.moveSlt(this._p1Slt,0,0);
+         focusPage(this._p1Slt,CURRENT_PAGE,0);
       }
 
       private function initSelecterP2() : void
@@ -731,129 +635,97 @@ import net.play5d.game.bvn.mob.views.ViewManager;
          this._p2Slt.selectTimesCount = this._p2Slt.isSelectAssist ? 1 : GameMode.getSelectCount(2);
          this._ui.addChild(this._p2Slt.ui);
          this._ui.addChild(this._p2Slt.group);
-         this.moveSlt(this._p2Slt,9,0);
+         focusPage(this._p2Slt,CURRENT_PAGE,4);
       }
       
-      private function moveSlt(param1:SelecterItemUI, param2:int, param3:int, param4:Boolean = true) : Boolean
+      private function available(player:SelecterItemUI, col:int, row:int) : SelectFighterItem
       {
-         var _loc5_:Boolean = false;
-         var _loc6_:Boolean = false;
-         var _loc7_:Boolean = false;
-         var _loc8_:Boolean = false;
-         var _loc9_:int = 0;
-         var _loc10_:* = 0;
-         var _loc11_:Boolean = false;
-         var _loc12_:SelectFighterItem = this.getFighterItem(param2,param3);
-         if(!_loc12_ || Boolean(_loc12_) && Boolean(param1.isSelected(_loc12_.selectData.fighterID)))
+         var item:SelectFighterItem = getFighterItem(col,row);
+         return item && !player.isSelected(item.selectData.fighterID) ? item : null;
+      }
+
+      private function focusPage(player:SelecterItemUI, page:int, start:int) : void
+      {
+         if(!player || !player.enabled) return;
+         for(var i:int = 0; i < 32; i++)
          {
-            if(!param4)
+            var item:SelectFighterItem = available(player,(start + i) % 8,page * 4 + int(i / 8));
+            if(item)
             {
+               moveToSelectFighter(player,item);
+               return;
+            }
+         }
+         player.x = start;
+         player.y = page * 4;
+         player.randoms = null;
+         if(player.group) player.group.visible = false;
+         player.ui.visible = false;
+         player.currentFighter = null;
+      }
+
+      private function turnPage(page:int, source:SelecterItemUI = null) : void
+      {
+         if(page < 0 || page >= TOTAL_PAGES || page == CURRENT_PAGE) return;
+         if(p1ShowingPlugin) p1ShowingPlugin.closePlugins();
+         if(p2ShowingPlugin) p2ShowingPlugin.closePlugins();
+         p1ShowingPlugin = p2ShowingPlugin = null;
+         CURRENT_PAGE = page;
+         updatePageControls();
+         _ui.bg.mouseChildren = false;
+         if(_p1Slt != source) focusPage(_p1Slt,page,0);
+         if(_p2Slt != source) focusPage(_p2Slt,page,4);
+      }
+
+      private function updatePageControls() : void
+      {
+         // 底图已画有原色熊爪，仅在可以翻页时覆盖彩色按钮。
+         _ui.up.visible = CURRENT_PAGE > 0;
+         _ui.down.visible = CURRENT_PAGE + 1 < TOTAL_PAGES;
+         pageLabel.text = (CURRENT_PAGE + 1) + " / " + TOTAL_PAGES;
+      }
+
+      private function pageClick(event:Event) : void
+      {
+         if(!GameInputer.enabled || !_itemObj || GameUI.showingDialog()) return;
+         // 同一次触摸的合成 click 在滑动结束前被拦截。
+         if(_ui.bg.y != -CURRENT_PAGE * PAGE_HEIGHT) return;
+         turnPage(CURRENT_PAGE + (event.currentTarget == _ui.down ? 1 : -1));
+      }
+
+      private function moveSlt(player:SelecterItemUI, col:int, row:int) : Boolean
+      {
+         if(_ui.bg.y != -CURRENT_PAGE * PAGE_HEIGHT) return false;
+         var dx:int = col - player.x;
+         var dy:int = row - player.y;
+         var rows:int = TOTAL_PAGES * 4;
+         var item:SelectFighterItem;
+         // 横向在同一行循环。纵向优先同列，短行回退到最近的可选格。
+         for(var i:int = 0; i < (dy ? rows : 8); i++)
+         {
+            var y:int = row + i * dy;
+            // 上下到书的首尾即停止，末屏空行也不能回绕。
+            if(y < 0 || y >= rows) return false;
+            var x:int = (col + i * dx + 8) % 8;
+            item = available(player,x,y);
+            if(!item && dy)
+            {
+               for(var d:int = 1; d < 8 && !item; d++)
+               {
+                  item = available(player,x-d,y);
+                  if(!item) item = available(player,x+d,y);
+               }
+            }
+            if(item)
+            {
+               turnPage(int(y / 4),player);
+               moveToSelectFighter(player,item);
                return true;
             }
-            if(param2 > param1.x)
-            {
-               _loc5_ = true;
-               _loc10_ = 0;
-               while(_loc10_ < this._curListConfig.HCount)
-               {
-                  _loc9_ = param2 + _loc10_;
-                  if(_loc9_ > this._curListConfig.HCount - 1)
-                  {
-                     _loc9_ -= this._curListConfig.HCount;
-                  }
-                  _loc12_ = this.getFighterItem(_loc9_,param1.y);
-                  if(Boolean(_loc12_) && !param1.isSelected(_loc12_.selectData.fighterID))
-                  {
-                     break;
-                  }
-                  _loc10_++;
-               }
-            }
-            if(param2 < param1.x)
-            {
-               _loc8_ = true;
-               _loc10_ = 0;
-               while(_loc10_ < this._curListConfig.HCount)
-               {
-                  _loc9_ = param2 - _loc10_;
-                  if(_loc9_ < 0)
-                  {
-                     _loc9_ = this._curListConfig.HCount + _loc9_;
-                  }
-                  _loc12_ = this.getFighterItem(_loc9_,param1.y);
-                  if(Boolean(_loc12_) && !param1.isSelected(_loc12_.selectData.fighterID))
-                  {
-                     break;
-                  }
-                  _loc10_++;
-               }
-            }
-            if(param3 > param1.y)
-            {
-               _loc7_ = true;
-               if(param3 > this._curListConfig.VCount - 1)
-               {
-                  param3 = 0;
-               }
-               _loc10_ = param3;
-               while(_loc10_ < this._curListConfig.VCount)
-               {
-                  _loc12_ = this.getHLineFighter(param1.x,_loc10_);
-                  if(Boolean(_loc12_))
-                  {
-                     break;
-                  }
-                  _loc10_++;
-               }
-            }
-            if(param3 < param1.y)
-            {
-               _loc6_ = true;
-               if(param3 < 0)
-               {
-                  param3 = this._curListConfig.VCount - 1;
-               }
-               _loc10_ = param3;
-               while(_loc10_ >= 0)
-               {
-                  _loc12_ = this.getHLineFighter(param1.x,_loc10_);
-                  if(Boolean(_loc12_))
-                  {
-                     break;
-                  }
-                  _loc10_--;
-               }
-            }
          }
-         if(!_loc12_)
-         {
-            return false;
-         }
-         param1.x = _loc12_.selectData.x;
-         param1.y = _loc12_.selectData.y;
-         if(param1.isSelected(_loc12_.selectData.fighterID))
-         {
-            if(_loc6_ || _loc7_)
-            {
-               _loc11_ = Boolean(this.moveSlt(param1,param1.x + 1,param1.y));
-               if(!_loc11_)
-               {
-                  if(_loc6_)
-                  {
-                     this.moveSlt(param1,param1.x,param1.y - 1);
-                  }
-                  if(_loc7_)
-                  {
-                     this.moveSlt(param1,param1.x,param1.y + 1);
-                  }
-               }
-            }
-            return true;
-         }
-         this.moveToSelectFighter(param1,_loc12_);
-         return true;
+         return false;
       }
-      
+
       private function isHoverFighter(param1:SelecterItemUI, param2:SelectFighterItem) : Boolean
       {
          if(param1.x != param2.selectData.x || param1.y != param2.selectData.y)
@@ -873,6 +745,8 @@ import net.play5d.game.bvn.mob.views.ViewManager;
       
       private function moveToSelectFighter(param1:SelecterItemUI, param2:SelectFighterItem) : void
       {
+         param1.ui.visible = true;
+         if(param1.group) param1.group.visible = true;
          param1.randoms = null;
          param1.x = param2.selectData.x;
          param1.y = param2.selectData.y;
@@ -921,43 +795,6 @@ import net.play5d.game.bvn.mob.views.ViewManager;
          return false;
       }
       
-      private function getHLineFighter(param1:int, param2:int) : SelectFighterItem
-      {
-         var _loc3_:int = 0;
-         var _loc4_:int = 0;
-         var _loc5_:SelectFighterItem = null;
-         while(true)
-         {
-            _loc4_ = param1 + _loc3_;
-            if(_loc4_ >= 0 && _loc4_ < this._curListConfig.HCount)
-            {
-               _loc5_ = this.getFighterItem(_loc4_,param2);
-               if(Boolean(_loc5_))
-               {
-                  break;
-               }
-            }
-            if(_loc3_ == 0)
-            {
-               _loc3_ = 1;
-            }
-            else if(_loc3_ > 0)
-            {
-               _loc3_ *= -1;
-            }
-            else
-            {
-               if(_loc3_ < -this._curListConfig.HCount)
-               {
-                  return null;
-               }
-               _loc3_ *= -1;
-               _loc3_++;
-            }
-         }
-         return _loc5_;
-      }
-      
       private function renderRandom(param1:SelecterItemUI) : void
       {
          if(Boolean(param1.randoms))
@@ -978,57 +815,14 @@ import net.play5d.game.bvn.mob.views.ViewManager;
       
       private function render() : void
       {
-         // 分页：辅助界面不归位，允许翻页；仅每帧保底解锁 enable
-         if (_pagInitialized && this._ui) {
-            if (this._ui.hasOwnProperty("enable")) this._ui["enable"] = true;
-
-            // FLA 翻页动画控制 bg.y，render 不参与 bg.y 操作
-            // 仅更新选择框位置适配当前 bg.y 偏移
-            if(this._ui.hasOwnProperty("bg") && this._ui.bg)
-            {
-               if(Boolean(this._p1Slt) && this._p1Slt.enabled)
-               {
-                  // 批次6.10：子框展开期间不吸附回主网格（否则 hover 子框会被弹回主体）
-                  var p1FocusedOnPlugin:Boolean = false;
-                  if(this.p1ShowingPlugin != null)
-                  {
-                     var p1Cur:SelectFighterItem = this.getFighterItem(this._p1Slt.x,this._p1Slt.y);
-                     if(p1Cur != null && this.isBelongToPluginGroup(this.p1ShowingPlugin,p1Cur))
-                     {
-                        p1FocusedOnPlugin = true;
-                     }
-                  }
-                  if(!p1FocusedOnPlugin)
-                  {
-                     var p1Item:SelectFighterItem = this.getFighterItem(this._p1Slt.x,this._p1Slt.y);
-                     if(p1Item)
-                     {
-                        this.moveToSelectFighter(this._p1Slt,p1Item);
-                     }
-                  }
-               }
-               if(Boolean(this._p2Slt) && this._p2Slt.enabled)
-               {
-                  // 批次6.10：子框展开期间不吸附回主网格
-                  var p2FocusedOnPlugin:Boolean = false;
-                  if(this.p2ShowingPlugin != null)
-                  {
-                     var p2Cur:SelectFighterItem = this.getFighterItem(this._p2Slt.x,this._p2Slt.y);
-                     if(p2Cur != null && this.isBelongToPluginGroup(this.p2ShowingPlugin,p2Cur))
-                     {
-                        p2FocusedOnPlugin = true;
-                     }
-                  }
-                  if(!p2FocusedOnPlugin)
-                  {
-                     var p2Item:SelectFighterItem = this.getFighterItem(this._p2Slt.x,this._p2Slt.y);
-                     if(p2Item)
-                     {
-                        this.moveToSelectFighter(this._p2Slt,p2Item);
-                     }
-                  }
-               }
-            }
+         if(_itemObj)
+         {
+            var targetY:Number = -CURRENT_PAGE * PAGE_HEIGHT;
+            _ui.bg.y += Math.max(-100,Math.min(100,targetY - _ui.bg.y));
+            _ui.bg.mouseChildren = _ui.bg.y == targetY;
+            syncCursor(_p1Slt,p1ShowingPlugin);
+            syncCursor(_p2Slt,p2ShowingPlugin);
+            if(_ui.bg.y != targetY) return;
          }
 
          var _loc1_:String = null;
@@ -1077,7 +871,7 @@ import net.play5d.game.bvn.mob.views.ViewManager;
                else this.movePluginSelect(this._p1Slt,plugP1,"right");
                SoundCtrl.I.sndSelect();
             }
-            if(GameInputer.select(_loc1_,1))
+            if(this._p1Slt.currentFighter && GameInputer.select(_loc1_,1))
             {
                this._p1Slt.select(this.playerSeltBack);
                // 批次6.8（方案B）：选中后收起子框
@@ -1125,7 +919,7 @@ import net.play5d.game.bvn.mob.views.ViewManager;
                else this.movePluginSelect(this._p2Slt,plugP2,"right");
                SoundCtrl.I.sndSelect();
             }
-            if(GameInputer.select(_loc1_,1))
+            if(this._p2Slt.currentFighter && GameInputer.select(_loc1_,1))
             {
                this._p2Slt.select(this.playerSeltBack);
                if(this.p2ShowingPlugin)
@@ -1210,11 +1004,34 @@ import net.play5d.game.bvn.mob.views.ViewManager;
          }
          else if(!param1.randoms)
          {
-            _loc3_ = param1 == this._p1Slt == 1 ? 1 : -1;
-            this.moveSlt(param1,param1.x + _loc3_,param1.y,true);
+            _loc3_ = param1 == this._p1Slt ? 1 : -1;
+            if(!this.moveSlt(param1,param1.x + _loc3_,param1.y))
+            {
+               this.moveSlt(param1,param1.x,param1.y + 1);
+            }
          }
       }
       
+      /**
+       * 换人模式（TAG）专用：本模式不使用召唤辅助，因此跳过辅助选择环节，
+       * 清掉残留的辅助 ID 后直接进地图选择（否则 LoadingState 仍会去加载辅助资源，
+       * 而 GameRunFighterGroup.fuzhu 在上场时是 null，属于白加载 + 空引用风险）。
+       */
+      private function skipAssistToMap() : void
+      {
+         Debugger.log("[TAG] 跳过辅助选择环节");
+         if(Boolean(GameData.I.p1Select))
+         {
+            GameData.I.p1Select.fuzhu = null;
+         }
+         if(Boolean(GameData.I.p2Select))
+         {
+            GameData.I.p2Select.fuzhu = null;
+         }
+         this.fadOutList(this.initMap);
+         this._curStep = 5;
+      }
+
       public function nextStep() : void
       {
          switch(this._curStep)
@@ -1232,6 +1049,10 @@ import net.play5d.game.bvn.mob.views.ViewManager;
                   this._p2Slt.inputType = "P1";
                   this._curStep = 2;
                }
+               else if(GameMode.isTagMode())
+               {
+                  this.skipAssistToMap();
+               }
                else
                {
                   this.fadOutList(this.initAssist);
@@ -1239,8 +1060,15 @@ import net.play5d.game.bvn.mob.views.ViewManager;
                }
                break;
             case 2:
-               this.fadOutList(this.initAssist);
-               this._curStep = 3;
+               if(GameMode.isTagMode())
+               {
+                  this.skipAssistToMap();
+               }
+               else
+               {
+                  this.fadOutList(this.initAssist);
+                  this._curStep = 3;
+               }
                break;
             case 3:
                if(GameMode.isVsCPU())
@@ -1274,6 +1102,7 @@ import net.play5d.game.bvn.mob.views.ViewManager;
       {
          var oldX:Number = NaN;
          var oldY:Number = NaN;
+         pageLabel.visible = _ui.up.visible = _ui.down.visible = false;
          Debugger.log("选择地图");
          MainGame.I.stage.dispatchEvent(new DataEvent("5d_message",false,false,JSON.stringify(["select_map"])));
          this.clear();
@@ -1352,23 +1181,37 @@ import net.play5d.game.bvn.mob.views.ViewManager;
       {
       }
 
-      // ================================================================
-      // 分页 — select.swf 内嵌帧脚本（DoABC）在加载时各读一次 PAGE_HEIGHT / TOTAL_PAGES
-      // 并缓存到局部变量（源码留档见 tools/script/patch_pagination.as），随后：
-      //   pageHeight 作为 bg.y 的每页滑动步长（speed=100 逐帧逼近，步长÷100 = 到位帧数）
-      //   arr 作为各页目标位置
-      // 因此 buildList 里 PAGE_HEIGHT 由 select.xml 的 layout 推导（= min(layout.height, 视口高)），
-      // 与帧脚本共用同一个量，避免「行距用一个高、页号偏移用另一个高」造成翻页错位。
-      // render() 处理辅助界面归位（隐藏按钮 + bg.y=0）
-      // ================================================================
+      private function syncCursor(player:SelecterItemUI, plugin:SelectFighterItem) : void
+      {
+         if(!player || !player.enabled || !player.currentFighter || plugin) return;
+         var item:SelectFighterItem = getFighterItem(player.x,player.y);
+         if(item) player.moveTo(item.ui.x,item.ui.y + _ui.bg.y);
+      }
 
       private function initPagination() : void
       {
-         _pagInitialized = true;
+         pageLabel = new TextField();
+         pageLabel.defaultTextFormat = new TextFormat("_sans",16,0x634431,true,null,null,null,null,"center");
+         pageLabel.mouseEnabled = pageLabel.selectable = false;
+         pageLabel.x = 591;
+         pageLabel.y = 90;
+         pageLabel.width = 98;
+         pageLabel.height = 26;
+         _ui.addChild(pageLabel);
+         for each(var button:DisplayObject in [_ui.up,_ui.down])
+         {
+            button.addEventListener(TouchEvent.TOUCH_TAP,pageClick);
+            button.addEventListener(MouseEvent.CLICK,pageClick);
+         }
       }
 
       public function destory(param1:Function = null) : void
       {
+         for each(var button:DisplayObject in [_ui.up,_ui.down])
+         {
+            button.removeEventListener(TouchEvent.TOUCH_TAP,pageClick);
+            button.removeEventListener(MouseEvent.CLICK,pageClick);
+         }
          this.clear();
          GameRender.remove(this.render);
          GameInputer.enabled = false;

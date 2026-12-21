@@ -450,7 +450,12 @@ package net.play5d.game.bvn.ctrl.game_ctrls
          return null;
       }
       
-      /** 该精灵（或其攻击体主人）本帧是否已经参与过拼招裁决：每角色每帧最多一次。 */
+      /**
+       * 该精灵（或其攻击体主人）是否刚参与过拼招裁决。
+       * 2026-11-29：原来只挡「同一帧」，实测同一次对撞会连着 5 帧重复判「同时」——
+       * 每帧重放冻结/弹开/镜头，导致定格与镜头被反复重置（表现为「只生效一次」）。
+       * 改成毫秒窗口去抖：窗口内直接不算拼招。
+       */
       private function isClashClaimed(param1:IGameSprite) : Boolean
       {
          var _loc2_:FighterMain = param1 as FighterMain;
@@ -458,7 +463,16 @@ package net.play5d.game.bvn.ctrl.game_ctrls
          {
             _loc2_ = (param1 as FighterAttacker).getOwner() as FighterMain;
          }
-         return _loc2_ != null && _loc2_.clashResolvedFrame == GameCtrl.I.renderFrame;
+         if(_loc2_ == null || _loc2_.clashResolvedFrame < 0)
+         {
+            return false;
+         }
+         var _loc3_:int = Math.ceil(GameConfig.CLASH_DEBOUNCE_MS / 1000 * GameConfig.FPS_GAME);
+         if(_loc3_ < 1)
+         {
+            _loc3_ = 1;
+         }
+         return GameCtrl.I.renderFrame - _loc2_.clashResolvedFrame < _loc3_;
       }
       
       /** 应用裁决：赢家拿纽带窗口，输家吃打防；同时出双方弹开。不调用 beHit。 */
@@ -485,10 +499,23 @@ package net.play5d.game.bvn.ctrl.game_ctrls
          }
          else
          {
-            _loc4_.doClashRecoil(_loc5_,param1.rectBtoA,param1.hitB);
-            _loc5_.doClashRecoil(_loc4_,param1.rectAtoB,param1.hitA);
+            // 2026-11-29 用户定：势均力敌（四级全平）时定格，轻击 300ms / 重击 400ms；
+            // 弹开距离轻击不变、重击 ×2（由 doClashRecoil 的 param4 选速度）。
+            var _loc7_:Boolean = HitType.isHeavy(param1.hitA.hitType);
+            _loc4_.doClashRecoil(_loc5_,param1.rectBtoA,param1.hitB,_loc7_);
+            _loc5_.doClashRecoil(_loc4_,param1.rectAtoB,param1.hitA,_loc7_);
+            // 定格复用引擎现成的 EffectCtrl.freeze（内部 GameCtrl.pause 无参 = 只停渲染，不弹暂停菜单）。
+            // 闪光只在重击。2026-12-01 用户定：拼招「同时」只做正常停顿 + 弹开，**不动镜头**
+            // （原先重击+击倒会 cameraFocusClash 拉到 5 倍并保持 15 拍，主观上像慢镜头）。
+            var _loc6_:int = _loc7_ ? GameConfig.CLASH_TIE_PAUSE_HEAVY : GameConfig.CLASH_TIE_PAUSE_LIGHT;
+            if(_loc7_)
+            {
+               EffectCtrl.I.shine(16777215,0.35);
+            }
+            EffectCtrl.I.freeze(_loc6_);
          }
       }
+
       
       public function renderPause() : void
       {

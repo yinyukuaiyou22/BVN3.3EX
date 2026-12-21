@@ -1,4 +1,4 @@
-﻿package net.play5d.game.bvn.fighter
+package net.play5d.game.bvn.fighter
 {
    import flash.display.*;
    import flash.geom.Rectangle;
@@ -33,6 +33,12 @@ import net.play5d.game.bvn.Debugger;
       
       private var _undefinedFrames:Array = [];
       
+      /** 2026-10-30：缺失帧名的全局已报集合（跨实例去重，只影响日志频次） */
+      private static var _loggedMissFrames:Object = {};
+
+      /** 2026-12-03：帧脚本异常按「方法#帧号」去重，避免每帧刷屏 */
+      private var _frameErrLogged:Object = {};
+
       private var _hurtFlyFrame:int = 0;
       
       private var _hurtDownFrame:int;
@@ -74,6 +80,18 @@ import net.play5d.game.bvn.Debugger;
          return this._mc.currentFrame;
       }
       
+      /** 主时间轴当前是否会被 `nextFrame()` 推进（`$mc_ctrler.stop()` 之后为 false）。 */
+      public function get isRenderMainAnimate() : Boolean
+      {
+         return this._renderMainAnimate;
+      }
+
+      /** 主时间轴当前帧标签（区分 `si_erduan` 这类人物包标签，诊断用）。 */
+      public function getCurrentLabel() : String
+      {
+         return this._mc != null ? this._mc.currentLabel : "";
+      }
+
       public function getCurrentFrameCount() : int
       {
          return this._curFrameCount;
@@ -147,7 +165,34 @@ import net.play5d.game.bvn.Debugger;
                }
                ++this._curMainFrameCount;
             }
-            this._mc.nextFrame();
+            // 2026-12-03：人物包的帧脚本（如佐助 frame536/599）会抛 #1009/#1010。
+            // 原实现让异常直接冒出 renderAnimate，MovieClip 停在坏帧上，后续 idle() 永远不执行，
+            // 表现就是「放完 Si 角色卡死，暂停→继续只走一帧」。这里必须吞掉异常并强制越过该帧。
+            try
+            {
+               this._mc.nextFrame();
+            }
+            catch(frameErr:Error)
+            {
+               this.logFrameError("nextFrame", this._mc.currentFrame, frameErr);
+               try
+               {
+                  var skipFrame:int = this._mc.currentFrame;
+                  if(skipFrame < this._mc.totalFrames)
+                  {
+                     skipFrame++;
+                  }
+                  else
+                  {
+                     skipFrame = 1;
+                  }
+                  this._mc.gotoAndStop(skipFrame);
+               }
+               catch(skipErr:Error)
+               {
+                  this.logFrameError("skip", this._mc.currentFrame, skipErr);
+               }
+            }
          }
          this.renderChildren();
          this.findBodyArea();
@@ -174,6 +219,24 @@ import net.play5d.game.bvn.Debugger;
          }
       }
       
+      /** 帧脚本异常只按「帧号」记一次，避免每帧刷屏。 */
+      private function logFrameError(param1:String, param2:int, param3:Error) : void
+      {
+         var key:String = param1 + "#" + param2;
+         if(this._frameErrLogged[key])
+         {
+            return;
+         }
+         this._frameErrLogged[key] = true;
+         try
+         {
+            Debugger.log("【帧脚本异常】" + key + " :", param3, param3.getStackTrace());
+         }
+         catch(e:Error)
+         {
+         }
+      }
+
       private function renderChildren() : void
       {
          var _loc6_:* = undefined;
@@ -197,13 +260,27 @@ import net.play5d.game.bvn.Debugger;
                      _loc6_ = _loc2_.currentFrameLabel;
                      if("stop" !== _loc6_)
                      {
-                        if(_loc2_.currentFrame == _loc4_)
+                        try
                         {
-                           _loc2_.gotoAndStop(1);
+                           if(_loc2_.currentFrame == _loc4_)
+                           {
+                              _loc2_.gotoAndStop(1);
+                           }
+                           else
+                           {
+                              _loc2_.nextFrame();
+                           }
                         }
-                        else
+                        catch(childErr:Error)
                         {
-                           _loc2_.nextFrame();
+                           this.logFrameError("child:" + _loc3_, _loc2_.currentFrame, childErr);
+                           try
+                           {
+                              _loc2_.nextFrame();
+                           }
+                           catch(e2:Error)
+                           {
+                           }
                         }
                      }
                   }
@@ -237,7 +314,16 @@ import net.play5d.game.bvn.Debugger;
          {
             this._goFrameDelay = null;
          }
-         this._mc.gotoAndStop(param1);
+         // 2026-12-03：人物包的帧标签脚本可能抛异常（佐助 frame536 的 getAttacker("bj") 为空）。
+         // 不能让异常冒出 goFrame 把 doAction/doBisha 整段打断 —— 那会让动作状态已切换、MC 却没切过去。
+         try
+         {
+            this._mc.gotoAndStop(param1);
+         }
+         catch(frameErr:Error)
+         {
+            this.logFrameError("gotoAndStop:" + param1, this._mc.currentFrame, frameErr);
+         }
          this.renderChildren();
       }
       
@@ -262,7 +348,15 @@ import net.play5d.game.bvn.Debugger;
             return true;
          }
          this._undefinedFrames.push(param1);
-         Debugger.log("未找到帧：" + param1);
+         // 2026-10-30：同一帧名**全局**只报一次。
+         // 原来按实例去重，换人/预初始化/重新加载会为同一个缺失帧各报一遍（一次切人刷 9 条）。
+         // 缺帧是角色包自身的问题，引擎侧只需保留"哪个角色首个报缺"这条线索。
+         if(!_loggedMissFrames[param1])
+         {
+            _loggedMissFrames[param1] = true;
+            var _owner:String = Boolean(this._fighter) && Boolean(this._fighter.data) ? this._fighter.data.id : "?";
+            Debugger.log("未找到帧：" + param1 + "（首个报缺角色：" + _owner + "，同名不再重复）");
+         }
          return false;
       }
       

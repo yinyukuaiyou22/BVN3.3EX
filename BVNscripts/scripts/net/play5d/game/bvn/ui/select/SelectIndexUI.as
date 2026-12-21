@@ -123,6 +123,16 @@ package net.play5d.game.bvn.ui.select
             case 2:
                this.initP1Group(this.afterInitP1Group);
                break;
+            case 6:
+               // TAG 双人(16)：两人各自排 1/2 号，谁先点谁先发（与 TEAM_VS_PEOPLE 同款）
+               this.initP1Group();
+               this.initP2Group("P2",false);
+               break;
+            case 7:
+               // TAG 人机(17)：P1 手动排，P2 自动随机（与 TEAM_ARCADE 同款，不给 CPU 开手选权限）
+               this.initP1Group();
+               this.initP2Group(null,true);
+               break;
             default:
                this._p1Group.isFinish = true;
                this._p2Group.isFinish = true;

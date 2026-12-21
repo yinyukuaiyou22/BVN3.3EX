@@ -21,6 +21,9 @@ package net.play5d.game.bvn.ctrl.game_ctrls
       
       private var _drawGame:Boolean;
       
+      /** 2026-12-03：赢家停在 12/13/50 动作态（必杀/卍解）的等待帧数 */
+      private var _winWaitFrame:int = 0;
+
       public function GameEndCtrl()
       {
          super();
@@ -33,6 +36,7 @@ package net.play5d.game.bvn.ctrl.game_ctrls
          this._loser = param2;
          this._step = 0;
          this._isRender = true;
+         this._winWaitFrame = 0;
       }
       
       public function drawGame() : void
@@ -41,6 +45,7 @@ package net.play5d.game.bvn.ctrl.game_ctrls
          this._drawGame = true;
          this._step = 0;
          this._isRender = true;
+         this._winWaitFrame = 0;
       }
       
       public function destory() : void
@@ -109,8 +114,25 @@ package net.play5d.game.bvn.ctrl.game_ctrls
             case 1:
                if(!FighterActionState.isAllowWinState(this._winner.actionState))
                {
+                  // 2026-12-03：胜者停在 12/13/50（必杀/卍解）时，原来会无限等下去；
+                  // 若这一发必杀正好打死对手，人物包的 endBisha/idle 可能永远等不到。
+                  // 等满 GAME_END_WIN_WAIT_FRAMES 后强制收招，让回合结束流程继续。
+                  this._winWaitFrame++;
+                  if(this._winWaitFrame >= GameConfig.GAME_END_WIN_WAIT_FRAMES)
+                  {
+                     try
+                     {
+                        Debugger.log("【回合结束看门狗】胜者动作态停留 " + this._winWaitFrame + " 帧 state=" + this._winner.actionState + "，强制收招");
+                     }
+                     catch(logErr:Error)
+                     {
+                     }
+                     this._winWaitFrame = 0;
+                     this._winner.forceEndStuckAction("roundEnd state=" + this._winner.actionState);
+                  }
                   return false;
                }
+               this._winWaitFrame = 0;
                this._winner.win();
                this._holdFrame = 3 * GameConfig.FPS_GAME;
                this._step = 2;

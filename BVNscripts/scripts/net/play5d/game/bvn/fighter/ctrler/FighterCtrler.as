@@ -20,6 +20,11 @@ import net.play5d.game.bvn.Debugger;
       
       private var _voiceCtrl:FighterVoiceCtrler;
       
+      /**
+       * 角色镜头控制器（3.9 移植）
+       */
+      private var _cameraCtrler:FighterCameraCtrler;
+      
       private var _fighter:FighterMain;
       
       private var _rectCache:Object = {};
@@ -47,6 +52,11 @@ import net.play5d.game.bvn.Debugger;
          {
             this._voiceCtrl.destory();
             this._voiceCtrl = null;
+         }
+         if(Boolean(this._cameraCtrler))
+         {
+            this._cameraCtrler.destory();
+            this._cameraCtrler = null;
          }
          if(Boolean(this._rectCache))
          {
@@ -268,13 +278,19 @@ import net.play5d.game.bvn.Debugger;
          this._fighter = param1;
          this.hitModel = new FighterHitModel(this._fighter);
          this._voiceCtrl = new FighterVoiceCtrler();
+         // 角色镜头控制器（3.9 移植）：角色包用 $camera_ctrler.focusSelf()/focusTarget()
+         // 正路操作镜头，不必再裸调 GameState.camera。
+         // 角色建好时镜头还没创建（initFight -> initCamera 在 addFighter 之后），
+         // 所以这里先建壳，镜头实例由 GameState.initCamera 之后回填。
+         this._cameraCtrler = new FighterCameraCtrler(null);
+         this._cameraCtrler.setTarget(param1);
          // —— 新式 main_mc 人物包兼容:优先用 initFighter({...}) 单函数注入,失败回退旧式 setter ——
          if(Boolean(param1.mc.initFighter))
          {
             this._effectCtrl = new FighterEffectCtrl(param1);
             this._fighterMcCtrl = new FighterMcCtrler(param1);
             this._fighterMcCtrl.effectCtrler = this._effectCtrl;
-            param1.mc.initFighter({fighter_ctrler:this, mc_ctrler:this._fighterMcCtrl, effect_ctrler:this._effectCtrl});
+            param1.mc.initFighter({fighter_ctrler:this, mc_ctrler:this._fighterMcCtrl, effect_ctrler:this._effectCtrl, camera_ctrler:this._cameraCtrler});
             return;
          }
          if(Boolean(param1.mc.setEffectCtrler))
@@ -291,6 +307,14 @@ import net.play5d.game.bvn.Debugger;
             throw new Error("初始化效果接口失败，SWF未定义setFighterMcCtrler()");
          }
          throw new Error("初始化效果接口失败，SWF未定义setEffectCtrler()");
+      }
+      
+      /**
+       * 角色镜头控制器（3.9 移植）。角色包通过 $fighter_ctrler.getCameraCtrler() 取。
+       */
+      public function getCameraCtrler() : FighterCameraCtrler
+      {
+         return this._cameraCtrler;
       }
       
       public function renderAnimate() : void

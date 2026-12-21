@@ -180,6 +180,61 @@ import net.play5d.game.bvn.Debugger;
          this.initFloor(_loc8_);
       }
       
+      /**
+       * 2026-12-03 老人物包兼容层。
+       *
+       * 3.3 时代的人物包会直接链式访问地图内部结构，例如佐助（侠盗）超必杀
+       * frame599/626 的 `getMap().mapMc.map.transform`、`.mapMc.front`、`getMap().bgLayer`。
+       *
+       * 但 `GameState.initFight()` 会把 map/front/front_fix/bg 图层从 mapMc 里移出、
+       * 重新挂到 `_gameLayer`（角色与前景的遮挡顺序需要）；不少地图本身也没有 front 层。
+       * 于是这些访问在运行期变成 undefined -> 帧脚本 #1010/#1009 -> nextFrame 回滚，
+       * 播放头卡在坏帧上，动作永远到不了 idle()。
+       *
+       * 这里只补「同名引用」：把已移出的图层写回 mapMc 的同名动态属性，
+       * 缺失的图层用空 Sprite 兜底，bgLayer 缺失时用 1x1 透明位图兜底。
+       * 不改变显示层级、不改变渲染结果，人物脚本照旧能拿到 transform。
+       */
+      public function bindLegacyAlias() : void
+      {
+         if(this.mapMc == null)
+         {
+            return;
+         }
+         var _loc1_:Object = this.mapMc as Object;
+         try
+         {
+            _loc1_["map"] = this.mapLayer != null ? this.mapLayer : new Sprite();
+         }
+         catch(eMap:Error)
+         {
+         }
+         try
+         {
+            _loc1_["front"] = this.frontLayer != null ? this.frontLayer : new Sprite();
+         }
+         catch(eFront:Error)
+         {
+         }
+         try
+         {
+            _loc1_["front_fix"] = this.frontFixLayer != null ? this.frontFixLayer : new Sprite();
+         }
+         catch(eFrontFix:Error)
+         {
+         }
+         if(this.bgLayer == null)
+         {
+            try
+            {
+               this.bgLayer = new Bitmap(new BitmapData(1,1,true,0));
+            }
+            catch(eBg:Error)
+            {
+            }
+         }
+      }
+
       private function drawBitmap(param1:String, param2:Boolean = true, param3:uint = 0) : Bitmap
       {
          var _loc4_:* = null;

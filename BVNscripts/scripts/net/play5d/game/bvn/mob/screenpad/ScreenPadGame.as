@@ -1,4 +1,4 @@
-﻿package net.play5d.game.bvn.mob.screenpad
+package net.play5d.game.bvn.mob.screenpad
 {
    import flash.display.*;
    import flash.events.EventDispatcher;
@@ -9,6 +9,7 @@
    import net.play5d.game.bvn.ctrl.game_ctrls.*;
    import net.play5d.game.bvn.data.GameMode;
    import net.play5d.game.bvn.fighter.FighterMain;
+   import net.play5d.game.bvn.fighter.ctrler.FighterKeyCtrl;
    import net.play5d.game.bvn.mob.*;
    import net.play5d.game.bvn.mob.events.*;
    import net.play5d.game.bvn.mob.input.ScreenPadInput;
@@ -137,7 +138,7 @@ private var _p1p2WasDown:Boolean = false;
          this._autoHideSuperSkill = GameInterfaceManager.config.screenPadConfig.superSkillAutoHide;
          this._autoHideSpecial = GameInterfaceManager.config.screenPadConfig.specialAutoHide;
          this._autoHideWankai = GameInterfaceManager.config.screenPadConfig.wankaiAutoHide;
-         this._arrow = this.addArrow(["up","down","left","right"],ScreenPadAsset.arrow,0.2,0,0,0.2,0.5);
+         this._arrow = this.addArrow(["up","down","left","right"],ScreenPadAsset.arrow,0.5,0,0,0.2,0.5);
          switch(GameInterfaceManager.config.screenPadConfig.joyMode)
          {
             case 0:
@@ -215,12 +216,12 @@ private var _p1p2WasDown:Boolean = false;
       
       private function addBtnMode2() : void
       {
-         this.addBtn("attack",ScreenPadAsset.attack,0,0,2.1,1,0.1);
-         this.addBtn("jump",ScreenPadAsset.jump2,0,0,1.1,0.1,0.1);
-         this.addBtn("dash",ScreenPadAsset.dash,0,0,0.1,1,0.1);
-         this.addBtn("skill",ScreenPadAsset.skill,0,0,1.1,1.9,0.1);
-         this.addBtn("superSkill",ScreenPadAsset.spskill,0,0,0.2,3.5,0.3);
-         this.addBtn("special",ScreenPadAsset.special,0,0,2.3,3.5,0.3);
+         this.addBtn("attack",ScreenPadAsset.attack,0,0,3,1,0.1);
+         this.addBtn("jump",ScreenPadAsset.jump2,0,0,2,0.1,0.1);
+         this.addBtn("dash",ScreenPadAsset.dash,0,0,1,1,0.1);
+         this.addBtn("skill",ScreenPadAsset.skill,0,0,2,1.9,0.1);
+         this.addBtn("superSkill",ScreenPadAsset.spskill,0,0,1.1,3.5,0.3);
+         this.addBtn("special",ScreenPadAsset.special,0,0,3.2,3.5,0.3);
          this.addBtn("wankai",ScreenPadAsset.wanjie,0.1,0,0,3.5,0.3);
       }
       
@@ -339,7 +340,7 @@ private var _p1p2WasDown:Boolean = false;
       
       public function render() : void
       {
-         var _loc1_:FighterMain = GameCtrl.I.gameRunData.p1FighterGroup.currentFighter;
+         var _loc1_:FighterMain = this.getControlledFighter();
          if(!_loc1_)
          {
             return;
@@ -366,8 +367,51 @@ private var _p1p2WasDown:Boolean = false;
          this.renderTouch();
       }
       
+      /** 屏幕按键只写 "P1" 通道 → 返回当前真正读该通道的角色 */
+      private function getControlledFighter() : FighterMain
+      {
+         var runData:* = GameCtrl.I ? GameCtrl.I.gameRunData : null;
+         if(!runData)
+         {
+            return null;
+         }
+         var p1:FighterMain = runData.p1FighterGroup ? runData.p1FighterGroup.currentFighter : null;
+         var p2:FighterMain = runData.p2FighterGroup ? runData.p2FighterGroup.currentFighter : null;
+         if(this.isReadingP1Input(p1))
+         {
+            return p1;
+         }
+         if(this.isReadingP1Input(p2))
+         {
+            return p2;
+         }
+         // 未切换 / 动作控制器尚未初始化时按 P1 兜底
+         if(p1)
+         {
+            return p1;
+         }
+         return p2;
+      }
+      
+      private function isReadingP1Input(param1:FighterMain) : Boolean
+      {
+         if(!param1)
+         {
+            return false;
+         }
+         var ctrler:* = param1.getCtrler();
+         var mcCtrl:* = ctrler ? ctrler.getMcCtrl() : null;
+         var actionCtrl:* = mcCtrl ? mcCtrl.getActionCtrler() : null;
+         return actionCtrl is FighterKeyCtrl && (actionCtrl as FighterKeyCtrl).inputType == "P1";
+      }
+      
       private function specialEnabled(param1:FighterMain) : Boolean
       {
+         // 换人模式(TAG)：辅助键就是换人键，就绪判据 = 换人槽（原辅助槽）满
+         if(GameMode.isTagMode())
+         {
+            return param1.fzqi >= param1.fzqiMax;
+         }
          if(param1.actionState == 21)
          {
             return param1.qi >= 100 && param1.hasEnergy(50);

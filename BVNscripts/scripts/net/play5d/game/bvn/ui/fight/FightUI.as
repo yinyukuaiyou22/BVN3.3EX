@@ -1,8 +1,9 @@
-﻿package net.play5d.game.bvn.ui.fight
+package net.play5d.game.bvn.ui.fight
 {
    import flash.display.DisplayObject;
    import flash.display.MovieClip;
    import flash.events.Event;
+   import flash.geom.Matrix;
    import flash.geom.Point;
    import flash.media.SoundTransform;
    import flash.utils.*;
@@ -19,7 +20,12 @@ import net.play5d.game.bvn.Debugger;
    
    public class FightUI implements IGameUI
    {
-      
+      /** 临时诊断开关：开场动画帧号追踪（定位完必须改回 false） */
+      public static const DEBUG_START_LOG:Boolean = false;
+
+      /** 临时诊断：把开场动画冻结在指定帧（1-based，0=不冻结）。37 = 定格卡片帧 */
+      public static const DEBUG_FREEZE_FRAME:int = 0;
+
       public static var QI_BAR_MODE:int;
       
       public var ui:*;
@@ -52,6 +58,8 @@ import net.play5d.game.bvn.Debugger;
       
       private var _p1PosUI:*;
       
+      private var _nameUI:FightNameUI;
+      
       private var _p2PosUI:*;
       
       public function FightUI()
@@ -63,6 +71,7 @@ import net.play5d.game.bvn.Debugger;
          this._qibar2 = new QiBar(this.ui.fzqi2);
          this._hits1 = new HitsUI(this.ui.hits1);
          this._hits2 = new HitsUI(this.ui.hits2);
+         this._nameUI = new FightNameUI(this.ui.nameMc);
          this._qibar2.setDirect(-1);
          this._p1PosUI = ResUtils.I.createDisplayObject(ResUtils.I.fight,"player_pos_p1");
          this._p2PosUI = ResUtils.I.createDisplayObject(ResUtils.I.fight,"player_pos_p2");
@@ -81,9 +90,42 @@ import net.play5d.game.bvn.Debugger;
       public function initlize(param1:GameRunFighterGroup, param2:GameRunFighterGroup) : void
       {
          this._fightbar.setFighter(param1,param2);
+         this._nameUI.setGroups(param1,param2);
+         // v4：1v1 辅助单元 y=58；2v2/1v2 因为多了 251x18 的第二根血条，下移到 y=80。
+         var _duo:Boolean = GameMode.isDuoMode() || GameMode.is1v2Mode();
+         var _ay:Number = _duo ? 80 : 58;
+         if(Boolean(this.ui.fzqi1))
+         {
+            this.ui.fzqi1.y = _ay;
+         }
+         if(Boolean(this.ui.fzqi2))
+         {
+            this.ui.fzqi2.y = _ay;
+         }
+         this._fightbar.setLayoutMode(_duo);
          this._qibar1.setFighter(param1.currentFighter,param1.fuzhu);
          this._qibar2.setFighter(param2.currentFighter,param2.fuzhu);
          this.updateScore(null);
+      }
+      
+      /**
+       * 换人模式(TAG)：换人后把 HUD 重绑到新的在场地角色，并把气条旁的头像槽改成「后备角色」。
+       * 只重绑，不重建 FightUI；QiBar.setFighter/setFaceData 都是幂等的，可以反复调用。
+       */
+      public function refreshTagGroup(param1:GameRunFighterGroup, param2:GameRunFighterGroup, param3:FighterVO, param4:FighterVO) : void
+      {
+         this._fightbar.setFighter(param1,param2);
+         this._nameUI.setGroups(param1,param2,param3,param4);
+         if(Boolean(param1) && Boolean(param1.currentFighter))
+         {
+            this._qibar1.setFighter(param1.currentFighter);
+            this._qibar1.setFaceData(param3);
+         }
+         if(Boolean(param2) && Boolean(param2.currentFighter))
+         {
+            this._qibar2.setFighter(param2.currentFighter);
+            this._qibar2.setFaceData(param4);
+         }
       }
       
       public function setVolume(param1:Number) : void
@@ -136,6 +178,7 @@ import net.play5d.game.bvn.Debugger;
             this._hits2.destory();
             this._hits2 = null;
          }
+         this._nameUI = null;
          if(Boolean(this.ui))
          {
             try
@@ -171,20 +214,8 @@ import net.play5d.game.bvn.Debugger;
       
       private function renderQibarPos(param1:Number) : void
       {
-         if(QI_BAR_MODE != 0)
-         {
-            return;
-         }
-         if(param1 < 1.5)
-         {
-            this._qibar1.moveTo(120,60,0.8);
-            this._qibar2.moveTo(675,60,0.8);
-         }
-         else
-         {
-            this._qibar1.moveResume();
-            this._qibar2.moveResume();
-         }
+         // v4：气/耐力/辅助 CD 固定在顶部，不再随相机缩放移动或缩放到 0.8。
+         // 位置由 XFL（fzqi1=120,58 / fzqi2=680,58 镜像）和 initlize() 的模式行高决定。
       }
       
       public function renderAnimate() : void
@@ -203,6 +234,15 @@ import net.play5d.game.bvn.Debugger;
             return;
          }
          var _loc2_:String = _loc1_.currentFrameLabel;
+         if(DEBUG_START_LOG)
+         {
+            Debugger.log("[START] frame=" + _loc1_.currentFrame + " label=" + _loc2_ + " total=" + _loc1_.totalFrames);
+            if(DEBUG_FREEZE_FRAME > 0 && _loc1_.currentFrame >= DEBUG_FREEZE_FRAME)
+            {
+               _loc1_.gotoAndStop(DEBUG_FREEZE_FRAME);
+               return;
+            }
+         }
          if(Boolean(_loc2_))
          {
             if(_loc2_ == "stop")
@@ -225,8 +265,31 @@ import net.play5d.game.bvn.Debugger;
          {
             this._qibar1.fadIn(false);
             this._qibar2.fadIn(false);
-            this._qibar1.setPosAndScale(120,60,0.8);
-            this._qibar2.setPosAndScale(675,60,0.8);
+            // 不要写 scaleX：XFL 里 fzqi2 是 a=-1，Flash 会把它分解成 rotation=180 + scaleX=1，
+            // 再赋 scaleX=-1 等于把镜像抵消成正放，P2 气条会从 680 向右跑出舞台。
+            // 这里整矩阵写入，明确保留 a=-1 的镜像。
+            if(Boolean(this.ui.fzqi1))
+            {
+               var m1:Matrix = this.ui.fzqi1.transform.matrix.clone();
+               m1.a = 1;
+               m1.b = 0;
+               m1.c = 0;
+               m1.d = 1;
+               m1.tx = 120;
+               m1.ty = 58;
+               this.ui.fzqi1.transform.matrix = m1;
+            }
+            if(Boolean(this.ui.fzqi2))
+            {
+               var m2:Matrix = this.ui.fzqi2.transform.matrix.clone();
+               m2.a = -1;
+               m2.b = 0;
+               m2.c = 0;
+               m2.d = 1;
+               m2.tx = 680;
+               m2.ty = 58;
+               this.ui.fzqi2.transform.matrix = m2;
+            }
          }
          else
          {
@@ -279,6 +342,10 @@ import net.play5d.game.bvn.Debugger;
          this.ui.startKOmc.y = -50;
          this.ui.startKOmc.$round = round;
          this.ui.startKOmc.gotoAndStop(round < 5 ? "start" : "start_final");
+         if(DEBUG_START_LOG)
+         {
+            Debugger.log("[START] showStart round=" + round + " frame=" + this.ui.startKOmc.currentFrame + " total=" + this.ui.startKOmc.totalFrames + " visible=" + this.ui.startKOmc.visible + " parent=" + this.ui.startKOmc.parent);
+         }
          this.ui.startKOmc.addEventListener("fight",onFight);
          if(finishBack != null)
          {

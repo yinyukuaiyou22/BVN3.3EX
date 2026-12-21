@@ -2,7 +2,9 @@ package net.play5d.game.bvn.ui.fight
 {
    import flash.display.DisplayObject;
    import net.play5d.game.bvn.data.FighterVO;
+   import net.play5d.game.bvn.data.GameMode;
    import net.play5d.game.bvn.data.GameRunFighterGroup;
+   import net.play5d.game.bvn.fighter.FighterMain;
    
    public class FightFaceGroup
    {
@@ -36,6 +38,16 @@ package net.play5d.game.bvn.ui.fight
          if(Boolean(param1.currentFighter))
          {
             this._face1.setData(param1.currentFighter.data);
+         }
+         // 换人模式(TAG)：场上只有 1 人，第二格恒显示「后备角色」，第三格留空。
+         // 原 switch 是按 currentFighter 是 fighter1/2/3 顺序推的，换到 fighter2 时会把后备藏掉。
+         if(GameMode.isTagMode())
+         {
+            var _loc1_:FighterMain = param1.currentFighter == param1.fighter1 ? param1.fighter2 : param1.fighter1;
+            this._face2.setData(Boolean(_loc1_) ? _loc1_.data : null);
+            this._face3.setData(null);
+            this._ui.cacheAsBitmap = true;
+            return;
          }
          switch(param1.currentFighter)
          {

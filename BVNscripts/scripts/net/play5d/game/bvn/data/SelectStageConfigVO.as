@@ -25,15 +25,7 @@ package net.play5d.game.bvn.data
       
       public var assistList:SelectCharListConfigVO;
       
-      /**
-       * 单个格子的占位尺寸（xml 未解析，代码常量）。
-       * 用于 buildList 的自适应步距：gapX = (width - unitSize.x - left - right) / (HCount - 1)。
-       * 2026-09-30：50 → 60，与角色格实际宽度（slt_item_mc ≈60，SelectFighterItem 内多处以 60 兜底）对齐；
-       * 取 50 时公式会以为最后一格只占 50，导致最后一列被挤出屏幕右边 10px。
-       * 2026-10-10 语义澄清：本字段只描述「一个格子占多大」，**不表示一行有几个/一页有几行**。
-       * 「每页几行」由 SelectFighterStage.buildList 按可用视口高与格子高推导（视口高取
-       * min(layout.height, GameConfig.GAME_SIZE.y)），不在此配置，避免行距随 layout.height 被撑大。
-       */
+      // 旧配置仍保留原始几何数据，书本视图另行投影。
       public var unitSize:Point = new Point(60,60);
       
       public function SelectStageConfigVO()
@@ -43,6 +35,9 @@ package net.play5d.game.bvn.data
       
       public function setByXML(param1:XML) : void
       {
+         // 两份名单都通过校验后再切换，避免外置配置只生效一半。
+         var fighters:SelectCharListConfigVO = readBookList(param1.char_list);
+         var assists:SelectCharListConfigVO = readBookList(param1.assist_list);
          var _loc2_:Object = param1.stage_setting.layout;
          this.x = Number(_loc2_.@x);
          this.y = Number(_loc2_.@y);
@@ -52,10 +47,57 @@ package net.play5d.game.bvn.data
          this.bottom = Number(_loc2_.@bottom);
          this.left = Number(_loc2_.@left);
          this.right = Number(_loc2_.@right);
-         this.charList = this.newListByXML(param1.char_list);
-         this.assistList = this.newListByXML(param1.assist_list);
+         this.charList = fighters;
+         this.assistList = assists;
       }
       
+      // 手写页面只声明有内容的格子。单侧可用 item 顺排，也可以用 row 指定换行。
+      private function readBookList(nodes:XMLList) : SelectCharListConfigVO
+      {
+         if(!nodes.page.length()) return newListByXML(nodes);
+         if(nodes.row.length()) throw new ArgumentError("select.xml 同一名单不能混用 page 和 row");
+         var result:SelectCharListConfigVO = new SelectCharListConfigVO();
+         result.HCount = 8;
+         for each(var page:XML in nodes.page)
+         {
+            readSide(result,page.left,0);
+            readSide(result,page.right,4);
+            result.pageCount++;
+         }
+         result.VCount = result.pageCount * 4;
+         result.authoredItems = result.list.length;
+         return result;
+      }
+
+      private function readSide(result:SelectCharListConfigVO, side:XMLList, column:int) : void
+      {
+         var rows:Boolean = side.row.length() > 0;
+         var index:int = 0;
+         for each(var node:XML in side.children())
+         {
+            if(node.nodeKind() != "element") continue;
+            var cells:XMLList = rows ? node.item : new XMLList(node);
+            if((rows && node.localName() != "row") || (!rows && node.localName() != "item") ||
+               cells.length() > 4 || index >= 16)
+            {
+               throw new ArgumentError("select.xml 第 " + (result.pageCount + 1) + " 屏每侧限 4 行 4 列，不能混用 row 和 item");
+            }
+            for each(var cell:XML in cells)
+            {
+               var item:SelectCharListItemVO = new SelectCharListItemVO(column + index % 4,
+                  result.pageCount * 4 + int(index / 4),String(cell.text()).replace(/^\s+|\s+$/g,""));
+               for each(var plugin:XML in cell.plugin)
+               {
+                  if(!item.pluginIDs) item.pluginIDs = [];
+                  item.pluginIDs.push(String(plugin.@id));
+               }
+               result.list.push(item);
+               index++;
+            }
+            if(rows) index += 4 - cells.length();
+         }
+      }
+
       private function newListByXML(param1:XMLList) : SelectCharListConfigVO
       {
          var _loc2_:int = 0;

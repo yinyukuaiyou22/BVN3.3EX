@@ -26,12 +26,14 @@ package net.play5d.game.bvn.ui.select
       
       private var _text:BitmapText;
       
-      private var _uiWidth:Number;
+      private var _book:Boolean;
       
       public function SelectedFighterUI(param1:Sprite)
       {
          super();
          this.ui = param1;
+         _book = param1 is ResUtils.I.getItemClass(ResUtils.I.select,"bookP1") ||
+                 param1 is ResUtils.I.getItemClass(ResUtils.I.select,"bookP2");
          param1.mouseChildren = false;
          Debugger.log("[SelectedUI]", "create, name=" + (param1 ? param1.name : "null"));
          if(GameUI.SHOW_CN_TEXT)
@@ -59,6 +61,13 @@ package net.play5d.game.bvn.ui.select
                this._text.width = param1.width - 10;
             }
             this._text.y = param1.height - 50;
+            if(_book)
+            {
+               this._text.x = 3;
+               this._text.y = 180;
+               this._text.width = 110;
+               UIUtils.formatText(this._text.textfield,{"size":13,"align":"center","color":0xFFF4D9});
+            }
             param1.addChild(this._text);
          }
       }
@@ -139,6 +148,13 @@ package net.play5d.game.bvn.ui.select
             _loc2_ = AssetManager.I.getFighterFaceBig(param1);
             if(Boolean(_loc2_))
             {
+               if(_book)
+               {
+                  // 原始大头像以横幅提供，等比居中裁切到熊框遮罩。
+                  _loc2_.width = 265 * 112 / 150;
+                  _loc2_.height = 112;
+                  _loc2_.x = (90 - _loc2_.width) / 2;
+               }
                this._face = _loc2_;
                _loc4_.addChild(_loc2_);
             }

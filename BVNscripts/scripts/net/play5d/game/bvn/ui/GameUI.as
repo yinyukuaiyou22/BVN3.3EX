@@ -158,6 +158,18 @@ package net.play5d.game.bvn.ui
          (this._ui as FightUI).initlize(param1,param2);
       }
       
+      /**
+       * 换人模式(TAG)：换人后重绑 HUD（血条/能量/气条/头像）。
+       * param3 / param4 是两个队伍「后备角色」的 VO，用来画气条旁的头像槽。
+       */
+      public function refreshTagGroup(param1:GameRunFighterGroup, param2:GameRunFighterGroup, param3:FighterVO, param4:FighterVO) : void
+      {
+         if(this._ui is FightUI)
+         {
+            (this._ui as FightUI).refreshTagGroup(param1,param2,param3,param4);
+         }
+      }
+      
       public function render() : void
       {
          if(!this._ui)

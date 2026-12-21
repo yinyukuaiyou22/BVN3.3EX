@@ -87,18 +87,14 @@ package net.play5d.kyo.sound
             this._channel.stop();
             this._channel = null;
          }
-         if(Boolean(this._snd))
-         {
-            try
-            {
-               this._snd.close();
-            }
-            catch(e:Error)
-            {
-               Debugger.log("KyoBGSounder",e);
-            }
-            this._snd = null;
-         }
+         // 2026-10-30：不再调用 _snd.close()。
+         // close() 的唯一语义是「中止仍在下载的流」，而本类的 BGM 全部是本地资源、由
+         // new Sound(new URLRequest(...)) 完整加载后才 play(0, int.MAX_VALUE) 循环播放，
+         // 不存在依赖"中止下载"的路径；流已关闭时再 close() 必抛 Error #2029
+         // （close() 的前置条件就是流仍打开）—— 这正是每次切场景那串
+         // "KyoBGSounder Error: #2029 … at flash.media::Sound/close()" 的来源。
+         // 只丢弃引用即可：下次 play() 会重新 new 一个 Sound。
+         this._snd = null;
          this.playing = false;
       }
       

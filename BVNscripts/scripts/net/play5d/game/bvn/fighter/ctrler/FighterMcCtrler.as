@@ -3,6 +3,7 @@ package net.play5d.game.bvn.fighter.ctrler
    import flash.display.*;
    import flash.geom.Point;
    import flash.geom.Rectangle;
+   import flash.utils.getTimer;
    import net.play5d.game.bvn.*;
    import net.play5d.game.bvn.ctrl.*;
    import net.play5d.game.bvn.ctrl.game_ctrls.*;
@@ -51,6 +52,25 @@ package net.play5d.game.bvn.fighter.ctrler
       /** 拼招纽带窗口剩余（30Hz 拍） */
       private var _clashLinkFrame:int = 0;
       
+      /** 拼招弹开窗口（30Hz 拍）：只封输入、不接管动画，归零时强制收招（2026-11-29） */
+      private var _clashRecoilFrame:int = 0;
+
+      // ===== 2026-12-03 必杀动作看门狗 =====
+      /** 当前必杀态（12/13/50）已累计的活跃毫秒；菜单/长暂停不计 */
+      private var _superActiveMs:int = 0;
+      private var _superWatchState:int = 0;
+      private var _superWatchLastMs:int = 0;
+      /** 主时间轴帧号/标签连续未变化的毫秒数（全局看门狗按 60Hz 调，用毫秒更稳） */
+      private var _mcStuckMs:int = 0;
+      private var _mcStuckFrame:int = -1;
+      private var _mcStuckName:String = "";
+      /**
+       * 渲染链存活计数（FighterMC._curFrameCount，每次 renderAnimate 都会 +1）。
+       * 用它区分「真卡死」与「人物故意 stop() 定格/主帧不变但子 MC 在演」：
+       * 后者计数仍在涨，不触发看门狗。
+       */
+      private var _mcAliveFrameCount:int = -1;
+
       private var _isTouchFloor:Boolean = true;
       
       private var _isDefense:Boolean;
@@ -147,6 +167,12 @@ package net.play5d.game.bvn.fighter.ctrler
          this._actionCtrler = param1;
       }
       
+      /** 只读：当前动作控制器（屏幕按键据此判断谁在读 P1 通道） */
+      public function getActionCtrler() : IFighterActionCtrl
+      {
+         return this._actionCtrler;
+      }
+      
       /** 换人模式：外部时停期间封输入（由 TagModeCtrler 开关，结束时务必复位） */
       public function setTagFreeze(param1:Boolean) : void
       {
@@ -190,6 +216,10 @@ package net.play5d.game.bvn.fighter.ctrler
          {
             this._justHurtResume = true;
          }
+         // 2026-11-27：收状态要连 FighterMC 的击飞状态机一起收。_action.clearState() 只清
+         // FighterAction.isHurtFlying，清不掉 _hurtFlyState；renderAnimate 每帧仍会跑 renderHurtFly，
+         // 把「击飞中再吃非击倒」的角色继续往击飞_弹上顶（飞天）。goFrame 不碰这个变量。
+         this._mc.stopHurtFly();
          // 2026-10-21：僵直计时器必须随状态一起归零。
          // 原先 idle() 只清 isHurting/_action，却完全不碰 _hurtHoldFrame，残留值会让下一次受击的
          // 递减基线错乱，也会让「僵直归零」这条判据失真。
@@ -245,6 +275,185 @@ package net.play5d.game.bvn.fighter.ctrler
          this._mc.stopRenderMainAnimate();
       }
       
+      /**
+       * 2026-12-03：动作看门狗（必杀/卍解/普通招式通用）。
+       *
+       * 人物包的必杀靠帧脚本自己 `endBisha()/idle()` 收招；被受击、KO、或人物包自身的
+       * `$mc_ctrler.stop()` 打断时，引擎原先没有任何出口 —— 表现是角色停在必杀动作、
+       * 每帧仍带着命中盒，暂停→继续只前进一帧。
+       *   - 任意「有动作」期间，主时间轴连续 6 秒没有任何帧号推进 → 强制收招；
+       *   - 必杀/卍解态（12/13/50）额外有 12 秒总时长上限，兜「在动但极慢」。
+       * 正常的普通招式/必杀都远短于这两个阈值，不会误伤。
+       */
+      public function watchAction(now:int = 0) : void
+      {
+         if(this._fighter == null)
+         {
+            return;
+         }
+         if(!GameConfig.ACTION_WATCHDOG_ENABLED)
+         {
+            return;
+         }
+         if(now <= 0)
+         {
+            now = getTimer();
+         }
+         var st:int = int(this._fighter.actionState);
+         var isSuper:Boolean = st == 12 || st == 13 || st == 50;
+         var inAction:Boolean = isSuper || this._doingAction != null || this._doingAirAction != null;
+         if(!inAction)
+         {
+            this._superWatchState = 0;
+            this._superActiveMs = 0;
+            this._superWatchLastMs = 0;
+            this._mcStuckMs = 0;
+            this._mcStuckFrame = -1;
+            this._mcStuckName = "";
+            this._mcAliveFrameCount = -1;
+            return;
+         }
+         var delta:int = 0;
+         if(this._superWatchState == st && this._superWatchLastMs > 0)
+         {
+            delta = now - this._superWatchLastMs;
+            // >1s 的间隔视为菜单/切后台一类的外部暂停，不计入动作存活时间
+            if(delta < 0 || delta > 1000)
+            {
+               delta = 0;
+            }
+         }
+         if(this._superWatchState != st)
+         {
+            this._superActiveMs = 0;
+            this._mcStuckMs = 0;
+            this._mcStuckFrame = -1;
+            this._mcStuckName = "";
+            this._mcAliveFrameCount = -1;
+         }
+         this._superWatchState = st;
+         this._superWatchLastMs = now;
+         this._superActiveMs += delta;
+         var changed:Boolean = false;
+         if(this._mc != null)
+         {
+            var f:int = this._mc.getCurrentFrame();
+            var nm:String = this._mc.currentFrameName;
+            // 渲染链还在推进（哪怕主帧被 stop() 定住、子 MC 在演）就不算卡死
+            var fc:int = this._mc.getCurrentFrameCount();
+            if(f != this._mcStuckFrame || nm != this._mcStuckName || fc != this._mcAliveFrameCount)
+            {
+               this._mcStuckFrame = f;
+               this._mcStuckName = nm;
+               this._mcAliveFrameCount = fc;
+               this._mcStuckMs = 0;
+               changed = true;
+            }
+         }
+         if(!changed && delta > 0)
+         {
+            this._mcStuckMs += delta;
+         }
+         var maxMs:int = Math.round(GameConfig.ACTION_WATCHDOG_SECONDS * 1000);
+         if((isSuper && this._superActiveMs >= maxMs) || this._mcStuckMs >= GameConfig.ACTION_STALL_MS)
+         {
+            this.forceEndStuckAction("watchdog state=" + st + " mc=" + this._mcStuckName + "#" + this._mcStuckFrame + " renderMain=" + (this._mc != null ? this._mc.isRenderMainAnimate : false) + " stuckMs=" + this._mcStuckMs + " ms=" + this._superActiveMs);
+         }
+      }
+
+      /**
+       * 2026-12-03：强制结束卡死的动作态（看门狗 / 回合结束共用）。
+       * 只清引擎侧状态并释放必杀场景，不修改人物包；正常流程不会调用。
+       */
+      public function forceEndStuckAction(param1:String = "") : void
+      {
+         if(this._fighter == null)
+         {
+            return;
+         }
+         try
+         {
+            Debugger.log("【动作看门狗】强制收招 id=" + this._fighter.id
+               + " state=" + this._fighter.actionState
+               + " act=" + this._doingAction
+               + " mc=" + (this._mc != null ? this._mc.currentFrameName + "#" + this._mc.getCurrentFrame() : "null")
+               + " label=" + (this._mc != null ? this._mc.getCurrentLabel() : "")
+               + " renderMain=" + (this._mc != null ? this._mc.isRenderMainAnimate : false)
+               + " stuckMs=" + this._mcStuckMs
+               + " ms=" + this._superActiveMs
+               + " reason=" + param1);
+         }
+         catch(logErr:Error)
+         {
+         }
+         this._superWatchState = 0;
+         this._superActiveMs = 0;
+         this._superWatchLastMs = 0;
+         this._mcStuckMs = 0;
+         this._mcStuckFrame = -1;
+         this._mcStuckName = "";
+         this._mcAliveFrameCount = -1;
+         this._clashRecoilFrame = 0;
+         this._clashLinkFrame = 0;
+         this._ghostStepIng = false;
+         this._ghostStepFrame = 0;
+         this._tagFreezeIng = false;
+         this._moveTargetParam = null;
+         this._moveTargetLocked = false;
+         this._defenseHoldFrame = 0;
+         this._hurtHoldFrame = 0;
+         this._hurtStuckFrame = 0;
+         if(this._action != null)
+         {
+            this._action.isHurtFlying = false;
+            this._action.isHurting = false;
+            this._action.isDefenseHiting = false;
+            this._action.hitTarget = null;
+            this._action.hitTargetChecker = null;
+         }
+         try
+         {
+            EffectCtrl.I.forceEndScene(this._fighter);
+         }
+         catch(sceneErr:Error)
+         {
+         }
+         if(this._mc != null)
+         {
+            try
+            {
+               this._mc.stopHurtFly();
+               this._mc.resumeRenderMainAnimate();
+            }
+            catch(mcErr:Error)
+            {
+            }
+         }
+         try
+         {
+            this.idle();
+         }
+         catch(idleErr:Error)
+         {
+            try
+            {
+               this._fighter.actionState = 0;
+            }
+            catch(e:Error)
+            {
+            }
+         }
+         // 人物包的持久攻击体（wall/bj 等）不会随 idle 自动消失；强制收招时一并清掉，
+         // 否则它们仍会每帧直接 beHit，把对手继续钉在受击态。
+         try
+         {
+            GameCtrl.I.removeAttackersOf(this._fighter);
+         }
+         catch(atkErr:Error)
+         {
+         }
+      }
+
       public function dash(param1:Number = 3) : void
       {
          this._action.isDashing = true;
@@ -308,6 +517,7 @@ package net.play5d.game.bvn.fighter.ctrler
       public function clearClashLink() : void
       {
          this._clashLinkFrame = 0;
+         this._clashRecoilFrame = 0;
       }
       
       /** 只开放技能槽，不动移动/跳跃/防御/瞬步/万解/摔技；缺帧由各 setXxx 的 checkFrame 静默跳过。 */
@@ -401,17 +611,22 @@ package net.play5d.game.bvn.fighter.ctrler
       /**
        * 拼招同时出：双方弹开。不扣血、不扣气、不给纽带，只后退 + 短暂判定压制（见 §6.7）。
        */
-      public function doClashRecoil(param1:FighterMain, param2:Rectangle, param3:HitVO) : void
+      public function doClashRecoil(param1:FighterMain, param2:Rectangle, param3:HitVO, param4:Boolean = false) : void
       {
          var _loc4_:Number = Boolean(param1) && param1.x < this._fighter.x ? 1 : -1;
+         // 2026-11-29 用户定：轻击位距离不变，重击位距离 ×2（同阻尼下速度取 √2 倍）。
+         var _loc5_:Number = param4 ? GameConfig.CLASH_RECOIL_SPEED_HEAVY : GameConfig.CLASH_RECOIL_SPEED;
          // 打平：双方各吃对方这一下的伤害，但钳到至少剩 1 血 —— 拼招不致命（2026-11-27 用户定）。
          this.applyClashTieDamage(param3);
-         this._action.isDefenseHiting = true;
-         this._defenseHoldFrame = GameConfig.CLASH_RECOIL_FRAMES;
+         // 2026-11-29：不再借 isDefenseHiting —— render() 见它会调 renderDefense(false,true)，
+         // 方向不符时 setDefenseAction 会把 MC 切到「防御」循环，而 _doingAction/actionState
+         // 仍是原招式，永远等不到 idle() ⇒ 永久卡在防御姿态（日志实证 st=11 act=招1 dh=true）。
+         // 改成独立弹开窗口：只封输入、不动动画，计时结束统一收招。
+         this._clashRecoilFrame = GameConfig.CLASH_RECOIL_FRAMES;
          this._beHitGap = GameConfig.CLASH_RECOIL_FRAMES;
          this._fighter.isAllowBeHit = false;
-         this._fighter.setVelocity(_loc4_ * GameConfig.CLASH_RECOIL_SPEED,0);
-         this._fighter.setDamping(0.1,0);
+         this._fighter.setVelocity(_loc4_ * _loc5_,0);
+         this._fighter.setDamping(1,0);
          this._fighter.lockClashGuard(GameConfig.CLASH_RECOIL_FRAMES);
          if(Boolean(param2) && Boolean(param3))
          {
@@ -911,6 +1126,11 @@ package net.play5d.game.bvn.fighter.ctrler
             this.renderHurt();
             return;
          }
+         // 拼招弹开窗口：只封输入，不接管动画/状态；窗口结束由 renderAnimate 收招。
+         if(this._clashRecoilFrame > 0)
+         {
+            return;
+         }
          if(this._action.isDefenseHiting)
          {
             this.renderDefense(false,true);
@@ -1152,6 +1372,15 @@ package net.play5d.game.bvn.fighter.ctrler
          if(this._clashLinkFrame > 0)
          {
             --this._clashLinkFrame;
+         }
+         // 拼招弹开窗口：归零时强制收招，避免动作/状态悬空（2026-11-29）
+         if(this._clashRecoilFrame > 0)
+         {
+            --this._clashRecoilFrame;
+            if(this._clashRecoilFrame == 0 && !this._action.isHurting && Boolean(this._fighter.isAlive))
+            {
+               this.idle();
+            }
          }
          if(Boolean(this._mc))
          {
@@ -2421,7 +2650,7 @@ package net.play5d.game.bvn.fighter.ctrler
             this._action.isDefenseHiting = false;
          }
       }
-      
+
       private function renderCheckTargetHit() : void
       {
          var _loc1_:int = 0;

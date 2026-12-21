@@ -1223,15 +1223,15 @@ package net.play5d.game.bvn.ctrl
          }
       }
       
+      /**
+       * 钢身/金身的轮廓视图（原版 3.3 做法：位图快照 + GlowFilter）。
+       *
+       * 2026-12-01：**不再**受「滤镜效果（实验功能）」开关控制。那个开关只管
+       * GPU 滤镜代理（FilterProxyManager），关掉它反而让手机上金身/刚身完全不发光，
+       * 与「关掉优化仍按原版展示」冲突 —— 用户实机反馈后解绑。
+       */
       public function startFilter(param1:BaseGameSprite, param2:BitmapFilter, param3:Point = null) : void
       {
-         if(!GameConfig.FILTER_EFFECT_ENABLED)
-         {
-            // 手机端关掉「滤镜效果（实验功能）」：不新建轮廓视图；
-            // 若切换开关前已有该目标的视图，顺带回收，避免留下定格发光残像。
-            this.endFilter(param1);
-            return;
-         }
          var _loc5_:* = undefined;
          var _loc4_:* = null;
          for each(_loc5_ in this._filterEffects)
@@ -1273,6 +1273,75 @@ package net.play5d.game.bvn.ctrl
       }
 
       /**
+       * 2026-12-03：强制释放某个目标的必杀/鬼步场景（动作看门狗、回合结束共用）。
+       *
+       * 与 endBisha/endGhostStep 的区别：**不看登记表是否变空**，把目标从两张 justRender
+       * 表里彻底剔除；只有确认没有其他 owner 在演时，才恢复世界暂停、黑幕、地图与命中判定。
+       * 用于人物包漏调 endBisha、或目标被 KO/换人打断导致场景永远收不掉的情况。
+       */
+      public function forceEndScene(param1:BaseGameSprite) : void
+      {
+         if(param1 == null)
+         {
+            return;
+         }
+         var idx:int = 0;
+         while((idx = this._justRenderAnimateTargets.indexOf(param1)) != -1)
+         {
+            this._justRenderAnimateTargets.splice(idx,1);
+         }
+         while((idx = this._justRenderTargets.indexOf(param1)) != -1)
+         {
+            this._justRenderTargets.splice(idx,1);
+         }
+         // 还有别的角色在演必杀/鬼步：不能替别人收尾
+         if(this._justRenderAnimateTargets.length > 0 || this._justRenderTargets.length > 0)
+         {
+            return;
+         }
+         this._freezeFrame = 0;
+         try
+         {
+            GameCtrl.I.setRenderHit(true);
+         }
+         catch(hitErr:Error)
+         {
+         }
+         try
+         {
+            GameCtrl.I.resume();
+         }
+         catch(resumeErr:Error)
+         {
+         }
+         try
+         {
+            this._blackBack.fadOut();
+         }
+         catch(blackErr:Error)
+         {
+         }
+         try
+         {
+            this._gameStage.getMap().setVisible(true);
+            this._gameStage.setVisibleByClass(BitmapFilterView,true);
+         }
+         catch(mapErr:Error)
+         {
+         }
+         try
+         {
+            if(Boolean(GameCtrl.I.gameState))
+            {
+               GameCtrl.I.gameState.cameraResumeByEffect();
+            }
+         }
+         catch(camErr:Error)
+         {
+         }
+      }
+
+      /**
        * 钢身/金身辉光的兜底清扫（2026-10-25）。
        *
        * `BitmapFilterView` 是独立 game sprite（`_playerLayer` 上的 Bitmap），只靠
@@ -1302,7 +1371,7 @@ package net.play5d.game.bvn.ctrl
             {
                continue;
             }
-            var dead:Boolean = !GameConfig.FILTER_EFFECT_ENABLED;
+            var dead:Boolean = false;
             var tgt:BaseGameSprite = v.target;
             var disp:DisplayObject = null;
             try

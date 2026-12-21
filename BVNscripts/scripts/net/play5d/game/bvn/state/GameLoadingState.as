@@ -118,6 +118,18 @@ import net.play5d.game.bvn.Debugger;
       
       public function destory(param1:Function = null) : void
       {
+         /* 切场时必须让加载界面的视频让出 StageVideo 槽：
+            Android 上 stage.stageVideos 只有 1 个，铁律是「后创建的那个永远卡在 loading」。 */
+         try
+         {
+            if(this._ui != null)
+            {
+               this._ui.releaseVideoSlot();
+            }
+         }
+         catch(_e:Error)
+         {
+         }
       }
       
       private function msg(param1:String) : void

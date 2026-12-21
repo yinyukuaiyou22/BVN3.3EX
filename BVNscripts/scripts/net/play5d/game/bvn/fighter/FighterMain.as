@@ -90,6 +90,9 @@ import net.play5d.game.bvn.Debugger;
       
       private var _animErrLogged:Boolean = false;
       
+      /** 2026-12-03：super.renderAnimate() 的帧回调异常单独记一次 */
+      private var _superAnimErrLogged:Boolean = false;
+
       /** 2026-10-27：气/能量条推进异常的“只记一次”标记（避免每帧刷屏） */
       private var _energyErrLogged:Boolean = false;
       
@@ -232,7 +235,7 @@ import net.play5d.game.bvn.Debugger;
          var _loc1_:* = undefined;
          if(Boolean(this._currentTarget))
          {
-            if(this._currentTarget is BaseGameSprite && Boolean((this._currentTarget as BaseGameSprite).isAlive))
+            if(this._currentTarget is FighterMain && Boolean((this._currentTarget as FighterMain).isAlive))
             {
                return this._currentTarget;
             }
@@ -261,7 +264,7 @@ import net.play5d.game.bvn.Debugger;
                {
                   _loc3_.push({
                      "fighter":_loc1_,
-                     "order":1
+                     "order":10
                   });
                }
                else
@@ -355,7 +358,21 @@ import net.play5d.game.bvn.Debugger;
       
       override public function renderAnimate() : void
       {
-         super.renderAnimate();
+         // 2026-12-03：人物包通过 setAnimateFrameOut 注册的回调也可能抛异常。
+         // super.renderAnimate() 原先不在任何 try 里，一抛就把下面的控制器动画与全部计时器跳过，
+         // 角色会永久停在当前动作。这里单独兜底，保证后续链照常推进。
+         try
+         {
+            super.renderAnimate();
+         }
+         catch(superErr:Error)
+         {
+            if(!this._superAnimErrLogged)
+            {
+               this._superAnimErrLogged = true;
+               try { Debugger.log("FIGHTER_SUPER_ANIM_ERR id=" + this.id + " :", superErr, superErr.getStackTrace()); } catch(_e:Error) {}
+            }
+         }
          if(_destoryed)
          {
             return;
@@ -804,12 +821,12 @@ import net.play5d.game.bvn.Debugger;
          }
       }
       
-      public function doClashRecoil(param1:FighterMain, param2:Rectangle, param3:HitVO) : void
+      public function doClashRecoil(param1:FighterMain, param2:Rectangle, param3:HitVO, param4:Boolean = false) : void
       {
          var _loc4_:FighterMcCtrler = this.getMcCtrler();
          if(_loc4_ != null)
          {
-            _loc4_.doClashRecoil(param1,param2,param3);
+            _loc4_.doClashRecoil(param1,param2,param3,param4);
          }
       }
       
@@ -821,6 +838,16 @@ import net.play5d.game.bvn.Debugger;
          }
       }
       
+      /** 2026-12-03：强制结束卡死的必杀/卍解动作（看门狗、回合结束共用）。 */
+      public function forceEndStuckAction(param1:String = "") : void
+      {
+         var _loc2_:FighterMcCtrler = this.getMcCtrler();
+         if(_loc2_ != null)
+         {
+            _loc2_.forceEndStuckAction(param1);
+         }
+      }
+
       public function isClashGuardLocked() : Boolean
       {
          return this._clashGuardFrame > 0;
