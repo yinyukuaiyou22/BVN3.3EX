@@ -51,6 +51,8 @@ if errorlevel 1 (
 
 :: ---- 2) 打包（工作目录必须是 tools\Test，-C . 依赖相对路径）----
 cd /d "%TEST_DIR%"
+set "CATEGORY_DIR="
+if exist "assets\category\*.*" set "CATEGORY_DIR=assets\category"
 set PACK_MISSING=0
 for %%f in (
     "assets\effect.swf"
@@ -73,7 +75,7 @@ for %%f in (
 )
 if %PACK_MISSING%==1 exit /b 1
 
-call "%ADT%" -package -target apk-captive-runtime -arch armv8 -storetype pkcs12 -keystore "%CERT%" -storepass "%BVN_KEYSTORE_PASS%" "bvn.apk" "application.xml" -platformsdk "%ANDROID_SDK%" -extdir "%TEST_DIR%" "launch.swf" -C . icons assets\effect.swf assets\movelist.jpg assets\sounds assets\font assets\config\preload.xml assets\config\fighter.xml assets\config\assist.xml assets\config\select.xml assets\config\salect.xml assets\config\map.xml assets\config\mission.xml
+call "%ADT%" -package -target apk-captive-runtime -arch armv8 -storetype pkcs12 -keystore "%CERT%" -storepass "%BVN_KEYSTORE_PASS%" "bvn.apk" "application.xml" -platformsdk "%ANDROID_SDK%" -extdir "%TEST_DIR%" "launch.swf" -C . icons %CATEGORY_DIR% assets\effect.swf assets\movelist.jpg assets\sounds assets\font assets\config\preload.xml assets\config\fighter.xml assets\config\assist.xml assets\config\select.xml assets\config\salect.xml assets\config\map.xml assets\config\mission.xml
 if errorlevel 1 (
     echo [ERROR] package failed
     exit /b 1

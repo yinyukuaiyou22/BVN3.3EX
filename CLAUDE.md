@@ -85,7 +85,8 @@ AI 难度相关约定：`AI_level` 共 7 档（1 VERY EASY … 6 HELL、7 CRAZY�
 
 ## 书本选人
 
-- 资源使用 `FlaUi/新翻页-双页.fla`，用 `tools/xfl-ui/publish_select_book.jsfl` 独立发布，再核对并更新 `EmbeddedAssets.as` 引用的 `_assets/swf/select.swf`。主舞台只留样件，分类和搜索暂为占位。
+- 资源使用 `FlaUi/新翻页-双页.fla`，用 `tools/xfl-ui/publish_select_book.jsfl` 独立发布，再核对并更新 `EmbeddedAssets.as` 引用的 `_assets/swf/select.swf`。主舞台只留样件。BookSearch 在当前列表内定位角色。BookTabs 在运行时从 bg 下方的书本 Shape 拆出普通和选中书签并补齐封皮，依赖 800×600 舞台与原书本位置。
+- FighterModel 从内置及外置 fighter.xml 读取 categories，见 [配置示例](doc/fighter-categories.example.xml)。将 tools/xfl-ui/category 中的预设图标放到 assets/category/。扩展编号按配置顺序显示，仅展示有可选主格的扩展分类，未定义的归其他，通用随机仅在全部，阵营随机随编号分类。SelectFighterStage 切换时重排主格，子框随主格，保留双方选择。WinUI 仅显示时把大于 1 的编号映射到死神。
 - `SelectStageConfigVO` 支持在 `char_list`、`assist_list` 下逐屏写 `page`，每屏分 `left`、`right`。每侧顺写最多 16 个 `item`，或写最多 4 个 `row`，每行最多 4 格。空 `item` 可留位。示例见 [双页配置](doc/select-book.example.xml)。
 - `SelectCharListConfigVO.bookLayout()` 在外部角色追加后生成独立视图。手排页之后追加新屏，旧名单按非空项顺序先左后右，旧版偏移不叠加。原始名单继续供可选性查询使用。
 - `SelectFighterStage` 计算分页和光标坐标，`SelectUIFactory` 与 `SelectedFighterUI` 使用独立的 bookP1、bookP2，队伍排序仍用原元件。键盘跨书脊保持同行。

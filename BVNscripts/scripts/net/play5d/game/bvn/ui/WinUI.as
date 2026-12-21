@@ -42,7 +42,7 @@ package net.play5d.game.bvn.ui
          {
             return;
          }
-         switch(param1.comicType)
+         switch(param1.comicType > 1 ? 0 : param1.comicType)
          {
             case 0:
                _loc3_.gotoAndPlay("in_bleach");

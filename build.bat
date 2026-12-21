@@ -1,6 +1,12 @@
 @echo off
 cd /d %~dp0
 
+REM Seed only a missing category folder. Existing custom icons are user data.
+if not exist "tools\Test\assets\category\" (
+    mkdir "tools\Test\assets\category" || exit /b 1
+    copy /y "tools\xfl-ui\category\*.png" "tools\Test\assets\category\" >nul || exit /b 1
+)
+
 REM === Batch 6.14: Auto-inject build version ===
 REM 1. Use PowerShell to get current date-time (YYYY-MM-DD-HHMM)
 REM 2. Use PowerShell to replace BUILD_TAG date-time in Debugger.as (batch number stays manual)

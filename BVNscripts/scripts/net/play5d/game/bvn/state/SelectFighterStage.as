@@ -70,6 +70,7 @@ import net.play5d.game.bvn.mob.views.ViewManager;
       public var p1PlugPoint:Point;
       public var p2PlugPoint:Point;
 
+      private var tabs:BookTabs;
       private var search:BookSearch;
       private var searchChild:SelectFighterItem;
       private var searchPlayer:SelecterItemUI;
@@ -115,6 +116,8 @@ import net.play5d.game.bvn.mob.views.ViewManager;
          this._selectState = 0;
          SELECT_STATE = 0;
          this.buildList(this._config.charList);
+         tabs = new BookTabs(_ui,FighterModel.I.bookCategories(_config.charList),filterBook);
+         _ui.addChild(tabs);
          GameData.I.p1Select = new SelectVO();
          if(Boolean(GameMode.isVsPeople()) || Boolean(GameMode.isVsCPU()))
          {
@@ -166,6 +169,25 @@ import net.play5d.game.bvn.mob.views.ViewManager;
             if(search.parent) search.parent.removeChild(search);
             search = null;
          }
+         if(tabs && tabs.parent) tabs.parent.removeChild(tabs);
+         tabs = null;
+         clearCells();
+         clearPlayers();
+      }
+
+      private function filterBook(roster:SelectCharListConfigVO):Boolean
+      {
+         if(!GameInputer.enabled || !activePlayer() || GameUI.showingDialog() ||
+            (search && search.opened) || _ui.bg.y != -CURRENT_PAGE * PAGE_HEIGHT) return false;
+         clearCells();
+         buildList(roster);
+         focusPage(_p1Slt,0,0);
+         focusPage(_p2Slt,0,4);
+         return true;
+      }
+
+      private function clearCells():void
+      {
          searchChild = null;
          searchPlayer = null;
          var _loc1_:* = undefined;
@@ -189,10 +211,15 @@ import net.play5d.game.bvn.mob.views.ViewManager;
                _loc1_.removeEventListener("mouseOver",this.selectFighterMouseHandler);
                _loc1_.removeEventListener("click",this.selectFighterMouseHandler);
                _loc1_.removeEventListener("touchTap",this.selectFighterTouchHandler);
+               TweenLite.killTweensOf(_loc1_.ui);
                _loc1_.destory();
             }
             this._itemObj = null;
          }
+      }
+
+      private function clearPlayers():void
+      {
          if(Boolean(this._p1Slt))
          {
             this._p1Slt.destory();
@@ -696,7 +723,7 @@ import net.play5d.game.bvn.mob.views.ViewManager;
          // 底图已画有原色熊爪，仅在可以翻页时覆盖彩色按钮。
          _ui.up.visible = CURRENT_PAGE > 0;
          _ui.down.visible = CURRENT_PAGE + 1 < TOTAL_PAGES;
-         pageLabel.text = (CURRENT_PAGE + 1) + " / " + TOTAL_PAGES;
+         pageLabel.text = _curListConfig.list.length ? (CURRENT_PAGE + 1) + " / " + TOTAL_PAGES : "暂无角色";
       }
 
       private function pageClick(event:Event) : void

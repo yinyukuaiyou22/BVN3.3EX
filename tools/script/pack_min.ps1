@@ -65,6 +65,7 @@ try {
       # 图标必须显式打进包，否则 adt 报 error 303 Icon is missing from package
       '-C','.','icons'
    )
+   if (Test-Path 'assets\category\*.*') { $adtArgs += 'assets\category' }
    & $adt @adtArgs
    if ($LASTEXITCODE -ne 0) { throw ('adt failed: ' + $LASTEXITCODE) }
 }

@@ -1,0 +1,9 @@
+<fighter_config>
+	<categories>
+		<category id="all" name="全部" icon="assets/category/all.png"/>
+		<category id="0" name="死神" icon="assets/category/0.png"/>
+		<category id="1" name="火影" icon="assets/category/1.png"/>
+		<!-- <category id="6" name="自定义" icon="assets/category/6.png"/> -->
+		<category id="other" name="其他" icon="assets/category/other.png"/>
+	</categories>
+</fighter_config>

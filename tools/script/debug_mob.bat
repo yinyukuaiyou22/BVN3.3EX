@@ -124,6 +124,8 @@ call :EXIST "%APP_XML%" || goto END
 call :ECHO_LANG :PACKAGE_MSG ""
 call :EXIST "%ADT%" || goto END
 cd /d "%TEST_DIR%"
+set "CATEGORY_DIR="
+if exist "assets\category\*.*" set "CATEGORY_DIR=assets\category"
 
 if /i "%MODE%"=="min" goto PACK_MIN
 
@@ -163,7 +165,7 @@ if %PACK_MISSING%==1 (
 :: ---- Whitelist: effect.swf + movelist.jpg + sounds/ + font/ + 7 runtime config XMLs ----
 :: NOTE: a single -C . precedes ALL file args. Multiple -C flags each reset the base dir,
 ::       so "-C . a\b.xml -C . b.xml" resolves the second against "." and fails "no such file".
-call "%ADT%" -package -target apk-captive-runtime -arch armv8 -storetype pkcs12 -keystore "%CERT%" -storepass "%BVN_KEYSTORE_PASS%" "bvn.apk" "application.xml" -platformsdk "%ANDROID_SDK%" -extdir "%TEST_DIR%" "launch.swf" -C . icons assets\effect.swf assets\movelist.jpg assets\sounds assets\font assets\config\preload.xml assets\config\fighter.xml assets\config\assist.xml assets\config\select.xml assets\config\salect.xml assets\config\map.xml assets\config\mission.xml
+call "%ADT%" -package -target apk-captive-runtime -arch armv8 -storetype pkcs12 -keystore "%CERT%" -storepass "%BVN_KEYSTORE_PASS%" "bvn.apk" "application.xml" -platformsdk "%ANDROID_SDK%" -extdir "%TEST_DIR%" "launch.swf" -C . icons %CATEGORY_DIR% assets\effect.swf assets\movelist.jpg assets\sounds assets\font assets\config\preload.xml assets\config\fighter.xml assets\config\assist.xml assets\config\select.xml assets\config\salect.xml assets\config\map.xml assets\config\mission.xml
 set ADT_RESULT=%errorlevel%
 goto PACK_DONE
 
@@ -209,7 +211,7 @@ if %PACK_MISSING%==1 (
 
 :: Every directory below is already minimal inside min_assets, and every file name is
 :: ASCII-only (ADT rejects non-ASCII asset names - measured exit 12).
-call "%ADT%" -package -target apk-captive-runtime -arch armv8 -storetype pkcs12 -keystore "%CERT%" -storepass "%BVN_KEYSTORE_PASS%" "bvn_min.apk" "application.xml" -platformsdk "%ANDROID_SDK%" -extdir "%TEST_DIR%" "launch.swf" -C . icons -C min_assets assets\effect.swf assets\movelist.jpg assets\sounds assets\font assets\config assets\fighter assets\face assets\map assets\bgm
+call "%ADT%" -package -target apk-captive-runtime -arch armv8 -storetype pkcs12 -keystore "%CERT%" -storepass "%BVN_KEYSTORE_PASS%" "bvn_min.apk" "application.xml" -platformsdk "%ANDROID_SDK%" -extdir "%TEST_DIR%" "launch.swf" -C . icons %CATEGORY_DIR% -C min_assets assets\effect.swf assets\movelist.jpg assets\sounds assets\font assets\config assets\fighter assets\face assets\map assets\bgm
 set ADT_RESULT=%errorlevel%
 
 :PACK_DONE
