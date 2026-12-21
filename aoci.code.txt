@@ -641,15 +641,15 @@ build_slim_roster.py[XD5M]: F:整理精简包角色簇、去重与子角色关�
 debug-desktop.xml[FV5T]: F:为桌面调试指定可调整的 800×600 窗口、标准边框与直接渲染模式。 | R:code:tools/script/debug.bat | A:initialWindow,supportedProfiles | S:仅支持 extendedDesktop，启动内容相对调试脚本传入的资源根解析。
 debug-sdk.ps1[XV5T]: F:给 AIR 建立兼容的 Android SDK 目录视图，链接指定构建工具、平台和平台工具。 | R:code:tools/script/debug_mob.bat | A:ANDROID_SDK | S:只暴露 33.0.2 构建工具，已存在的链接目标不一致时抛错，不覆盖系统 SDK。
 debug.bat[XV6T]: F:定位 AIR 调试器，编译主程序并用桌面描述符和测试资源根启动窗口。 | R:code:build.bat,code:tools/script/debug-desktop.xml | A:debug.bat | S:传入自定义 SWF 仍先编译，随后将不同路径的输入复制到测试入口位置。
-debug_mob.bat[XV7M]: F:组织 Android 调试构建、常规或最小资源打包，并委托设备脚本安装与启动。 | R:code:build.bat,code:tools/script/debug-sdk.ps1,code:tools/script/deploy-debug.ps1,code:tools/Test/application.xml | A:debug_mob.bat | S:兼容构建工具由单独 SDK 视图提供。最小模式校验裁剪后的内置资源，恢复模式交给部署脚本处理。
+debug_mob.bat[XV7M]: F:组织 Android 调试构建、常规或最小资源打包，并委托设备脚本安装与启动。 | R:code:build.bat,code:tools/script/debug-sdk.ps1,code:tools/script/deploy-debug.ps1,code:tools/Test/application.xml | A:debug_mob.bat | S:min 和 full 在构建前要求环境变量 BVN_KEYSTORE_PASS，缺失即返回 1。restore 直接进入部署恢复，不要求签名。兼容构建工具由独立 SDK 视图提供。
 deploy-debug.ps1[XV6T]: F:选择在线设备，执行调试安装、外置资源隔离或恢复、启动校验和日志过滤。 | R:code:tools/script/debug_mob.bat | A:Mode,Target | S:最小模式下备份和活动目录同时有内容会拒绝继续。恢复模式结束后不启动游戏。
 fdbg.bat[XV4T]: F:通用 fdb 断点调试脚本，可指定要调试的 swf。 | R:code:tools/script/debug.bat | A:- | S:要断点必须带调试版 swf，发布版连不上。
 finalize_maps.py[XV4M]: F:地图收尾脚本：补齐并校验 map.xml 条目的 file、img 与 bgm。 | R:code:tools/script/add_maps.py | A:- | S:补不到的资源要报出来而不是留空字段，否则运行期静默黑图。
 fix_mission_refs.py[XD5M]: F:修复主包关卡中的无效角色和地图引用，按现有名称、组内频次及地图映射选替代项。 | R:code:tools/Test/assets/config/mission.xml,code:tools/Test/assets/config/fighter.xml,code:tools/Test/assets/config/map.xml | A:main | S:写模式原地更新关卡；模糊匹配失败时可能改变实际出场角色，应先看预演。
 install-mattpocock-skills.ps1[XV3T]: F:把第三方 mattpocock 技能包安装到 .agents/skills 与 .claude/skills 的脚本。 | R:code:doc/agent-rules.md | A:- | S:装出的目录被 .gitignore 忽略，不属于本项目文档与指令。
 merge_source_pack.py[XD5M]: F:分主包合并与精简包增量两阶段复制旧包资源，补登记并更新名单。 | R:code:tools/Test/assets/config/select.xml,code:tools/script/book_layout.py | A:phase_main,phase_slim | S:两个阶段均生成旧式选人行，遇到已分页的名单需先解决格式冲突。精简阶段另有容量限制。
-pack_min.ps1[XV6T]: F:按选项编译和生成最小资源，打包独立运行的 Android 安装包并保存版本日期副本。 | R:code:build.bat,code:tools/Test/application.xml | A:SkipBuild,SkipAssets,Version | S:不连接设备。跳过生成时复用现有产物，图标必须显式随包提供。
-pack_only.bat[XV6T]: F:编译主程序，校验基础资源和配置白名单，调用 AIR 打包常规 Android 安装包。 | R:code:build.bat,code:tools/Test/application.xml | A:pack_only.bat | S:默认只打包，传入 mumu 还会安装到模拟器。两份拼写不同的选人配置都要随包。
+pack_min.ps1[XV6T]: F:按选项编译和生成最小资源，打包独立运行的 Android 安装包并保存版本日期副本。 | R:code:build.bat,code:tools/Test/application.xml | A:SkipBuild,SkipAssets,Version | S:签名只从环境变量 BVN_KEYSTORE_PASS 读取，跳过编译和资源生成仍需设置。脚本不连接设备，图标必须显式随包提供。
+pack_only.bat[XV6T]: F:编译主程序，校验基础资源和配置白名单，调用 AIR 打包常规 Android 安装包。 | R:code:build.bat,code:tools/Test/application.xml | A:pack_only.bat | S:未设置 BVN_KEYSTORE_PASS 时在编译前返回 1。默认只打包，传入 mumu 会额外安装到模拟器。两份选人配置都要随包。
 pack_termux.sh[XV3T]: F:Termux（Android 内 bash）环境的打包脚本。 | R:code:tools/script/pack_only.bat | A:- | S:旧 Termux 路径已废弃，现行打包走 pack_only 与 debug_mob。
 patch_pagination.as[XV3S]: F:选人分页的补丁片段源码（打补丁到主源码的分页逻辑）。 | R:code:doc/plans/select-xml-paging-fix-plan.md | A:- | S:是补丁片段不是编译单元，别加入 source-path。
 

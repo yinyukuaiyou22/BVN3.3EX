@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-11-19T01:24:57Z",
-  "updated_at": "2026-12-21T08:05:44Z",
+  "updated_at": "2026-12-21T08:22:34Z",
   "files": {
     ".backup/book-2026-12-20-1939/tests/BookLayoutTest.as": {
       "role": "observe",
@@ -5906,9 +5906,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "aacd94f924174b985b47eaef4d663a8528d81bdac735bff58160793920806476",
-      "size": 137403,
-      "normalized_sha256": "aacd94f924174b985b47eaef4d663a8528d81bdac735bff58160793920806476"
+      "sha256": "a594d20f59517f90ec0b3077d27ed52295a9f50dd2b73ee459041966a5bac7f2",
+      "size": 137562,
+      "normalized_sha256": "a594d20f59517f90ec0b3077d27ed52295a9f50dd2b73ee459041966a5bac7f2"
     },
     "aoci.meta.txt": {
       "role": "index",
@@ -7653,9 +7653,9 @@
     },
     "tools/script/debug_mob.bat": {
       "role": "index",
-      "sha256": "53713b3672910a375c5c213417f30ba731fbb501104c48b9f23cd8a6a182360a",
-      "size": 9766,
-      "normalized_sha256": "b5a8ff11f955f15f2a57eaaae50b711cb811d6cf729e3ccdab9c5b723946f257"
+      "sha256": "42fa8551822870aff124d59dbeb7f0aeb00ec615b7a926146e69f8ff22160779",
+      "size": 9539,
+      "normalized_sha256": "43fd812e16e56370dcd3db7e731f2d6322b9aeb1628f745049e6b48cc8e82556"
     },
     "tools/script/deploy-debug.ps1": {
       "role": "index",
@@ -7791,15 +7791,15 @@
     },
     "tools/script/pack_min.ps1": {
       "role": "index",
-      "sha256": "56bf1d81140e52dbf9e83a738dbb8baa00425ea9651b8658e6631c799fb69a70",
-      "size": 3020,
-      "normalized_sha256": "56bf1d81140e52dbf9e83a738dbb8baa00425ea9651b8658e6631c799fb69a70"
+      "sha256": "f2ca61b168ca72c1d6ebced86721f954afd43f4bae51b8c4c55da806086bbd74",
+      "size": 3031,
+      "normalized_sha256": "f2ca61b168ca72c1d6ebced86721f954afd43f4bae51b8c4c55da806086bbd74"
     },
     "tools/script/pack_only.bat": {
       "role": "index",
-      "sha256": "41cca8c40d0a324509c2ec8f7c86d4ed672be67b1235d8024489a3ae028199f6",
-      "size": 3020,
-      "normalized_sha256": "2aea081091e8c5a1822b69920b38001488faa553152dbf292b848db5b1e39eb2"
+      "sha256": "ab09c40be6b6778c80ab57d380fc30b5ad6876176fc6642537a2bdd08e932dcc",
+      "size": 3069,
+      "normalized_sha256": "0090125437508a7d5ad6ec1ade25ae01b8e1d08bddd19512dbd0d8554381f7ed"
     },
     "tools/script/pack_termux.sh": {
       "role": "index",
