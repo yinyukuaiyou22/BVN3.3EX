@@ -70,6 +70,9 @@ import net.play5d.game.bvn.mob.views.ViewManager;
       public var p1PlugPoint:Point;
       public var p2PlugPoint:Point;
 
+      private var search:BookSearch;
+      private var searchChild:SelectFighterItem;
+      private var searchPlayer:SelecterItemUI;
       private var pageLabel:TextField;
       private static const STEP_X:int = 68;
       private static const STEP_Y:int = 95;
@@ -157,6 +160,14 @@ import net.play5d.game.bvn.mob.views.ViewManager;
       
       private function clear() : void
       {
+         if(search)
+         {
+            search.close();
+            if(search.parent) search.parent.removeChild(search);
+            search = null;
+         }
+         searchChild = null;
+         searchPlayer = null;
          var _loc1_:* = undefined;
          // 批次6.8（方案B）：收起并清空当前展开的人物子框
          if(this.p1ShowingPlugin)
@@ -625,6 +636,8 @@ import net.play5d.game.bvn.mob.views.ViewManager;
          this._p1Slt.selectTimesCount = this._p1Slt.isSelectAssist ? 1 : GameMode.getSelectCount(1);
          this._ui.addChild(this._p1Slt.ui);
          this._ui.addChild(this._p1Slt.group);
+         search = new BookSearch(searchCandidates,locateResult);
+         _ui.addChild(search);
          focusPage(this._p1Slt,CURRENT_PAGE,0);
       }
 
@@ -635,6 +648,7 @@ import net.play5d.game.bvn.mob.views.ViewManager;
          this._p2Slt.selectTimesCount = this._p2Slt.isSelectAssist ? 1 : GameMode.getSelectCount(2);
          this._ui.addChild(this._p2Slt.ui);
          this._ui.addChild(this._p2Slt.group);
+         if(search) _ui.addChild(search);
          focusPage(this._p2Slt,CURRENT_PAGE,4);
       }
       
@@ -815,6 +829,7 @@ import net.play5d.game.bvn.mob.views.ViewManager;
       
       private function render() : void
       {
+         if(search && search.opened) return;
          if(_itemObj)
          {
             var targetY:Number = -CURRENT_PAGE * PAGE_HEIGHT;
@@ -1181,9 +1196,74 @@ import net.play5d.game.bvn.mob.views.ViewManager;
       {
       }
 
+      private function activePlayer():SelecterItemUI
+      {
+         if(_p1Slt && _p1Slt.enabled) return _p1Slt;
+         return _p2Slt && _p2Slt.enabled ? _p2Slt : null;
+      }
+
+      private function searchCandidates():Array
+      {
+         var player:SelecterItemUI = activePlayer();
+         if(!player || !GameInputer.enabled || GameUI.showingDialog() ||
+            _ui.bg.y != -CURRENT_PAGE * PAGE_HEIGHT) return null;
+         var entries:Array = [];
+         for each(var data:SelectCharListItemVO in _curListConfig.list)
+         {
+            var cell:SelectFighterItem = getFighterItem(data.x,data.y);
+            if(!cell) continue;
+            if(!player.isSelected(data.fighterID)) entries.push({item:cell,owner:null});
+            if(cell.pluginFighters)
+            {
+               for each(var child:SelectFighterItem in cell.pluginFighters)
+               {
+                  if(!player.isSelected(child.fighterData.id)) entries.push({item:child,owner:cell});
+               }
+            }
+         }
+         return entries;
+      }
+
+      private function locateResult(item:SelectFighterItem, owner:SelectFighterItem):void
+      {
+         var player:SelecterItemUI = activePlayer();
+         if(!player || player.isSelected(item.fighterData.id)) return;
+         var old:SelectFighterItem = player == _p1Slt ? p1ShowingPlugin : p2ShowingPlugin;
+         if(old)
+         {
+            old.closePlugins();
+            if(player == _p1Slt) p1ShowingPlugin = null;
+            else p2ShowingPlugin = null;
+         }
+         turnPage(int(item.selectData.y / 4),player);
+         // 搜索可跨越许多屏，直接定位，避免逐屏滚动。
+         _ui.bg.y = -CURRENT_PAGE * PAGE_HEIGHT;
+         if(owner)
+         {
+            doShow(owner,player == _p1Slt ? "P1" : "P2");
+            var offset:Point = player == _p1Slt ? p1PlugPoint : p2PlugPoint;
+            offset.x = item.gridOffset.x;
+            offset.y = item.gridOffset.y;
+            searchChild = item;
+            searchPlayer = player;
+         }
+         moveToSelectFighter(player,item);
+      }
+
       private function syncCursor(player:SelecterItemUI, plugin:SelectFighterItem) : void
       {
-         if(!player || !player.enabled || !player.currentFighter || plugin) return;
+         if(!player || !player.enabled || !player.currentFighter) return;
+         if(searchPlayer == player && searchChild)
+         {
+            if(plugin && searchChild.fighterData == player.currentFighter)
+            {
+               player.moveTo(searchChild.ui.x,searchChild.ui.y + _ui.bg.y);
+               return;
+            }
+            searchChild = null;
+            searchPlayer = null;
+         }
+         if(plugin) return;
          var item:SelectFighterItem = getFighterItem(player.x,player.y);
          if(item) player.moveTo(item.ui.x,item.ui.y + _ui.bg.y);
       }
