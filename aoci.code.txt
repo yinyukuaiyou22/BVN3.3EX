@@ -5,11 +5,11 @@
 .gitattributes[FV4T]: F:全仓库行尾规则：文本一律按 LF 检出，二进制自动识别不动，保证 AOCI 基线字节跨平台一致。 | R:- | A:- | S:提交后重新检出会把 CRLF 文本（含 .bat）转成 LF；要保住批处理需另加 *.bat text eol=crlf。
 .gitignore[FV6M]: F:仓库忽略规则总表：编译产物、SDK/工具链、参考树、测试资源二进制、临时脚本与本地 AI/AOCI 产物不入库。 | R:- | A:- | S:tools/Test/assets 采用「先整目录忽略再白名单 config」写法；.tmp_analysis/.work/.zcode/.mcp.json 是本地产物，已排除出 AOCI 受管范围。
 AGENTS.md[SG7S]: F:每会话注入的行为合同：开工前红线、冲突后的优先级、细则指针；只放跨批次有效、违反即出事的规则。 | R:code:CLAUDE.md,code:doc/agent-rules.md,code:doc/README.md | A:- | S:<!-- aoci:begin --> 之后是 AOCI 托管区块，手改会被下次 init 覆盖语义；改合同只动该标记之前的部分。
-CLAUDE.md[SG7M]: F:项目开发手册，汇总源码入口、文档地图、外置资源、调试验收和运行时注意事项。 | R:code:AGENTS.md,code:doc/README.md,code:doc/runtime-pitfalls.md | A:- | S:开发资料位于 doc，用户资料位于 docs。ANE 按设计停用，移动端触控及受击修改有专门核对项。
+CLAUDE.md[SG7M]: F:指引项目源码、专题文档、构建验收与外置资源接入，说明书本搜索和分类的运行时契约。 | R:code:AGENTS.md,code:doc/README.md,code:doc/runtime-pitfalls.md,code:doc/fighter-categories.example.xml | A:- | S:书签依赖现有书本图层与舞台位置。外部资源按约定合并，ANE 按设计停用。
 DESIGN.md[SU5M]: F:描述菜单、选人、战斗和弹层的视觉方案、画布规格及实机对照范围。 | R:code:doc/ui-concepts/index.html | A:- | S:图册为 800×600 提案，角色与数值是排版样例，多人胜利页有推导成分，不能当作全模式实测。
 README.md[SG6T]: F:介绍扩展功能、主程序独立编译步骤、双页 XML 示例、旧名单转换和资源排查。 | R:code:build.bat,code:tools/script/book_layout.py | A:- | S:编译依赖内嵌 UI，实际对战另需兼容资源。部分模式还读 salect.xml。
 asconfig.json[FV3T]: F:asconfig 工程描述：type app、mainClass launch、source-path BVNscripts/scripts、输出 launch.swf。 | R:code:build.bat | A:- | S:不是构建入口：build.bat 直接调 mxmlc，只改这里不改变实际产物。
-build.bat[XV8T]: F:PC 编译入口：先用 PowerShell 把时间戳写进 Debugger.as 的 BUILD_TAG，再调 mxmlc 产出 tools/Test/launch.swf。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/Debugger.as | A:版本注入,编译 | S:每次运行都会改写 Debugger.as，等于把工作区弄脏；-strict=false 与 swf-version=37 是既定参数，改动会静默改变可编译范围。
+build.bat[XV8T]: F:准备默认分类图标，注入调试构建时间并调用 mxmlc 编译桌面启动程序。 | R:code:BVNscripts/scripts/launch.as,code:BVNscripts/scripts/net/play5d/game/bvn/Debugger.as | A:build.bat | S:仅在分类目录不存在时复制预设，不覆盖已有定制。编译前自动改写调试器源码，输出位于测试运行目录。
 
 ===/<repository>/.vscode/===
 settings.json[XC3T]: F:VS Code 工作区设置：指向本机 AIR SDK，声明扩展用 jar 与 Android 平台库，并登记项目专用拼写词。 | R:- | A:- | S:SDK 与 Android 库都是本机绝对路径，换机器失效。
@@ -102,7 +102,7 @@ mx_internal.as[LG3T]: F:定义 mx_internal 命名空间，Flex 内部成员靠�
 NameUtil.as[LG3T]: F:调试命名工具：按类名加静态计数生成唯一实例名，并给出对象与类的可读字符串。 | R:- | A:createUniqueName,displayObjectToString,getUnqualifiedClassName | S:-
 
 ===/<repository>/BVNscripts/scripts/net/play5d/game/bvn/===
-Debugger.as[RO7L]: F:管理运行日志、分组过滤、重复消息折叠、文件刷写及可选舞台调试面板。 | R:code:BVNscripts/scripts/launch.as,code:build.bat | A:log,logFold,initFileLog,flushLogFile,setTagFilter,initDebug | S:关闭面板仍可写日志。高频过滤必须早于文件输出，构建脚本会重写 BUILD_TAG。
+Debugger.as[RO7L]: F:分组筛选调试消息，折叠重复输出，分帧写入日志并维护可选的舞台面板。 | R:code:build.bat,code:BVNscripts/scripts/launch.as | A:log,logFold,flushFold,setTagFilter,initFileLog,flushLogFile | S:面板关闭与文件输出独立。BUILD_TAG 由编译入口按时间重写，不能凭该字段判断业务逻辑发生变化。
 GameConfig.as[CC8M]: F:全局配置常量与运行参数：屏幕/帧率/重力/受击/防御、拼招窗口与动作看门狗、平台判定。 | R:- | A:setGameFps,SPEED_PLUS_DEFAULT,CLASH_SIM_WINDOW_MS,ACTION_WATCHDOG_SECONDS | S:TOUCH_MODE 在 PC 上也 true，平台看 Capabilities.version；CLASH_SIDE_LAG 是每侧起手帧偏移；看门狗阈值 12s/4000ms 是常规招式远达不到的兜底。
 GameQuailty.as[CC3T]: F:画质档位常量：low/medium/high/higher/best，供设置项与渲染路径取用。 | R:- | A:- | S:-
 MainGame.as[AG8M]: F:游戏主容器：持有根 Sprite 与 Stage、驱动主循环，并把舞台控制交给 KyoStageCtrl。 | R:code:BVNscripts/scripts/net/play5d/kyo/stage/KyoStageCtrl.as | A:initlize,getFPS,setFPS,goMenu,goSelect,goGame | S:VERSION/VERSION_DATE 是硬编码字符串，与 git 版本无关，别拿它当发布版本依据。
@@ -133,7 +133,7 @@ BitmapDataCacheVO.as[DD3T]: F:位图缓存值对象：持有 BitmapData 与偏�
 ConfigVO.as[CC8M]: F:设置与规则数据：按键映射、AI 等级、血量/时间、画质/音量、拼招开关与扩展配置互转。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/mob/data/ExtendConfig.as,code:BVNscripts/scripts/net/play5d/game/bvn/data/KeyConfigVO.as | A:toSaveObj,readSaveObj,getValueByKey,setValueByKey,setDefaultConfig | S:getValueByKey/setValueByKey 先查本类再委托 extendConfig；竞技规则项走 optoinKey 字符串绑定（原始拼写），改名旧存档读不回。
 EffectModel.as[DD7L]: F:特效模型：由 XML 建立特效/命中/防御特效表，按类型返回可复制的 EffectVO。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/data/EffectVO.as | A:initlize,getEffect,getHitEffect,getDefenseEffect | S:-
 EffectVO.as[DD6S]: F:特效值对象：类名、发光/震动/冻结/减速参数、混合模式与位图缓存，支持克隆。 | R:- | A:clone,cacheBitmapData | S:-
-FighterModel.as[DD6T]: F:人物模型：从 XML 建立人物 VO 表，按 id/筛选条件取人物。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/data/FighterVO.as | A:initByXML,getFighter,getFighters,getAllFighters | S:-
+FighterModel.as[DD6S]: F:管理人物 ID 到 FighterVO 的映射，按条件取角色并为书签生成分类名单。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/data/FighterVO.as,code:BVNscripts/scripts/net/play5d/game/bvn/data/SelectCharListConfigVO.as | A:initByXML,mergeByXML,getFighter,getFighters,bookCategories | S:外部分类按编号覆盖并保留未提到的预设。全部沿用原名单，阵营随机随编号，通用随机仅留在全部，未定义编号归其他。扩展组没有主格时隐藏。
 FighterVO.as[DD6T]: F:人物值对象：id、文件名、立绘与头像地址、开场帧与台词，可从 XML 初始化并克隆。 | R:- | A:initByXML,getRandSay,clone | S:-
 GameData.as[DD8S]: F:全局运行时数据：持有配置、双方选择与地图选择、得分与首启标记，并负责读档存档。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/data/ConfigVO.as | A:loadConfig,saveData,loadData,loadSelect | S:外置 XML 只覆盖元数据，内置人物 id 冲突时保持内置优先；合并顺序写在主流程里，别在模型层另加覆盖。
 GameMode.as[CC7S]: F:模式常量与判定：单人/组队/双人/观战/换人（16、17）等模式号与 is*Mode 判定。 | R:- | A:getTeams,isTeamMode,isSingleMode,isDuoMode,is1v2Mode | S:换人模式是 16/17；新增模式要同步 is*Mode 判定，调用方一律走判定，不要硬编码模式号。
@@ -325,7 +325,7 @@ LoadingState.as[AU7M]: F:启动加载页：预加载基础资源、推进双方�
 LogoState.as[AU3T]: F:启动 logo 页，展示后进入下一状态。 | R:- | A:build,afterBuild,destory | S:-
 MenuState.as[AU6S]: F:主菜单页：承载菜单按钮组并处理进入与退出。 | R:- | A:build,afterBuild,destory | S:-
 RuleState.as[AU6S]: F:规则设置页：复用设置框架展示竞技规则项并提交。 | R:- | A:build,afterBuild,destory | S:-
-SelectFighterStage.as[AU9L]: F:编排人物和辅助选择、双页翻动、双人光标、子框与搜索定位，按模式推进选人阶段。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/ui/select/BookSearch.as,code:BVNscripts/scripts/net/play5d/game/bvn/data/SelectCharListConfigVO.as | A:build,display,CURRENT_PAGE | S:搜索时暂停常规输入，优先定位仍启用的 P1。子框与父格共享坐标，需保存子格偏移并跟随展开动画。TAG 跳过辅助选择。
+SelectFighterStage.as[AU9L]: F:编排双页选人、分类切换、搜索、双人光标、子框与辅助选择，推进至地图阶段。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/ui/select/BookTabs.as,code:BVNscripts/scripts/net/play5d/game/bvn/ui/select/BookSearch.as,code:BVNscripts/scripts/net/play5d/game/bvn/data/SelectCharListConfigVO.as | A:build,display,nextStep,CURRENT_PAGE,destory | S:切分类只清理格子和子框，保留选手和已选队员，重建后从首屏分别定位有效光标。搜索打开、翻页未停稳或对话框显示时禁止重排。子框与父格共享坐标。换人模式跳过辅助。
 SettingState.as[AU6S]: F:设置页：主列表、内嵌子页与 APPLY 保存退出。 | R:- | A:build,goInnerSetPage,afterBuild | S:手机端没有虚拟方向键，设置列表必须能拖拽滚动，否则末尾 APPLY（唯一保存退出入口）点不到。
 WinnerState.as[AU7M]: F:胜利结算页：展示胜者与继续/离开。 | R:- | A:build,afterBuild,destory | S:-
 
@@ -346,7 +346,7 @@ SetBtnLine.as[DU3T]: F:设置列表的分隔/标题行。 | R:- | A:show,hide | 
 SetCtrlBtnUI.as[DU6S]: F:按键控制设置内页：改键、恢复与淡入淡出。 | R:- | A:getUI,setKey,fadIn,destory | S:-
 TransUI.as[DU5T]: F:场景转场遮罩：淡入、淡出与销毁。 | R:- | A:fadIn,fadOut,destory | S:-
 UIUtils.as[DU3T]: F:UI 文本工具：按模板格式化显示串。 | R:- | A:formatText | S:-
-WinUI.as[AU5T]: F:胜利提示 UI：展示与销毁。 | R:- | A:show | S:-
+WinUI.as[AU5T]: F:根据队伍和本局胜次定位胜利槽，播放人物所属阵营的入场图标。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/ui/fight/FightBar.as | A:show,ui | S:双方两个胜利槽顺序相反。编号大于一只在播放时回退死神，不能改写人物编号。负编号不播放。
 
 ===/<repository>/BVNscripts/scripts/net/play5d/game/bvn/ui/dialog/===
 AlertUI.as[AU5T]: F:提示对话框：设置文案与销毁。 | R:- | A:setMsg,destory | S:-
@@ -368,6 +368,7 @@ QiBar.as[AU7L]: F:按角色气量驱动分段气槽与数字帧，同时管理�
 
 ===/<repository>/BVNscripts/scripts/net/play5d/game/bvn/ui/select/===
 BookSearch.as[AU7M]: F:提供选人搜索输入、名字与 ID 匹配、带头像的五行分页结果和定位回调。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/state/SelectFighterStage.as | A:BookSearch,opened,close | S:去空白并忽略大小写，精确项优先。仅桌面启用键盘时响应快捷键，打开后 R 可正常输入。选择结果把子项及父格交回舞台，不确认出战。
+BookTabs.as[AU6S]: F:从选人书本拆出普通及高亮底板并补齐封皮，加载分类图标，提供鼠标与触屏书签切换和翻组。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/state/SelectFighterStage.as,code:BVNscripts/scripts/net/play5d/game/bvn/ctrl/AssetManager.as | A:BookTabs | S:取样依赖 bg 前一层的书本形状与固定舞台坐标。缺图保留名称，切换回调同意才更新高亮。触摸后短时忽略合成点击。
 MapSelectUI.as[DU7M]: F:地图选择：列表翻页、选中与触屏事件。 | R:- | A:addMouseEvents,select,prev,destory | S:-
 SelectFighterItem.as[DU8L]: F:选人格子：人物预览、角标、插件子框与点击/长按处理。 | R:- | A:updateBadge,showBadge,showPlugins | S:重写 addEventListener 的判据必须是本类 _listeners[type]==null；用 ui.hasEventListener 会把直挂 ui 的触屏监听当成已注册而吞掉回调。
 SelectIndexUI.as[DU6S]: F:选人顺序 UI：读写双方出场顺序。 | R:- | A:getP1Order,getP2Order,setP1Order,setP2Order | S:-
@@ -479,6 +480,7 @@ decisions-screenpad-control-persistence.md[SU5T]: F:比较触屏控制方在重�
 decisions-screenpad-control-visibility.md[SU5T]: F:说明切换控制方后，必杀、特殊和变身按钮自动显隐的角色选择依据。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/mob/screenpad/ScreenPadGame.as | A:- | S:按实际读取 P1 通道的角色计算气量和变身资格，不能固定读取一队当前人。
 decisions-select-video.md[SU4T]: F:选人与加载界面视频的 D1~D5 决策：25s 上限、进选人释放 StageVideo 槽、循环与翻页兼容兜底。 | R:code:doc/README.md | A:- | S:黑底、不循环、第二次没画面都指向 StageVideo 槽未释放。
 decisions-人物包整合.md[SB4S]: F:人物包按作者分组重写 fighter.xml 与 select.xml 的结论与待定问题。 | R:code:doc/README.md | A:结论,分组方案,待定问题 | S:只重写配置不动 select 排版；遗留问题在文内「待定」。
+fighter-categories.example.xml[SC3T]: F:展示人物配置根节点下四个预设书签以及编号六的扩展写法。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/data/FighterModel.as | A:categories | S:示例不含人物，只将分类段合入已有配置。
 gpu-filter-proxy.md[SP6L]: F:记录移动端 GPU 模式对外部人物滤镜的位图代理、烘焙边界、兼容处理和回归判据。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/GameConfig.as | A:- | S:绘制带滤镜节点时一次 draw 已包含滤镜，再应用会重复。钢身和金身链路已与代理总开关分离。
 hud-v4-integration.md[SU6S]: F:规定战斗 HUD 第四版的舞台几何、配色、元件与运行代码绑定及多人模式适配。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/ui/fight/FightBar.as,code:BVNscripts/scripts/net/play5d/game/bvn/ui/fight/FighterHpBar.as | A:- | S:右侧镜像用矩阵 a 判断，直接写负缩放可能抵消镜像。切换补间帧后需延迟重烘以清掉旧血条。
 menu-layout-decisions.md[SU5S]: F:记录主菜单分列、锚点与 TEAM 三级分组的取舍，以及真实位图字宽和高度验证。 | R:- | A:- | S:八项直接拆两列超出可用宽度，最终按 VS、DUO、TAG 分组，避免缩小行高裁掉中文副标题。
@@ -604,7 +606,7 @@ application.xml[FV7T]: F:声明 AIR 应用身份、版本、入口、横屏 GPU 
 
 ===/<repository>/tools/Test/assets/config/===
 assist.xml[FD6L]: F:登记辅助人物的 ID、名称、作品分类、文件及大小头像，供辅助选人解析。 | R:code:tools/Test/assets/config/select.xml | A:assist_config | S:三个随机入口没有 file 节点，不能按缺失普通助战文件处理。
-fighter.xml[FD7L]: F:以 ID 定义角色资源、起始帧、各类头像、关系、台词和音乐，为名单及战斗加载提供数据。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/data/FighterVO.as,code:tools/Test/assets/config/select.xml | A:fighter_config | S:名称和 ID 可不同。三个随机入口有头像但没有人物文件，普通人物的头像也区分选人、血条与获胜用途。
+fighter.xml[FD7L]: F:声明角色编号、阵营、形态、头像、关系、台词与战斗资源，并配置书签名称和图标路径。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/data/FighterModel.as,code:BVNscripts/scripts/net/play5d/game/bvn/data/FighterVO.as,code:tools/Test/assets/config/select.xml | A:fighter_config,categories,comic_type,plugins | S:分类段与人物节点同级，扩展定义示例为注释。人物是否占据主格仍由选人名单决定，不能将所属分类当作上架开关。
 map.xml[FD6L]: F:将场景 ID 和名称关联至地图文件、预览图及背景音乐。 | R:code:tools/Test/assets/config/mission.xml | A:map_config | S:随机入口只有预览图，不能当作可直接加载的普通地图。
 mission.xml[FD6M]: F:按作品类别与模式组织关卡顺序，为各关指定角色队列、辅助和地图。 | R:code:tools/Test/assets/config/fighter.xml,code:tools/Test/assets/config/assist.xml,code:tools/Test/assets/config/map.xml | A:mession,design,stage | S:根节点沿用 mession 拼写，fighter 允许逗号分隔的多角色及随机项。
 preload.xml[FD4T]: F:开局预加载清单：bgm 与 sounds 两组，列出进战斗前要先加载的文件。 | R:code:tools/Test/assets/config/map.xml | A:- | S:只影响进战斗的等待时间；漏列的会按需加载，不会缺失。
@@ -641,15 +643,15 @@ build_slim_roster.py[XD5M]: F:整理精简包角色簇、去重与子角色关�
 debug-desktop.xml[FV5T]: F:为桌面调试指定可调整的 800×600 窗口、标准边框与直接渲染模式。 | R:code:tools/script/debug.bat | A:initialWindow,supportedProfiles | S:仅支持 extendedDesktop，启动内容相对调试脚本传入的资源根解析。
 debug-sdk.ps1[XV5T]: F:给 AIR 建立兼容的 Android SDK 目录视图，链接指定构建工具、平台和平台工具。 | R:code:tools/script/debug_mob.bat | A:ANDROID_SDK | S:只暴露 33.0.2 构建工具，已存在的链接目标不一致时抛错，不覆盖系统 SDK。
 debug.bat[XV6T]: F:定位 AIR 调试器，编译主程序并用桌面描述符和测试资源根启动窗口。 | R:code:build.bat,code:tools/script/debug-desktop.xml | A:debug.bat | S:传入自定义 SWF 仍先编译，随后将不同路径的输入复制到测试入口位置。
-debug_mob.bat[XV7M]: F:组织 Android 调试构建、常规或最小资源打包，并委托设备脚本安装与启动。 | R:code:build.bat,code:tools/script/debug-sdk.ps1,code:tools/script/deploy-debug.ps1,code:tools/Test/application.xml | A:debug_mob.bat | S:min 和 full 在构建前要求环境变量 BVN_KEYSTORE_PASS，缺失即返回 1。restore 直接进入部署恢复，不要求签名。兼容构建工具由独立 SDK 视图提供。
+debug_mob.bat[XV7M]: F:调度 Android 调试构建及两种资源规模的打包，交由部署脚本安装启动。 | R:code:build.bat,code:tools/script/debug-sdk.ps1,code:tools/script/deploy-debug.ps1,code:tools/Test/application.xml | A:debug_mob.bat | S:两种打包均从测试根收录分类图标，最小包切换资源根前需先指定图标。签名凭据取自环境，恢复部署不经过打包。
 deploy-debug.ps1[XV6T]: F:选择在线设备，执行调试安装、外置资源隔离或恢复、启动校验和日志过滤。 | R:code:tools/script/debug_mob.bat | A:Mode,Target | S:最小模式下备份和活动目录同时有内容会拒绝继续。恢复模式结束后不启动游戏。
 fdbg.bat[XV4T]: F:通用 fdb 断点调试脚本，可指定要调试的 swf。 | R:code:tools/script/debug.bat | A:- | S:要断点必须带调试版 swf，发布版连不上。
 finalize_maps.py[XV4M]: F:地图收尾脚本：补齐并校验 map.xml 条目的 file、img 与 bgm。 | R:code:tools/script/add_maps.py | A:- | S:补不到的资源要报出来而不是留空字段，否则运行期静默黑图。
 fix_mission_refs.py[XD5M]: F:修复主包关卡中的无效角色和地图引用，按现有名称、组内频次及地图映射选替代项。 | R:code:tools/Test/assets/config/mission.xml,code:tools/Test/assets/config/fighter.xml,code:tools/Test/assets/config/map.xml | A:main | S:写模式原地更新关卡；模糊匹配失败时可能改变实际出场角色，应先看预演。
 install-mattpocock-skills.ps1[XV3T]: F:把第三方 mattpocock 技能包安装到 .agents/skills 与 .claude/skills 的脚本。 | R:code:doc/agent-rules.md | A:- | S:装出的目录被 .gitignore 忽略，不属于本项目文档与指令。
 merge_source_pack.py[XD5M]: F:分主包合并与精简包增量两阶段复制旧包资源，补登记并更新名单。 | R:code:tools/Test/assets/config/select.xml,code:tools/script/book_layout.py | A:phase_main,phase_slim | S:两个阶段均生成旧式选人行，遇到已分页的名单需先解决格式冲突。精简阶段另有容量限制。
-pack_min.ps1[XV6T]: F:按选项编译和生成最小资源，打包独立运行的 Android 安装包并保存版本日期副本。 | R:code:build.bat,code:tools/Test/application.xml | A:SkipBuild,SkipAssets,Version | S:签名只从环境变量 BVN_KEYSTORE_PASS 读取，跳过编译和资源生成仍需设置。脚本不连接设备，图标必须显式随包提供。
-pack_only.bat[XV6T]: F:编译主程序，校验基础资源和配置白名单，调用 AIR 打包常规 Android 安装包。 | R:code:build.bat,code:tools/Test/application.xml | A:pack_only.bat | S:未设置 BVN_KEYSTORE_PASS 时在编译前返回 1。默认只打包，传入 mumu 会额外安装到模拟器。两份选人配置都要随包。
+pack_min.ps1[XV6T]: F:按选项准备最小资源和主程序，生成带版本及日期的 Android 安装包副本。 | R:code:build.bat,code:tools/Test/application.xml | A:SkipBuild,SkipAssets,Version | S:即使跳过编译也需签名环境。分类图标与应用图标从测试根取，不能在最小资源目录下查找。脚本不安装到设备。
+pack_only.bat[XV6T]: F:编译并核对常规资源清单，调用 AIR 打包 Android 应用。 | R:code:build.bat,code:tools/Test/application.xml | A:pack_only.bat | S:构建前检查签名环境。两份选人配置均需入包，分类目录存在时加入。模拟器安装由额外参数触发。
 pack_termux.sh[XV3T]: F:Termux（Android 内 bash）环境的打包脚本。 | R:code:tools/script/pack_only.bat | A:- | S:旧 Termux 路径已废弃，现行打包走 pack_only 与 debug_mob。
 patch_pagination.as[XV3S]: F:选人分页的补丁片段源码（打补丁到主源码的分页逻辑）。 | R:code:doc/plans/select-xml-paging-fix-plan.md | A:- | S:是补丁片段不是编译单元，别加入 source-path。
 

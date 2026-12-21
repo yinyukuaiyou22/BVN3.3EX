@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-11-19T01:24:57Z",
-  "updated_at": "2026-12-21T08:22:34Z",
+  "updated_at": "2026-12-21T08:51:16Z",
   "files": {
     ".backup/book-2026-12-20-1939/tests/BookLayoutTest.as": {
       "role": "observe",
@@ -4184,9 +4184,9 @@
     },
     "BVNscripts/scripts/net/play5d/game/bvn/Debugger.as": {
       "role": "index",
-      "sha256": "f5bd6616729bd3874b136600784cc1253b37000d273dbf151208ab0999dfad4a",
+      "sha256": "ce8d8132b304e37aff097cdcd4925f6a50945fcdfff50399926cfded98a72a9e",
       "size": 44015,
-      "normalized_sha256": "f5bd6616729bd3874b136600784cc1253b37000d273dbf151208ab0999dfad4a"
+      "normalized_sha256": "ce8d8132b304e37aff097cdcd4925f6a50945fcdfff50399926cfded98a72a9e"
     },
     "BVNscripts/scripts/net/play5d/game/bvn/GameConfig.as": {
       "role": "index",
@@ -4334,9 +4334,9 @@
     },
     "BVNscripts/scripts/net/play5d/game/bvn/data/FighterModel.as": {
       "role": "index",
-      "sha256": "61173ace868e275dddcf8ceaefc8dd8427a35bd5fd89aa0fcbf87bd345683d80",
-      "size": 2312,
-      "normalized_sha256": "61173ace868e275dddcf8ceaefc8dd8427a35bd5fd89aa0fcbf87bd345683d80"
+      "sha256": "4c0b22773743172429781b12dbb371b3624ca2d4180343e3955197b202e2144d",
+      "size": 4904,
+      "normalized_sha256": "4c0b22773743172429781b12dbb371b3624ca2d4180343e3955197b202e2144d"
     },
     "BVNscripts/scripts/net/play5d/game/bvn/data/FighterVO.as": {
       "role": "index",
@@ -5198,9 +5198,9 @@
     },
     "BVNscripts/scripts/net/play5d/game/bvn/state/SelectFighterStage.as": {
       "role": "index",
-      "sha256": "b37cfe2011cf0687f6725efa05678a81a48ee20b81daa92dab5a4f5c576943b9",
-      "size": 47057,
-      "normalized_sha256": "b37cfe2011cf0687f6725efa05678a81a48ee20b81daa92dab5a4f5c576943b9"
+      "sha256": "90a1493581bf34d3d07644d26e660a7fec0f969975e528bc0ac99efeb94989a7",
+      "size": 47965,
+      "normalized_sha256": "90a1493581bf34d3d07644d26e660a7fec0f969975e528bc0ac99efeb94989a7"
     },
     "BVNscripts/scripts/net/play5d/game/bvn/state/SettingState.as": {
       "role": "index",
@@ -5312,9 +5312,9 @@
     },
     "BVNscripts/scripts/net/play5d/game/bvn/ui/WinUI.as": {
       "role": "index",
-      "sha256": "da80e61c60d1bb26d3f0a2875adf2cfdb31ebd53abd9aa1d94065ae1c8049d1f",
-      "size": 1220,
-      "normalized_sha256": "da80e61c60d1bb26d3f0a2875adf2cfdb31ebd53abd9aa1d94065ae1c8049d1f"
+      "sha256": "5ac6ed417cbd3ef4af39cbc3b083d78be91e998a5f5b08455ad90d4a64d1ae3f",
+      "size": 1247,
+      "normalized_sha256": "5ac6ed417cbd3ef4af39cbc3b083d78be91e998a5f5b08455ad90d4a64d1ae3f"
     },
     "BVNscripts/scripts/net/play5d/game/bvn/ui/dialog/AlertUI.as": {
       "role": "index",
@@ -5405,6 +5405,12 @@
       "sha256": "2093b55602a8b9390c000aad0d39d9909b32d5200223c9e3c0b2cd7becab52d3",
       "size": 8417,
       "normalized_sha256": "3cae6eb3f847270af78636f1ea9466040f7127302b61b54873ecb4e6a4c68f6c"
+    },
+    "BVNscripts/scripts/net/play5d/game/bvn/ui/select/BookTabs.as": {
+      "role": "index",
+      "sha256": "ca5d7272b7245328b174259d1501a74bc6495e2588ecd1462886a69864021721",
+      "size": 6988,
+      "normalized_sha256": "ca5d7272b7245328b174259d1501a74bc6495e2588ecd1462886a69864021721"
     },
     "BVNscripts/scripts/net/play5d/game/bvn/ui/select/MapSelectUI.as": {
       "role": "index",
@@ -5888,9 +5894,9 @@
     },
     "CLAUDE.md": {
       "role": "index",
-      "sha256": "d99df48acd08daab033439bf1fa5f9d51b2d0569e91fcfa6bde0ae3170bdf1a3",
-      "size": 20770,
-      "normalized_sha256": "d99df48acd08daab033439bf1fa5f9d51b2d0569e91fcfa6bde0ae3170bdf1a3"
+      "sha256": "768596e36797814688d45228657c5558b66ac6d8ee8db1423895e94268bbf5a9",
+      "size": 21414,
+      "normalized_sha256": "768596e36797814688d45228657c5558b66ac6d8ee8db1423895e94268bbf5a9"
     },
     "DESIGN.md": {
       "role": "index",
@@ -5906,9 +5912,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "a594d20f59517f90ec0b3077d27ed52295a9f50dd2b73ee459041966a5bac7f2",
-      "size": 137562,
-      "normalized_sha256": "a594d20f59517f90ec0b3077d27ed52295a9f50dd2b73ee459041966a5bac7f2"
+      "sha256": "32c40d2e93f561c127828b8b4d21a45b110b7339e9b3d88e05117579eee03f41",
+      "size": 139031,
+      "normalized_sha256": "32c40d2e93f561c127828b8b4d21a45b110b7339e9b3d88e05117579eee03f41"
     },
     "aoci.meta.txt": {
       "role": "index",
@@ -5930,9 +5936,9 @@
     },
     "build.bat": {
       "role": "index",
-      "sha256": "9dca672545b38b30562565ce998a6629c6119b4f8edcf790bd20eb9dea108119",
-      "size": 1221,
-      "normalized_sha256": "52ede0b944e3d86b3015da6d62682062ac71d471decbd155c663e38b43d355ea"
+      "sha256": "0fd48226c2f494cae639d6c82360ed0299518ae27bef3082b5fb96922b606f3b",
+      "size": 1495,
+      "normalized_sha256": "9b75dd0d8ab8d3bc4a3b52312ae33e133d597e12e9b92a4b5d714d3c1f286950"
     },
     "doc/37-extended/00-README.md": {
       "role": "index",
@@ -6293,6 +6299,12 @@
       "sha256": "a1b7656a64f2714c2690be038e43f008e2a280d1f78b16b4c1bb14035dbf4d82",
       "size": 2190,
       "normalized_sha256": "a1b7656a64f2714c2690be038e43f008e2a280d1f78b16b4c1bb14035dbf4d82"
+    },
+    "doc/fighter-categories.example.xml": {
+      "role": "index",
+      "sha256": "88749f2564b16917e4ff8ddee2310cc6d9b98489a1640b12daeb3a7b5666b8c6",
+      "size": 408,
+      "normalized_sha256": "88749f2564b16917e4ff8ddee2310cc6d9b98489a1640b12daeb3a7b5666b8c6"
     },
     "doc/gamepad/gamepad.md": {
       "role": "index",
@@ -7479,9 +7491,9 @@
     },
     "tools/Test/assets/config/fighter.xml": {
       "role": "index",
-      "sha256": "6253b7bd58b245f8b4635217dacbd526e52ea39b525ee9d5f47f7b066aaf4e3c",
-      "size": 180199,
-      "normalized_sha256": "89a804e05dd257c753404e3ca10926a06f4e9d1b44f90fe234b9d92ab050ef34"
+      "sha256": "bccf112f6c4cefd54d12f4ad5f49dcd5eec694179fd6811b4c2160303479e317",
+      "size": 180572,
+      "normalized_sha256": "cb4735b968bbe4c691c00ec9e2e35b85aa9b90e86f338f9874ffa8195925bd2f"
     },
     "tools/Test/assets/config/map.xml": {
       "role": "index",
@@ -7653,9 +7665,9 @@
     },
     "tools/script/debug_mob.bat": {
       "role": "index",
-      "sha256": "42fa8551822870aff124d59dbeb7f0aeb00ec615b7a926146e69f8ff22160779",
-      "size": 9539,
-      "normalized_sha256": "43fd812e16e56370dcd3db7e731f2d6322b9aeb1628f745049e6b48cc8e82556"
+      "sha256": "77afe5fdbd7f256d60fb1e6f4cd6a57af71a818d2990f0aecef5342d5b1644f7",
+      "size": 9657,
+      "normalized_sha256": "03727bf582680ef5d0515c27722eb94c496e8fa71864fd055753c74951219928"
     },
     "tools/script/deploy-debug.ps1": {
       "role": "index",
@@ -7791,15 +7803,15 @@
     },
     "tools/script/pack_min.ps1": {
       "role": "index",
-      "sha256": "f2ca61b168ca72c1d6ebced86721f954afd43f4bae51b8c4c55da806086bbd74",
-      "size": 3031,
-      "normalized_sha256": "f2ca61b168ca72c1d6ebced86721f954afd43f4bae51b8c4c55da806086bbd74"
+      "sha256": "4ebc0e39ff57187a5790f40509eec987a04251ba4979ed4c1915fddb26bb56c0",
+      "size": 3105,
+      "normalized_sha256": "4ebc0e39ff57187a5790f40509eec987a04251ba4979ed4c1915fddb26bb56c0"
     },
     "tools/script/pack_only.bat": {
       "role": "index",
-      "sha256": "ab09c40be6b6778c80ab57d380fc30b5ad6876176fc6642537a2bdd08e932dcc",
-      "size": 3069,
-      "normalized_sha256": "0090125437508a7d5ad6ec1ade25ae01b8e1d08bddd19512dbd0d8554381f7ed"
+      "sha256": "1bed9ea10ba2546aca8bf26e225a13b55729ce3e880c646e6dbaaa7cfdaa5e47",
+      "size": 3172,
+      "normalized_sha256": "6be069a9d306af3b9ecb0bf7bb425685dd29a855ce333358784e4cbbd7cd8946"
     },
     "tools/script/pack_termux.sh": {
       "role": "index",
