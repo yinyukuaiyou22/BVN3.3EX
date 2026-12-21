@@ -27,7 +27,7 @@ $test = Join-Path $proj 'tools\Test'
 $adt  = Join-Path $proj 'flex4.16.1-air51.0.1.1\bin\adt.bat'
 $cert = Join-Path $proj 'flex4.16.1-air51.0.1.1\bin\mycert.p12'
 
-if (-not $env:BVN_KEYSTORE_PASS) { $env:BVN_KEYSTORE_PASS = 'yinyu7798' }
+if (-not $env:BVN_KEYSTORE_PASS) { throw 'Set BVN_KEYSTORE_PASS before packaging.' }
 
 $sdk = $null
 foreach ($d in 'D:\Android\SDK','C:\Android\SDK','E:\Android\SDK',$env:ANDROID_HOME) {

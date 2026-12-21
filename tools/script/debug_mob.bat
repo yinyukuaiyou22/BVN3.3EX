@@ -75,6 +75,10 @@ echo [ERROR] unknown mode: %MODE%
 echo   usage: debug_mob.bat [min ^| full ^| restore]
 goto END
 :MODE_OK
+if /i not "%MODE%"=="restore" if not defined BVN_KEYSTORE_PASS (
+    echo [ERROR] Set BVN_KEYSTORE_PASS before packaging. 1>&2
+    exit /b 1
+)
 
 call :ECHO_LANG :TITLE ""
 
@@ -106,10 +110,6 @@ call :EXIST "%FLEX_BIN%" || goto END
 set "ADT=%FLEX_BIN%\adt.bat"
 set "CERT=%FLEX_BIN%\mycert.p12"
 
-:: ---- Signing password: optional, defaults to the bundled one for one-click packaging ----
-:: BVN_KEYSTORE_PASS (when set) always wins; otherwise fall back to the default below,
-:: restoring the pre-refactor one-click behavior (password was historically hardcoded here).
-if not defined BVN_KEYSTORE_PASS set "BVN_KEYSTORE_PASS=yinyu7798"
 
 :: ---- Auto-detect Android SDK ----
 set "ANDROID_SDK="
