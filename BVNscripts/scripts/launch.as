@@ -79,7 +79,7 @@ package
             NativeApplication.nativeApplication.systemIdleMode = SystemIdleMode.KEEP_AWAKE;
          }
          this._startBitmap = new this.startupBitmap();
-         if(Boolean(DEBUG_PANEL_ENABLED) && !isMobile())
+         if(!isMobile())
          {
             this._startBitmap.width = FULL_SCREEN_SIZE.x;
             this._startBitmap.height = FULL_SCREEN_SIZE.y;
@@ -169,10 +169,10 @@ package
       
       private function updateFullScreenSize(param1:Event = null) : void
       {
-         if(Boolean(DEBUG_PANEL_ENABLED) && !isMobile())
+         if(!isMobile())
          {
-            FULL_SCREEN_SIZE.x = stage.fullScreenWidth;
-            FULL_SCREEN_SIZE.y = stage.fullScreenHeight;
+            FULL_SCREEN_SIZE.x = stage.stageWidth;
+            FULL_SCREEN_SIZE.y = stage.stageHeight;
          }
          else if(stage.fullScreenWidth > stage.fullScreenHeight)
          {
@@ -210,6 +210,7 @@ package
                }
                break;
             case 1:
+               this._gameSprite.x = this._gameSprite.y = 0;
                _loc1_ = FULL_SCREEN_SIZE.x / GameConfig.GAME_SIZE.x;
                _loc2_ = FULL_SCREEN_SIZE.y / GameConfig.GAME_SIZE.y;
                if(_loc1_ < _loc2_)

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<application xmlns="http://ns.adobe.com/air/application/32.0">
+    <id>BVNEXyinyu</id>
+    <versionNumber>2.0.5</versionNumber>
+    <filename>launch</filename>
+    <name>BVN</name>
+    <initialWindow>
+        <content>launch.swf</content>
+        <systemChrome>standard</systemChrome>
+        <visible>true</visible>
+        <width>800</width>
+        <height>600</height>
+        <resizable>true</resizable>
+        <maximizable>true</maximizable>
+        <fullScreen>false</fullScreen>
+        <renderMode>direct</renderMode>
+    </initialWindow>
+    <supportedProfiles>extendedDesktop</supportedProfiles>
+</application>

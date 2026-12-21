@@ -24,53 +24,21 @@ chcp 65001 >nul
 ::
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 ::
-:: ############################################################################
-:: IMPORTANT (user rule, 2026-11-12): this script INSTALLS the apk after packing,
-:: and adb prefers the USB-attached real phone, which pops an install dialog and
-:: fails with INSTALL_FAILED_ABORTED: User rejected permissions.
-:: Rule: daily verification uses the MuMu emulator only; never install on the phone.
-::   => for build-only, use tools\script\pack_only.bat
-::   => for the minimal release apk, use tools\script\pack_min.ps1
-:: (old) pack_only shortcuts:
-::        pack_only.bat        只编译 + 打 tools\Test\bvn.apk
-::        pack_only.bat mumu   打完并装到 MuMu（127.0.0.1:16416）
-:: ############################################################################
-:: Usage:
-::   debug_mob.bat            minimal one-click test package (default)
-::   debug_mob.bat min        same as above
-::   debug_mob.bat full       full package  -> tools\Test\bvn.apk
-::   debug_mob.bat restore    re-attach the device's external assets dir
-::
-:: Why two package shapes
-:: ----------------------
-:: The APK carries NO fighter/face/map/bgm files: every character, map and BGM
-:: is read from the phone's external dir. What decides how long the selection
-:: list is, is the APK's *built-in* config (fighter.xml 659 / select.xml 606 /
-:: map.xml 146), and GameLoader.appendMissingExternalFightersToSelect()
-:: (GameLoader.as:411) re-appends every fighter missing from the select list.
-:: Trimming the external dir alone therefore changes nothing.
-::
-:: "min" therefore packages a purpose-built minimal config + assets
-:: (tools\Test\min_assets, produced by tools\Test\build_min_assets.py) and
-:: renames the device's external assets dir aside, so the running game is
-:: fully defined by the APK: 2 fighters / 2 assists / 2 maps / 2 battle BGMs.
-:: The rename is reversible and never deletes user files.
-::
-::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-
-@echo off
-chcp 65001 >nul
-setlocal enabledelayedexpansion
-
-set BAT_HOME=%~dp0
-set PROJ=%BAT_HOME%..\..
+:: debug_mob.bat [min|full|restore] [pack|device-id]
+:: No target: choose an online device interactively. "pack" skips ADB.
+setlocal DisableDelayedExpansion
+set "BAT_HOME=%~dp0"
+for %%I in ("%~dp0..\..") do set "PROJ=%%~fI"
+set "TEST_DIR=%PROJ%\tools\Test"
+set "TARGET=%~2"
+set "RESULT=1"
 
 :: ---- Mode ----
 set "MODE=%~1"
 if "%MODE%"=="" set "MODE=min"
 if /i "%MODE%"=="min"     goto MODE_OK
 if /i "%MODE%"=="full"    goto MODE_OK
-if /i "%MODE%"=="restore" goto MODE_OK
+if /i "%MODE%"=="restore" goto DEPLOY
 echo [ERROR] unknown mode: %MODE%
 echo   usage: debug_mob.bat [min ^| full ^| restore]
 goto END
@@ -83,18 +51,17 @@ call :ECHO_LANG :TITLE ""
 set "SDK_HOME=%PROJ%\flex4.16.1-air51.0.1.1"
 set "FALLBACK=%PROJ%\AIRSDK_51.1.2"
 
-if exist "%SDK_HOME%\bin\fdb.bat" (
+if exist "%SDK_HOME%\bin\adt.bat" (
     set "FLEX_HOME=%SDK_HOME%"
-    echo [AUTO] FLEX_HOME detected: !FLEX_HOME!
+    echo [AUTO] FLEX_HOME detected: %SDK_HOME%
     goto FLEX_OK
 )
-if exist "%FALLBACK%\bin\fdb.bat" (
+if exist "%FALLBACK%\bin\adt.bat" (
     set "FLEX_HOME=%FALLBACK%"
-    echo [AUTO] FLEX_HOME fallback: !FLEX_HOME!
+    echo [AUTO] FLEX_HOME fallback: %FALLBACK%
     goto FLEX_OK
 )
 call :ECHO_LANG :UNDEFINE "FLEX_HOME"
-echo   Set it via: setx FLEX_HOME "E:\BaiduNetdiskDownload\BVNY\AIRSDK\flex4.16.1-air51.0.1.1"
 goto END
 :FLEX_OK
 call :EXIST "%FLEX_HOME%" || goto END
@@ -113,8 +80,8 @@ if not defined BVN_KEYSTORE_PASS set "BVN_KEYSTORE_PASS=yinyu7798"
 
 :: ---- Auto-detect Android SDK ----
 set "ANDROID_SDK="
-for %%d in ("D:\Android\SDK" "C:\Android\SDK" "E:\Android\SDK" "%ANDROID_HOME%") do (
-    if exist %%d\platforms (
+for %%d in ("%ANDROID_HOME%" "%ANDROID_SDK_ROOT%" "D:\Android\SDK" "C:\Android\SDK" "E:\Android\SDK") do (
+    if not "%%~d"=="" if exist "%%~d\platforms" (
         if not defined ANDROID_SDK set "ANDROID_SDK=%%~d"
     )
 )
@@ -124,64 +91,16 @@ if not defined ANDROID_SDK (
 )
 echo [AUTO] ANDROID_SDK: %ANDROID_SDK%
 
-set "PLATFORM_TOOLS=%PROJ%\tools\platform-tools"
-set "PATH=%PLATFORM_TOOLS%;%FLEX_BIN%;%PATH%"
+:: AIR 51's legacy main-dex list is rejected by Build Tools 36.
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%BAT_HOME%debug-sdk.ps1"
+if errorlevel 1 goto END
+set "ANDROID_SDK=%LOCALAPPDATA%\BVN\air-sdk33"
 
 :: ---- Paths ----
-set "TEST_DIR=%PROJ%\tools\Test"
 set "SWF_FILE=%TEST_DIR%\launch.swf"
 set "APP_XML=%TEST_DIR%\application.xml"
 set "MIN_DIR=%TEST_DIR%\min_assets"
 
-:: ---- App info ----
-set DBG_ID=com.bvn.yy798
-set DBG_PACKAGE=air.%DBG_ID%
-set DBG_PORT=7936
-
-:: External assets root owned by the app (ANEFileReader.EXTERNAL_BASE minus "assets/").
-:: Directory creation there is allowed without any permission (2026-10-09 device test).
-set "EXT_ROOT=/storage/emulated/0/Android/media/%DBG_PACKAGE%/BVN"
-
-:: ---- ADB must be reachable before anything else (restore mode needs it, and so does install) ----
-call :CHK_CMD adb || goto END
-adb start-server >nul 2>nul
-:: ping instead of timeout: timeout aborts when stdin is redirected, silently
-:: skipping the wait between am force-stop and the assets rename.
-ping -n 3 127.0.0.1 >nul
-
-:: ---- Find device ----
-set TMP_ADB_DEVICES=%TEMP%\adb_devices.txt
-adb devices >"%TMP_ADB_DEVICES%"
-
-set DEVICE_COUNT=0
-set "DEVICE_ID="
-for /f "usebackq skip=1 delims=" %%L in ("%TMP_ADB_DEVICES%") do (
-    set "LINE=%%L"
-    echo !LINE! | findstr "device" >nul
-    if !errorlevel!==0 (
-        set /a DEVICE_COUNT+=1
-        call :GET_DEVICE_ID "!LINE!"
-        goto :NEXT
-    )
-)
-
-:NEXT
-set PATH=%FLEX_BIN%;%PATH%
-del "%TMP_ADB_DEVICES%" >nul 2>nul
-
-if !DEVICE_COUNT!==0 (
-    call :ECHO_LANG :NO_DEVICE ""
-    if /i "%MODE%"=="restore" goto END
-    echo [WARN] No device: packaging will still run, install will be skipped.
-)
-
-:: ---- restore exits here (no build, no package) ----
-if /i "%MODE%"=="restore" (
-    if !DEVICE_COUNT! neq 0 call :SWAP_RESTORE
-    goto END
-)
-
-echo.
 echo =============================================
 echo   MODE: %MODE%
 echo =============================================
@@ -302,76 +221,16 @@ if %ADT_RESULT% neq 0 (
 call :EXIST "%APK_FILE%" || goto END
 for %%A in ("%APK_FILE%") do echo [OK] APK: %%~nxA  %%~zA bytes  %%~tA
 
-if !DEVICE_COUNT!==0 goto END
+set "RESULT=0"
+if /i "%TARGET%"=="pack" goto END
 
-echo.
-call :ECHO_LANG :TITLE_ADB "!DEVICE_ID!"
-call :ECHO_LANG :CONNECT "!DEVICE_ID!"
-
-:: ---- Minimal mode: detach external assets so the APK fully defines the game ----
-if /i "%MODE%"=="min" (
-    call :SWAP_MIN
-    if !errorlevel! neq 0 goto END
-)
-
-:: ---- Install: ALWAYS force-overwrite, so the phone really runs this build ----
-:: (The previous "skip install when the package is already present" branch meant the
-::  device kept running an old APK while the script reported success.)
-echo [ADB] Installing (force overwrite) ...
-adb -s "!DEVICE_ID!" install -r "%APK_FILE%"
-if !errorlevel! neq 0 (
-    echo [WARN] install -r failed, retrying with -r -d ...
-    adb -s "!DEVICE_ID!" install -r -d "%APK_FILE%"
-    if !errorlevel! neq 0 (
-        echo [ERROR] Install failed. If the signature changed, uninstall first:
-        echo         adb uninstall %DBG_PACKAGE%
-        goto END
-    )
-)
-
-adb -s "!DEVICE_ID!" shell am force-stop %DBG_PACKAGE% >nul
-adb -s "!DEVICE_ID!" shell am start -n %DBG_PACKAGE%/.AppEntry >nul
-
-:: ---- Launch persistent logcat console ----
-set "LOG_HELPER=%TEMP%\bvn_logcat_console.bat"
-(
-    echo @echo off
-    echo chcp 65001 ^>nul
-    echo title BVN Logcat
-    echo echo.
-    echo echo =============================================
-    echo echo   BVN Logcat - real-time trace output
-    echo echo =============================================
-    echo echo.
-    echo echo Starting logcat... Ctrl+C to stop
-    echo echo Filter: air bvn trace flash DEBUG
-    echo echo.
-    echo adb -s "!DEVICE_ID!" logcat -v time ^| findstr /i "air bvn trace flash DEBUG"
-    echo echo.
-    echo echo Logcat stopped. Close this window or press any key.
-    echo pause
-) > "%LOG_HELPER%"
-
-start "BVN Logcat" cmd /k "%LOG_HELPER%"
-
-echo.
-echo =============================================
-echo   Logcat window opened.
-echo   If no new window, check TEMP: %TEMP%
-if /i "%MODE%"=="min" echo   External assets are detached. Restore:  debug_mob.bat restore
-echo =============================================
-echo.
-goto END
-
-::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+:DEPLOY
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%BAT_HOME%deploy-debug.ps1" -Mode "%MODE%" -Target "%TARGET%"
+set "RESULT=%errorlevel%"
 
 :END
-	echo.
-	echo =============================================
-	echo   Script finished. Press any key to exit.
-	echo =============================================
-	pause
-	goto :EOF
+if /i not "%TARGET%"=="pack" pause
+exit /b %RESULT%
 
 :EXIST
 :: NOTE: must `exit /b`, not `goto END`. Inside a called subroutine `goto END` only
@@ -382,93 +241,6 @@ if not exist %1 (
     exit /b 1
 )
 exit /b 0
-
-:CHK_CMD
-:: See the :EXIST note above - same reason.
-where %1 >nul 2>nul
-if %errorlevel%==1 (
-    call :ECHO_LANG :NO_CMD %1
-    exit /b 1
-)
-exit /b 0
-
-:GET_DEVICE_ID
-set "STRING=%~1"
-set "DEVICE_ID=!STRING:	device=!"
-goto :EOF
-
-::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-::  External assets swap (reversible rename only - never deletes user files)
-::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-
-:SWAP_MIN
-echo.
-echo [MIN] Detaching external assets (assets -^> assets_full) ...
-adb -s "!DEVICE_ID!" shell am force-stop %DBG_PACKAGE% >nul 2>nul
-ping -n 2 127.0.0.1 >nul
-
-set "SWAP_STATE="
-for /f "usebackq delims=" %%R in (`adb -s "!DEVICE_ID!" shell "if [ -d %EXT_ROOT%/assets_full ]; then echo ALREADY; else echo CLEAR; fi"`) do set "SWAP_STATE=%%R"
-
-if /i "!SWAP_STATE!"=="ALREADY" (
-    :: Re-running "min" is the normal iteration loop: the first run moved assets aside,
-    :: and the app then re-created an empty assets/ skeleton. That is exactly the state
-    :: we want, so only bail out when assets/ unexpectedly holds files again.
-    set "LEFTOVER="
-    for /f "usebackq delims=" %%R in (`adb -s "!DEVICE_ID!" shell "find %EXT_ROOT%/assets -type f -print -quit 2>/dev/null"`) do set "LEFTOVER=%%R"
-    if defined LEFTOVER (
-        echo [ERROR] Ambiguous state: assets_full exists AND assets/ still holds files:
-        echo         !LEFTOVER!
-        echo         Inspect manually, or run:  tools\script\debug_mob.bat restore
-        exit /b 1
-    )
-    echo [MIN] External assets already detached - continuing.
-    exit /b 0
-)
-
-adb -s "!DEVICE_ID!" shell "mv %EXT_ROOT%/assets %EXT_ROOT%/assets_full" 2>nul
-if !errorlevel! neq 0 (
-    echo [MIN] No external assets dir on device - nothing to detach.
-) else (
-    echo [MIN] assets -^> assets_full ^(reversible^)
-)
-exit /b 0
-
-:SWAP_RESTORE
-echo.
-echo [RESTORE] Re-attaching external assets ...
-adb -s "!DEVICE_ID!" shell am force-stop %DBG_PACKAGE% >nul 2>nul
-ping -n 2 127.0.0.1 >nul
-
-set "RESTORE_STATE="
-for /f "usebackq delims=" %%R in (`adb -s "!DEVICE_ID!" shell "if [ -d %EXT_ROOT%/assets_full ]; then echo YES; else echo NO; fi"`) do set "RESTORE_STATE=%%R"
-
-if /i "!RESTORE_STATE!"=="NO" (
-    echo [RESTORE] Nothing to restore ^(assets_full not found^).
-    exit /b 0
-)
-
-:: The app re-creates an empty assets/ skeleton on every launch. Only remove it when it
-:: provably holds no files; otherwise rename it aside and report the path.
-set "FIRSTFILE="
-for /f "usebackq delims=" %%R in (`adb -s "!DEVICE_ID!" shell "find %EXT_ROOT%/assets -type f -print -quit 2>/dev/null"`) do set "FIRSTFILE=%%R"
-
-if defined FIRSTFILE (
-    echo [WARN] %EXT_ROOT%/assets still holds files; keeping them as assets.app_generated
-    adb -s "!DEVICE_ID!" shell "mv %EXT_ROOT%/assets %EXT_ROOT%/assets.app_generated" 2>nul
-) else (
-    adb -s "!DEVICE_ID!" shell "rm -rf %EXT_ROOT%/assets" 2>nul
-)
-
-adb -s "!DEVICE_ID!" shell "mv %EXT_ROOT%/assets_full %EXT_ROOT%/assets" 2>nul
-if !errorlevel! neq 0 (
-    echo [ERROR] Failed to move assets_full back to assets.
-    exit /b 1
-)
-echo [RESTORE] assets_full -^> assets
-exit /b 0
-
-::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :ECHO_LANG
 for /f "tokens=2 delims=:" %%a in ('chcp') do (
