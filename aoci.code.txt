@@ -1,0 +1,741 @@
+#AOCI-CODE-VOLUME: 1
+
+===/<repository>/===
+.claudeignore[XC3T]: F:Claude Code 的排除清单，语法同 .gitignore：挡掉编译产物、内嵌大资源与只读参考树，不让它们进入 AI 上下文。 | R:- | A:- | S:它管「给 AI 看什么」，与 .gitignore 的「提交什么」是两套边界。
+.gitattributes[FV4T]: F:全仓库行尾规则：文本一律按 LF 检出，二进制自动识别不动，保证 AOCI 基线字节跨平台一致。 | R:- | A:- | S:提交后重新检出会把 CRLF 文本（含 .bat）转成 LF；要保住批处理需另加 *.bat text eol=crlf。
+.gitignore[FV6M]: F:仓库忽略规则总表：编译产物、SDK/工具链、参考树、测试资源二进制、临时脚本与本地 AI/AOCI 产物不入库。 | R:- | A:- | S:tools/Test/assets 采用「先整目录忽略再白名单 config」写法；.tmp_analysis/.work/.zcode/.mcp.json 是本地产物，已排除出 AOCI 受管范围。
+AGENTS.md[SG7S]: F:每会话注入的行为合同：开工前红线、冲突后的优先级、细则指针；只放跨批次有效、违反即出事的规则。 | R:code:CLAUDE.md,code:doc/agent-rules.md,code:doc/README.md | A:- | S:<!-- aoci:begin --> 之后是 AOCI 托管区块，手改会被下次 init 覆盖语义；改合同只动该标记之前的部分。
+CLAUDE.md[SG7M]: F:项目开发手册，汇总源码入口、文档地图、外置资源、调试验收和运行时注意事项。 | R:code:AGENTS.md,code:doc/README.md,code:doc/runtime-pitfalls.md | A:- | S:开发资料位于 doc，用户资料位于 docs。ANE 按设计停用，移动端触控及受击修改有专门核对项。
+DESIGN.md[SU5M]: F:描述菜单、选人、战斗和弹层的视觉方案、画布规格及实机对照范围。 | R:code:doc/ui-concepts/index.html | A:- | S:图册为 800×600 提案，角色与数值是排版样例，多人胜利页有推导成分，不能当作全模式实测。
+README.md[SG6T]: F:介绍扩展功能、主程序独立编译步骤、双页 XML 示例、旧名单转换和资源排查。 | R:code:build.bat,code:tools/script/book_layout.py | A:- | S:编译依赖内嵌 UI，实际对战另需兼容资源。部分模式还读 salect.xml。
+asconfig.json[FV3T]: F:asconfig 工程描述：type app、mainClass launch、source-path BVNscripts/scripts、输出 launch.swf。 | R:code:build.bat | A:- | S:不是构建入口：build.bat 直接调 mxmlc，只改这里不改变实际产物。
+build.bat[XV8T]: F:PC 编译入口：先用 PowerShell 把时间戳写进 Debugger.as 的 BUILD_TAG，再调 mxmlc 产出 tools/Test/launch.swf。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/Debugger.as | A:版本注入,编译 | S:每次运行都会改写 Debugger.as，等于把工作区弄脏；-strict=false 与 swf-version=37 是既定参数，改动会静默改变可编译范围。
+
+===/<repository>/.vscode/===
+settings.json[XC3T]: F:VS Code 工作区设置：指向本机 AIR SDK，声明扩展用 jar 与 Android 平台库，并登记项目专用拼写词。 | R:- | A:- | S:SDK 与 Android 库都是本机绝对路径，换机器失效。
+tasks.json[XV3T]: F:把仓库根的 build.bat 注册为默认构建任务，编辑器里可直接触发 PC 编译。 | R:- | A:build | S:-
+
+===/<repository>/BVNscripts/scripts/===
+EmbeddedAssets.as[FP6T]: F:内嵌资源注册表：把 UI 图标与外部 SWF 以 [Embed] 静态类挂进主 SWF，运行期按类名取用。 | R:code:BVNscripts/scripts/launch.as | A:- | S:同一个 _assets 文件在本文件静态类与 <name>$<hash>.as 外壳类里各嵌一次，换图要两处同步，否则运行期还是旧资源。
+arrow_png$8f00d17f391828c27722460d4edd3b961314302159.as[FU3T]: F:编译器为 _assets 里 arrow_png 生成的位图外壳类，构造即加载该图。 | R:- | A:- | S:-
+attack_png$b0ff7dfa45233a43756cbdbcc1c916d92136458472.as[FU3T]: F:编译器为 _assets 里 attack_png 生成的位图外壳类，构造即加载该图。 | R:- | A:- | S:-
+cancel_png$70c2686a289a6994ce4b09c86969401f1506516890.as[FU3T]: F:编译器为 _assets 里 cancel_png 生成的位图外壳类，构造即加载该图。 | R:- | A:- | S:-
+common_ui_swf$a3bf7921c1ba01403bf4dfe7a7fe5c9e1164926403.as[FU3T]: F:common_ui_swf.swf 的内嵌外壳，构造时以 800×600 建 EmbeddedMovieClip 供运行期加载。 | R:- | A:- | S:构造里写死 800×600 只是初始请求尺寸，真实舞台尺寸来自 SWF 本身。
+common_ui_swf$a3bf7921c1ba01403bf4dfe7a7fe5c9e1164926403ByteArray.as[FU3T]: F:common_ui_swf.swf 的字节流外壳类，供同名包装类读取原始 SWF 字节。 | R:- | A:- | S:-
+contbtn_png$de43e5cf9e4a68d517f58b1a9e2b580f403349984.as[FU3T]: F:编译器为 _assets 里 contbtn_png 生成的位图外壳类，构造即加载该图。 | R:- | A:- | S:-
+dash_png$fe57059b4c132f32928a9b9b14cab957358794338.as[FU3T]: F:编译器为 _assets 里 dash_png 生成的位图外壳类，构造即加载该图。 | R:- | A:- | S:-
+fight_swf$9ccdf9d2a37e1fb6b6f0df6717a547941873914523.as[FU3T]: F:fight_swf.swf 的内嵌外壳，构造时以 800×600 建 EmbeddedMovieClip 供运行期加载。 | R:- | A:- | S:构造里写死 800×600 只是初始请求尺寸，真实舞台尺寸来自 SWF 本身。
+fight_swf$9ccdf9d2a37e1fb6b6f0df6717a547941873914523ByteArray.as[FU3T]: F:fight_swf.swf 的字节流外壳类，供同名包装类读取原始 SWF 字节。 | R:- | A:- | S:-
+gameover_swf$284eb874265c7eb53b81fbe601ecf04c-712060857.as[FU3T]: F:gameover_swf.swf 的内嵌外壳，构造时以 800×600 建 EmbeddedMovieClip 供运行期加载。 | R:- | A:- | S:构造里写死 800×600 只是初始请求尺寸，真实舞台尺寸来自 SWF 本身。
+gameover_swf$284eb874265c7eb53b81fbe601ecf04c-712060857ByteArray.as[FU3T]: F:gameover_swf.swf 的字节流外壳类，供同名包装类读取原始 SWF 字节。 | R:- | A:- | S:-
+howtoplay_swf$d10d084cfcec7c2d33e8c028a67fd274-539314070.as[FU3T]: F:howtoplay_swf.swf 的内嵌外壳，构造时以 800×600 建 EmbeddedMovieClip 供运行期加载。 | R:- | A:- | S:构造里写死 800×600 只是初始请求尺寸，真实舞台尺寸来自 SWF 本身。
+howtoplay_swf$d10d084cfcec7c2d33e8c028a67fd274-539314070ByteArray.as[FU3T]: F:howtoplay_swf.swf 的字节流外壳类，供同名包装类读取原始 SWF 字节。 | R:- | A:- | S:-
+jump2_png$09bfa17dfbdec9ca8f3f4ec3b3007794717451506.as[FU3T]: F:编译器为 _assets 里 jump2_png 生成的位图外壳类，构造即加载该图。 | R:- | A:- | S:-
+jump_png$fe3f82cad643fd13db25d75f83c6eadf-1382408314.as[FU3T]: F:编译器为 _assets 里 jump_png 生成的位图外壳类，构造即加载该图。 | R:- | A:- | S:-
+launch.as[EG9M]: F:初始化 AIR 舞台、日志和 MainGame，处理窗口缩放、应用激活与按键。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/Debugger.as | A:launch,updateSize,FULL_SCREEN_SIZE | S:桌面窗口以实际舞台尺寸为准，手机横屏使用长边作为宽度。失焦先刷日志，临时禁暂停开关交付时须关闭。
+light_png$347c4f4e099ccd39724cdb6897823015676341340.as[FU3T]: F:编译器为 _assets 里 light_png 生成的位图外壳类，构造即加载该图。 | R:- | A:- | S:-
+loading_swf$7f39eada5ad885643203a9108b753eb3-531490057.as[FU3T]: F:loading_swf.swf 的内嵌外壳，构造时以 800×600 建 EmbeddedMovieClip 供运行期加载。 | R:- | A:- | S:构造里写死 800×600 只是初始请求尺寸，真实舞台尺寸来自 SWF 本身。
+loading_swf$7f39eada5ad885643203a9108b753eb3-531490057ByteArray.as[FU3T]: F:loading_swf.swf 的字节流外壳类，供同名包装类读取原始 SWF 字节。 | R:- | A:- | S:-
+mob_ui_swf$01fa43d75bc6b68925f58b44b1f860a91273665975.as[FU3T]: F:mob_ui_swf.swf 的内嵌外壳，构造时以 800×600 建 EmbeddedMovieClip 供运行期加载。 | R:- | A:- | S:构造里写死 800×600 只是初始请求尺寸，真实舞台尺寸来自 SWF 本身。
+mob_ui_swf$01fa43d75bc6b68925f58b44b1f860a91273665975ByteArray.as[FU3T]: F:mob_ui_swf.swf 的字节流外壳类，供同名包装类读取原始 SWF 字节。 | R:- | A:- | S:-
+movelist_jpg$3c22acb3cd853a5c0e8a636f154cc1bd-1736392622.as[FU3T]: F:编译器为 _assets 里 movelist_jpg 生成的位图外壳类，构造即加载该图。 | R:- | A:- | S:-
+ok_png$a21e77f2f7e1e0784d14ef4da73dac65-2080065804.as[FU3T]: F:编译器为 _assets 里 ok_png 生成的位图外壳类，构造即加载该图。 | R:- | A:- | S:本类无引用；确认键图标走 EmbeddedAssets.ok_png，换图两处同步。
+pause_png$1b54ae482ce5a6c635583be5d8d8f9db1059170236.as[FU3T]: F:编译器为 _assets 里 pause_png 生成的位图外壳类，构造即加载该图。 | R:- | A:- | S:本类无引用；运行期取 EmbeddedAssets.pause_png，换图两处同步。
+select_swf$f2bee00124a9f488c4c58f35b18af2d9-2023338167.as[FU3T]: F:select_swf.swf 的内嵌外壳，构造时以 800×600 建 EmbeddedMovieClip 供运行期加载。 | R:code:BVNscripts/scripts/select_swf$f2bee00124a9f488c4c58f35b18af2d9-2023338167ByteArray.as | A:- | S:800×600 只是初始尺寸；真实尺寸来自 SWF；本类无引用。
+select_swf$f2bee00124a9f488c4c58f35b18af2d9-2023338167ByteArray.as[FU3T]: F:select_swf.swf 的字节流外壳类，供同名包装类读取原始 SWF 字节。 | R:- | A:- | S:-
+setting_joy_png$d24ce82d618e00c0602e6ef63fe9e70b1460697224.as[FU3T]: F:编译器为 _assets 里 setting_joy_png 生成的位图外壳类，构造即加载该图。 | R:- | A:- | S:本类无引用；运行期取 EmbeddedAssets.setting_joy_png，换图两处同步。
+setting_swf$4adf08ab3774d57fd0d989297cc4a7d7-103244389.as[FU3T]: F:setting_swf.swf 的内嵌外壳，构造时以 800×600 建 EmbeddedMovieClip 供运行期加载。 | R:code:BVNscripts/scripts/setting_swf$4adf08ab3774d57fd0d989297cc4a7d7-103244389ByteArray.as | A:- | S:800×600 只是初始尺寸；真实尺寸来自 SWF；本类无引用。
+setting_swf$4adf08ab3774d57fd0d989297cc4a7d7-103244389ByteArray.as[FU3T]: F:setting_swf.swf 的字节流外壳类，供同名包装类读取原始 SWF 字节。 | R:- | A:- | S:-
+side_bg_png$96075bbda94b02fc3b1c390a5423deca-1383785024.as[FU3T]: F:编译器为 _assets 里 side_bg_png 生成的位图外壳类，构造即加载该图。 | R:- | A:- | S:本类无引用；运行期取 EmbeddedAssets.side_bg_png，换图两处同步。
+side_shadow_png$b8cfb6f15ca6c929fe5608e764526bc1272628395.as[FU3T]: F:编译器为 _assets 里 side_shadow_png 生成的位图外壳类，构造即加载该图。 | R:- | A:- | S:本类无引用；运行期取 EmbeddedAssets.side_shadow_png，换图两处同步。
+skill2_png$e2e1eb7e9e92739b835d25bd94154f321283836305.as[FU3T]: F:编译器为 _assets 里 skill2_png 生成的位图外壳类，构造即加载该图。 | R:- | A:- | S:本类无代码引用；运行期取的是 EmbeddedAssets.skill2_png，换图要两处一起改。
+skill_png$334db571621bbed37ad6d662b363e7e7-94329209.as[FU3T]: F:编译器为 _assets 里 skill_png 生成的位图外壳类，构造即加载该图。 | R:- | A:- | S:本类无引用；技能键图标走 EmbeddedAssets.skill_png，换图两处同步。
+snd_gameover.as[FU4T]: F:编译器为 _assets 里 snd_gameover.mp3 生成的音效外壳类，由 SoundCtrl.playSwcSound 播放。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/state/GameOverState.as | A:- | S:必须无参构造且继承 Sound；播放侧 new 后直接 play(0,0)，音量走 SoundCtrl 的全局 SoundTransform。
+snd_ghost_jump.as[FU4T]: F:编译器为 _assets 里 snd_ghost_jump.mp3 生成的音效外壳类，由 SoundCtrl.playSwcSound 播放。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/ctrl/EffectCtrl.as | A:- | S:必须无参构造且继承 Sound；播放侧 new 后直接 play(0,0)，音量走 SoundCtrl 的全局 SoundTransform。
+snd_ko.as[FU4T]: F:编译器为 _assets 里 snd_ko.mp3 生成的音效外壳类，由 SoundCtrl.playSwcSound 播放。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/ui/fight/FightUI.as | A:- | S:必须无参构造且继承 Sound；播放侧 new 后直接 play(0,0)，音量走 SoundCtrl 的全局 SoundTransform。
+snd_ko_bs.as[FU4T]: F:编译器为 _assets 里 snd_ko_bs.mp3 生成的音效外壳类，由 SoundCtrl.playSwcSound 播放。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/ui/fight/FightUI.as | A:- | S:必须无参构造且继承 Sound；播放侧 new 后直接 play(0,0)，音量走 SoundCtrl 的全局 SoundTransform。
+snd_menu1.as[FU4T]: F:编译器为 _assets 里 snd_menu1.mp3 生成的音效外壳类，由 SoundCtrl.playSwcSound 播放。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/ctrl/SoundCtrl.as | A:- | S:必须无参构造且继承 Sound；播放侧 new 后直接 play(0,0)，音量走 SoundCtrl 的全局 SoundTransform。
+snd_menu2.as[FU4T]: F:编译器为 _assets 里 snd_menu2.mp3 生成的音效外壳类，由 SoundCtrl.playSwcSound 播放。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/ctrl/SoundCtrl.as | A:- | S:必须无参构造且继承 Sound；播放侧 new 后直接 play(0,0)，音量走 SoundCtrl 的全局 SoundTransform。
+snd_menu5.as[FU4T]: F:编译器为 _assets 里 snd_menu5.mp3 生成的音效外壳类，由 SoundCtrl.playSwcSound 播放。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/state/MenuState.as | A:- | S:必须无参构造且继承 Sound；播放侧 new 后直接 play(0,0)，音量走 SoundCtrl 的全局 SoundTransform。
+snd_over_hit.as[FU4T]: F:编译器为 _assets 里 snd_over_hit.mp3 生成的音效外壳类，由 SoundCtrl.playSwcSound 播放。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/ui/fight/FightUI.as | A:- | S:必须无参构造且继承 Sound；播放侧 new 后直接 play(0,0)，音量走 SoundCtrl 的全局 SoundTransform。
+special_png$7df6ea19056c6383d8763edd190b0dfe-1405122497.as[FU3T]: F:编译器为 _assets 里 special_png 生成的位图外壳类，构造即加载该图。 | R:- | A:- | S:本类无引用；运行期取 EmbeddedAssets.special_png，换图两处同步。
+spskill_png$693b104ec62ea9070df9579f85fd9cda511725570.as[FU3T]: F:编译器为 _assets 里 spskill_png 生成的位图外壳类，构造即加载该图。 | R:- | A:- | S:本类无引用；运行期取 EmbeddedAssets.spskill_png，换图两处同步。
+startup_png$5ab29dc3fdc04fbdd16afce6653b4bc0756872080.as[FU4T]: F:编译器为 _assets 里 startup_png 生成的位图外壳类，构造即加载该图，作为启动首屏画面。 | R:code:BVNscripts/scripts/launch.as | A:- | S:launch.as 按类名直接 new 它并铺满屏；重命名会让启动画面变空而不报错。
+title_swf$528f79a0143139adcd9aaf069b4879b7-1105035181.as[FU3T]: F:title_swf.swf 的内嵌外壳，构造时以 800×600 建 EmbeddedMovieClip 供运行期加载。 | R:code:BVNscripts/scripts/title_swf$528f79a0143139adcd9aaf069b4879b7-1105035181ByteArray.as | A:- | S:800×600 只是初始请求尺寸；真实舞台尺寸来自 SWF；本类无引用。
+title_swf$528f79a0143139adcd9aaf069b4879b7-1105035181ByteArray.as[FU3T]: F:title_swf.swf 的字节流外壳类，供同名包装类读取原始 SWF 字节。 | R:code:BVNscripts/scripts/title_swf$528f79a0143139adcd9aaf069b4879b7-1105035181.as | A:- | S:只被同名包装类 new 一次；换标题界面要重发 _assets 里的 SWF，不是改这个类。
+wanjie_png$24837ac1b951600032b07c7d11d220e1-348075342.as[FU3T]: F:编译器为 _assets 里 wanjie_png 生成的位图外壳类，构造即加载该图。 | R:- | A:- | S:本类无代码引用；运行期取的是 EmbeddedAssets.wanjie_png，换图要两处一起改。
+
+===/<repository>/BVNscripts/scripts/com/adobe/utils/===
+StringUtil.as[CG3S]: F:字符串工具：大小写可选比较、trim/ltrim/rtrim（按 charCode>32 判可见字符）与若干辅助。 | R:- | A:- | S:按 charCode>32 判空白，制表符与全角空格裁不掉，别当通用 trim。
+
+===/<repository>/BVNscripts/scripts/com/greensock/===
+TweenLite.as[LU6L]: F:GreenSock TweenLite 11.693 补间入口：静态 rootTimeline 驱动全部补间，负责构造/覆写/终止与插件派发。 | R:code:BVNscripts/scripts/com/greensock/core/TweenCore.as,code:BVNscripts/scripts/com/greensock/core/SimpleTimeline.as | A:- | S:这是第三方 vendored 库（version 11.693），行为以原版为准；改库本身会失去与上游的可比性，先排除调用方用法问题。
+
+===/<repository>/BVNscripts/scripts/com/greensock/core/===
+PropTween.as[LU4T]: F:补间最小单元：记录目标对象、属性名、起止值与优先级，用双向链把同目标属性串起来。 | R:code:BVNscripts/scripts/com/greensock/core/TweenCore.as | A:- | S:-
+SimpleTimeline.as[LU5S]: F:简单时间线：以双向链维护子补间插入与移除，按 cachedStartTime 排序推进，是 rootTimeline 的基类。 | R:code:BVNscripts/scripts/com/greensock/core/TweenCore.as | A:- | S:insert 会先把补间从原时间线摘除，跨时间线复用同一补间对象安全，但不会同时存在于两处。
+TweenCore.as[LU5M]: F:补间基类：持有 vars、时间缓存与播放控制（play/pause/reverse/seek/timeScale），渲染委托子类。 | R:code:BVNscripts/scripts/com/greensock/core/SimpleTimeline.as | A:- | S:cached* 是每帧推进的缓存值，直接改 vars 里的 delay/duration 不会立即生效。
+
+===/<repository>/BVNscripts/scripts/com/greensock/easing/===
+Back.as[LU3T]: F:回弹缓动：easeIn/easeOut/easeInOut 三条公式，带可调过冲参数 s（默认 1.70158）。 | R:- | A:easeIn/easeOut/easeInOut | S:-
+Elastic.as[LU3S]: F:弹性缓动：幅度 a 与周期 p 可调的 easeIn/easeOut/easeInOut，p 缺省取 d*0.3。 | R:- | A:- | S:-
+
+===/<repository>/BVNscripts/scripts/fl/motion/===
+ColorMatrix.as[LU4S]: F:5×5 颜色矩阵：亮度/对比度/饱和度/色相分行设置，再叠成 flash ColorMatrixFilter 使用。 | R:code:BVNscripts/scripts/fl/motion/DynamicMatrix.as | A:- | S:-
+DynamicMatrix.as[LU4M]: F:动态矩阵基类：按行列分配矩阵、乘加与 prepend/append 顺序控制，颜色矩阵建在它上面。 | R:- | A:- | S:-
+
+===/<repository>/BVNscripts/scripts/flash/compiler/embed/===
+EmbeddedMovieClip.as[RU5S]: F:内嵌 SWF 加载外壳：用 Loader.loadBytes 把字节流装进子 Loader，并允许字节码执行，按请求尺寸摆放。 | R:- | A:- | S:构造里把 allowLoadBytesCodeExecution 设为 true，内嵌 SWF 的脚本会真的执行；换成不可信 SWF 前要重新评估这条边界。
+
+===/<repository>/BVNscripts/scripts/mx/core/===
+BitmapAsset.as[LU5L]: F:Flex 位图资源类：在 Bitmap 之上补 IFlexDisplayObject 的尺寸与布局方向语义，编译期嵌入图片以它为父类。 | R:code:BVNscripts/scripts/mx/core/FlexBitmap.as | A:- | S:-
+ByteArrayAsset.as[LG3T]: F:Flex 字节流资源基类：[Embed] 生成的字节流类以它为父类，带 VERSION 常量。 | R:- | A:- | S:-
+FlexBitmap.as[LU3T]: F:Flex 位图基类：构造时用 NameUtil 生成唯一实例名，toString 走 NameUtil 的调试表示。 | R:- | A:- | S:NameUtil 缺失时 try 吞异常，实例名可能为空，别假定 name 唯一。
+IAssetLayoutFeatures.as[LU3T]: F:Flex 资源布局特性接口：以 layoutX/layoutY 等读写位图资源在布局中的位置。 | R:- | A:layoutX,layoutY | S:-
+IFlexAsset.as[LG2T]: F:Flex 资源标记接口，无成员；仅用于把 [Embed] 生成的类标成资源。 | R:- | A:- | S:-
+IFlexDisplayObject.as[LU3S]: F:Flex 显示对象接口：把宽高、alpha、visible、x/y 与测量/移动集中到一套契约上。 | R:- | A:width,height,alpha,visible,move | S:-
+ILayoutDirectionElement.as[LG2T]: F:布局方向接口：读写 ltr/rtl 并触发失效，用于镜像排版。 | R:- | A:layoutDirection,invalidateLayoutDirection | S:-
+IRepeaterClient.as[LG2T]: F:重复器客户端接口：暴露 instanceIndices 与 isDocument，供列表复用子项。 | R:- | A:instanceIndices,isDocument | S:-
+mx_internal.as[LG3T]: F:定义 mx_internal 命名空间，Flex 内部成员靠它把 API 与实现分开。 | R:- | A:- | S:命名空间 URL 被全 Flex 体系共享，改它等于改所有内部成员的可见性。
+
+===/<repository>/BVNscripts/scripts/mx/utils/===
+NameUtil.as[LG3T]: F:调试命名工具：按类名加静态计数生成唯一实例名，并给出对象与类的可读字符串。 | R:- | A:createUniqueName,displayObjectToString,getUnqualifiedClassName | S:-
+
+===/<repository>/BVNscripts/scripts/net/play5d/game/bvn/===
+Debugger.as[RO7L]: F:管理运行日志、分组过滤、重复消息折叠、文件刷写及可选舞台调试面板。 | R:code:BVNscripts/scripts/launch.as,code:build.bat | A:log,logFold,initFileLog,flushLogFile,setTagFilter,initDebug | S:关闭面板仍可写日志。高频过滤必须早于文件输出，构建脚本会重写 BUILD_TAG。
+GameConfig.as[CC8M]: F:全局配置常量与运行参数：屏幕/帧率/重力/受击/防御、拼招窗口与动作看门狗、平台判定。 | R:- | A:setGameFps,SPEED_PLUS_DEFAULT,CLASH_SIM_WINDOW_MS,ACTION_WATCHDOG_SECONDS | S:TOUCH_MODE 在 PC 上也 true，平台看 Capabilities.version；CLASH_SIDE_LAG 是每侧起手帧偏移；看门狗阈值 12s/4000ms 是常规招式远达不到的兜底。
+GameQuailty.as[CC3T]: F:画质档位常量：low/medium/high/higher/best，供设置项与渲染路径取用。 | R:- | A:- | S:-
+MainGame.as[AG8M]: F:游戏主容器：持有根 Sprite 与 Stage、驱动主循环，并把舞台控制交给 KyoStageCtrl。 | R:code:BVNscripts/scripts/net/play5d/kyo/stage/KyoStageCtrl.as | A:initlize,getFPS,setFPS,goMenu,goSelect,goGame | S:VERSION/VERSION_DATE 是硬编码字符串，与 git 版本无关，别拿它当发布版本依据。
+
+===/<repository>/BVNscripts/scripts/net/play5d/game/bvn/ctrl/===
+AssetLoader.as[IG8M]: F:资源加载器：按 URL 加载 XML/SWF/位图，外置目录优先、APK 内置回退，并统一回调与失败处理。 | R:- | A:loadXML,loadSwf,loadBitmap | S:同一 assets 相对 URL 先查外置目录再回退 APK 内置，命中来源由 EXT-RESOLVE 日志标记；排查资源问题先看这条日志。
+AssetManager.as[CP8L]: F:资源总账：批量加载基础资源，按 id 取字体/音效/立绘/头像，并维护加载并发与缓存。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/ctrl/AssetLoader.as | A:loadBasic,getFont,getSound,getFighterFace | S:声音并发压在 3 路是为控制内存峰值与 I/O 争抢，调高前要按 BGM 体积复测峰值内存。
+EffectCtrl.as[AU8L]: F:局内特效总控：命中/防御/钢体/拼招特效的生成与渲染，含时停、镜头聚焦、黑场与震屏。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/fighter/models/HitVO.as,code:BVNscripts/scripts/net/play5d/game/bvn/interfaces/BaseGameSprite.as,code:BVNscripts/scripts/net/play5d/game/bvn/fighter/FighterMain.as | A:doHitEffect,doDefenseEffect,doClashEffect,doSteelHitEffect,freeze,clearAll | S:命中聚焦期间镜头锁在目标上，时停结束必须收回；clearAll 清活动特效与震屏/慢放/黑幕，重开战斗前必须调用。
+GameLoader.as[IG9L]: F:外部资源入口：扫描外置 fighter/map 目录注册占位 VO，再合并外置 XML 覆盖元数据，并保证外置目录存在。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/ctrl/AssetLoader.as,code:BVNscripts/scripts/net/play5d/game/bvn/data/GameData.as | A:scanExternalFighters,scanExternalMaps,ensureExternalDirs,loadExternalConfigs,loadFighter | S:外置根目录必须落在 Android/media/<包名>：Android/data 下应用无法自建目录（Error #3001），写错会让整条外置链路静默失效。
+GameLogic.as[DB8L]: F:战斗规则内核：空中/触底/出界判定、命中累加与目标命中表，以及局内重开时的状态清空。 | R:- | A:initGameLogic,isInAir,isTouchBottomFloor,addHits,clearHits | S:局内重开必须清连击统计与地面接触缓存，否则上一局的连击与触地状态会带进新一局。
+GameRender.as[RP6T]: F:逐帧渲染回调表：登记函数到 ENTER_FRAME 统一驱动，并提供整体开关。 | R:- | A:initlize,add,remove | S:-
+SoundCtrl.as[CP7M]: F:声音总控：BGM 播放/暂停/淡入淡出、音量与音效播放，声音资源经统一加载器取用。 | R:- | A:setSoundVolumn,setBgmVolumn,playAssetSound,playEffectSound | S:-
+StateCtrl.as[AU7S]: F:场景切换控制：转场入/出、快速转场与中断清理，转场 UI 挂在独立容器上。 | R:- | A:transIn,transOut,quickTrans,clearTrans | S:-
+
+===/<repository>/BVNscripts/scripts/net/play5d/game/bvn/ctrl/game_ctrls/===
+FighterEventCtrl.as[DM7M]: F:角色事件分发：把 ADD_ASSISTER、死亡与换人等事件派给对应 handler，并维护攻防者索引。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/fighter/FighterMain.as | A:initlize,getAttacker,removeAttackersOf | S:换人模式没有辅助角色（fuzhu 为 null），事件必须早退；否则残留的 ADD_ASSISTER 会在 setOwner 处抛 #1009 打断整条事件链。
+GameCameraCtrler.as[DU7M]: F:战斗镜头控制：跟随焦点、限制在舞台边界内，并提供补间速度、偏移与缩放等参数。 | R:- | A:setCamera,setStageSize,setFocusX,setFocusY,setOffsetX,setTweenSpd | S:-
+GameCtrl.as[AB9L]: F:对局总控：建局/开局/结束、增删可渲染 sprite、按队伍取敌我/攻防者、控制器装配与切人、换人模式挂载。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/ctrl/game_ctrls/GameMainLogicCtrler.as,code:BVNscripts/scripts/net/play5d/game/bvn/ctrl/game_ctrls/TagModeCtrler.as,code:BVNscripts/scripts/net/play5d/game/bvn/mob/GameInterfaceManager.as | A:startGame,addFighter,switchControlPlayer,setFighterActionCtrl,addGameSprite,getEnemyTeam | S:单手柄切人只交换 FighterKeyCtrl.inputType，joyTarget=1/2 强制覆盖；restartBattle 的 resetAllFighterCtrls 与 TAG addFighter 按队伍重建控制器，会丢切人状态。移出渲染列表前必须 resetExplodeState。
+GameEndCtrl.as[AB6S]: F:回合结算：判定胜负与平局、绘制结算画面、推进下一回合或跳过。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/fighter/FighterMain.as | A:initlize,drawGame,render,skip | S:render 返回 true 表示结算结束；skip 只跳过表现，不改胜负数据。
+GameMainLogicCtrler.as[AB9L]: F:主逻辑循环：每帧驱动角色 render/动画计时、拼招裁决与应用、暂停倍速与异常日志。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/fighter/ctrler/ClashResolver.as,code:BVNscripts/scripts/net/play5d/game/bvn/fighter/models/ClashVerdictVO.as,code:BVNscripts/scripts/net/play5d/game/bvn/fighter/FighterMain.as | A:initlize,render,renderAnimate,renderPause,setSpeedPlus | S:render 与 renderAnimate 必须是两个独立 try，否则受击/钢体/命中计时器同时停摆；拼招在 checkHit 两向算完后判，applyClash 才改状态。
+GameStartCtrl.as[AB6M]: F:开局流程：1v1 进场、回合开场、跳过与下一回合启动。 | R:- | A:start1v1,startNextRound,skip,render | S:-
+TagModeCtrler.as[DB8L]: F:换人模式控制器（模式 16/17）：辅助键换人、共享血池与换人槽、换出无敌与空中时停。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/ctrl/game_ctrls/GameCtrl.as | A:requestSwitch,prepareRoundStart,prepareReserves,refreshHUD,render | S:控制器每局按模式重建，不要跨局复用实例；换人槽与共享血池在 prepareRoundStart 里重置。
+TrainingCtrler.as[AB5S]: F:训练模式控制：按配置初始化靶子与训练参数，逐帧刷新显示。 | R:- | A:initlize,render | S:-
+
+===/<repository>/BVNscripts/scripts/net/play5d/game/bvn/data/===
+AssisterModel.as[DD6T]: F:辅助角色模型：从 XML 建立辅助 VO 表，按 id/筛选条件取辅助。 | R:- | A:initByXML,getAssister,getAssisters,getAllAssisters | S:-
+BitmapDataCacheVO.as[DD3T]: F:位图缓存值对象：持有 BitmapData 与偏移，供特效共享同一份像素。 | R:- | A:- | S:-
+ConfigVO.as[CC8M]: F:设置与规则数据：按键映射、AI 等级、血量/时间、画质/音量、拼招开关与扩展配置互转。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/mob/data/ExtendConfig.as,code:BVNscripts/scripts/net/play5d/game/bvn/data/KeyConfigVO.as | A:toSaveObj,readSaveObj,getValueByKey,setValueByKey,setDefaultConfig | S:getValueByKey/setValueByKey 先查本类再委托 extendConfig；竞技规则项走 optoinKey 字符串绑定（原始拼写），改名旧存档读不回。
+EffectModel.as[DD7L]: F:特效模型：由 XML 建立特效/命中/防御特效表，按类型返回可复制的 EffectVO。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/data/EffectVO.as | A:initlize,getEffect,getHitEffect,getDefenseEffect | S:-
+EffectVO.as[DD6S]: F:特效值对象：类名、发光/震动/冻结/减速参数、混合模式与位图缓存，支持克隆。 | R:- | A:clone,cacheBitmapData | S:-
+FighterModel.as[DD6T]: F:人物模型：从 XML 建立人物 VO 表，按 id/筛选条件取人物。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/data/FighterVO.as | A:initByXML,getFighter,getFighters,getAllFighters | S:-
+FighterVO.as[DD6T]: F:人物值对象：id、文件名、立绘与头像地址、开场帧与台词，可从 XML 初始化并克隆。 | R:- | A:initByXML,getRandSay,clone | S:-
+GameData.as[DD8S]: F:全局运行时数据：持有配置、双方选择与地图选择、得分与首启标记，并负责读档存档。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/data/ConfigVO.as | A:loadConfig,saveData,loadData,loadSelect | S:外置 XML 只覆盖元数据，内置人物 id 冲突时保持内置优先；合并顺序写在主流程里，别在模型层另加覆盖。
+GameMode.as[CC7S]: F:模式常量与判定：单人/组队/双人/观战/换人（16、17）等模式号与 is*Mode 判定。 | R:- | A:getTeams,isTeamMode,isSingleMode,isDuoMode,is1v2Mode | S:换人模式是 16/17；新增模式要同步 is*Mode 判定，调用方一律走判定，不要硬编码模式号。
+GameRunDataVO.as[DD7S]: F:单局运行数据：双方队伍、地图、胜场、上局胜者与续战血量，支持重置与进入下一回合。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/data/GameRunFighterGroup.as | A:getWins,reset,clear,nextRound,setAllowLoseHP | S:-
+GameRunFighterGroup.as[DD7S]: F:一方的运行队伍：三名角色加辅助、当前出场者与取下一个上场者的逻辑。 | R:- | A:getFighterDatas,getNextFighter,destoryFighters,removeCurrentFighter | S:-
+HitType.as[DB6T]: F:命中类型常量与轻重判定：砍/打/术/火冰雷石等类型号及 isHeavy。 | R:- | A:isHeavy | S:-
+KeyConfigVO.as[CC5T]: F:单方按键映射：上下左右、攻击/跳跃/辅助等键码，与存档对象互转并支持克隆。 | R:- | A:setKeys,toSaveObj,readSaveObj,clone | S:-
+MapModel.as[DD6T]: F:地图模型：从 XML 建地图表，按 id 取地图，并支持外置 XML 合并与惰性初始化。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/data/MapVO.as | A:getMap,getAllMaps,initByXML,mergeByXML,ensureInit | S:-
+MapVO.as[DD4T]: F:地图值对象：id、名称、文件地址、预览图与 BGM，可由 XML 初始化。 | R:- | A:initByXML | S:-
+MessionModel.as[DD6M]: F:剧情/任务模型：读任务 XML 建任务与关卡表，支持外置合并与缺省回退。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/data/MessionVO.as | A:initByXML,mergeByXML,ensureInit,getMession,getMessionFallback | S:-
+MessionStageVO.as[DD4T]: F:任务关卡值对象：双方人物、辅助、地图与攻防血量的难度系数。 | R:- | A:getFighters | S:-
+MessionVO.as[DD4T]: F:任务值对象：漫画类型、对局模式与关卡列表，可由 XML 初始化。 | R:- | A:initByXML | S:-
+SelectCharListConfigVO.as[DD7T]: F:将原始选人列表投影到每屏八列四行的双页坐标，保留子角色关联。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/data/SelectStageConfigVO.as | A:bookLayout,pageCount,authoredItems,list | S:显式页内保留手排位置。追加项从整屏之后开始，每十六人切换左右侧，空 ID 不分配新格。
+SelectCharListItemVO.as[DD3T]: F:选人列表单项：格子坐标、人物 id、偏移与可用插件组合。 | R:- | A:- | S:-
+SelectStageConfigVO.as[DC7S]: F:解析选人舞台与人物、辅助两份名单，兼容旧行式和左右分页 XML。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/data/SelectCharListConfigVO.as | A:setByXML,charList,assistList | S:同一名单不能混排 page 和 row。每侧至多四行四列，行式与平铺不能混用。解析失败不替换原有名单。
+SelectVO.as[DD4T]: F:单方选择结果：三名人物加辅助、取已选列表与是否已选判定。 | R:- | A:getSelectFighters,isSelected | S:-
+TeamMap.as[DD5T]: F:队伍容器：按 id 增删取队伍，并给出其余队伍列表。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/data/TeamVO.as | A:clear,getTeam,getOtherTeams,add,remove | S:-
+TeamVO.as[DD5T]: F:队伍值对象：id、名称与成员列表，提供存活成员过滤与增删。 | R:- | A:getAliveChildren,addChild,removeChild | S:-
+
+===/<repository>/BVNscripts/scripts/net/play5d/game/bvn/events/===
+GameEvent.as[DM6T]: F:全局游戏事件：分数、暂停/恢复、加载完成、开局与回合开始等常量，并带静态派发代理。 | R:- | A:dispatchEvent,addEventListener,removeEventListener | S:-
+SetBtnEvent.as[DM4T]: F:设置界面事件：选中、选项变更、应用与取消，携带选项键与标签。 | R:- | A:newEvent | S:optionKey 是设置项与配置字段之间的绑定键，改名会断开设置界面到 ConfigVO 的映射。
+
+===/<repository>/BVNscripts/scripts/net/play5d/game/bvn/fighter/===
+Assister.as[DB7M]: F:辅助角色：由 SWF 驱动的可攻击单位，负责出场、追击、命中与移除回调。 | R:- | A:getOwner,setOwner,getCtrler,goFight,stop | S:-
+Bullet.as[DB7L]: F:抛射物：按速度与加减速推进、带血量与所属队伍，命中后由所属控制器回收。 | R:- | A:x,y,team | S:-
+FighterAction.as[DD7M]: F:角色动作状态位：移动/跳跃/防御/冲刺/受击与飞行受击标志，并管理技能冷却。 | R:- | A:clear,clearState,clearAction,render,setCD,CDOK | S:clearAction 在每次起手时都会清空全部纽带，随机纽带连招只能做在非出招态。
+FighterActionState.as[DD7T]: F:动作状态号与判定：普攻/技能/必杀/受击等状态，及是否允许鬼步与胜负态。 | R:- | A:isAllowWinState,isBishaIng,isAttacking,allowGhostStep,isHurting | S:NORNAL 是历史拼写（不是 NORMAL），它就是常态状态号，改名会改状态值。
+FighterAttacker.as[DB7L]: F:召唤/攻击单位：按配置跟随或移向目标、执行攻击动作、维护命中盒并在结束后移除。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/fighter/ctrler/FighterAttackerCtrler.as,code:BVNscripts/scripts/net/play5d/game/bvn/fighter/FighterMain.as | A:getOwner,setOwner,getCtrler,init,getDoingAction,getTargets | S:构造时把 $attacker_ctrler 直接补写进攻击盒 MC，人物包漏写 setAttackerCtrler 也不会 #1065；follow/moveTo 由 x/y 配置对象控制。
+FighterDefenseType.as[DD3T]: F:防御类型常量：剑防与手防（SWOARD 为历史拼写）。 | R:- | A:- | S:-
+FighterHitRange.as[DD3T]: F:判定面键名常量：普攻、技能、跳跃攻击与必杀各阶段的判定名。 | R:- | A:getALL | S:-
+FighterMC.as[DU8L]: F:角色 MC 包装：读帧标签/帧号/渲染计数，驱动受击、飞行、起身与命中盒查询。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/fighter/ctrler/FighterMcCtrler.as,code:BVNscripts/scripts/net/play5d/game/bvn/fighter/FighterMain.as | A:currentFrameName,getCurrentFrame,getCurrentFrameCount,goFrame,checkFrame,playHurtFly | S:主时间轴 stop() 后 isRenderMainAnimate=false，但子 MC 可能仍在演；判断卡死要看 getCurrentFrameCount 是否推进。gotoAndStop 异常被吞并记日志；缺 AImain 时 initHitRange 会抛错。
+FighterMain.as[DB9L]: F:角色主体：血量/气/能量、受击与灵爆计时、目标选择、动作控制器装配与拼招状态复位。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/fighter/ctrler/FighterMcCtrler.as,code:BVNscripts/scripts/net/play5d/game/bvn/fighter/ctrler/FighterCtrler.as,code:BVNscripts/scripts/net/play5d/game/bvn/fighter/FighterMC.as | A:getCtrler,setActionCtrl,getMC,getTargets,getActionStartFrame,resetClashState | S:initlize() 必须幂等：TAG 后备角色会重复初始化，否则每次换人都新建控制链。受击僵直/灵爆金身/灵爆命中是三个独立计时器，唯一递减点在 renderAnimate；resetClashState 清拼招窗口，别把状态带进下一场。
+
+===/<repository>/BVNscripts/scripts/net/play5d/game/bvn/fighter/ctrler/===
+AssisiterCtrler.as[DB7M]: F:辅助控制器：按帧脚本驱动辅助出场与攻击，处理命中模型与效果回调。 | R:- | A:getTarget,getOwner,getSelf,destory | S:-
+ClashResolver.as[DB8S]: F:拼招裁决器：按重击>击倒>面长>后出的四级字典序判定 A 胜、B 胜、同时或不算拼招。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/fighter/models/ClashVerdictVO.as,code:BVNscripts/scripts/net/play5d/game/bvn/fighter/models/HitVO.as,code:BVNscripts/scripts/net/play5d/game/bvn/fighter/FighterMain.as | A:isEnabled,judge | S:必须在 checkHit 两向都算完、尚未应用受击前调用；beHit 后状态已被污染。必杀、抓取、子弹、辅助不参与；同时窗口按 FPS 折算毫秒。
+FighterAICtrl.as[DA8M]: F:AI 输入控制器：按难度等级在每帧产出方向与出招决策，实现与键盘控制器相同的动作接口。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/fighter/ctrler/ai/FighterAILogic.as | A:initlize,render,renderAnimate,moveLEFT | S:-
+FighterAttackerCtrler.as[DB7M]: F:攻击单位控制器：驱动援护攻击的行动、跟随与结束，并转发命中效果。 | R:- | A:endAct,render,stopFollowTarget | S:-
+FighterBuffCtrler.as[DD6S]: F:增减益控制：速度/攻击/防御的升降与重置，并统一在销毁时清理。 | R:- | A:reset,speedUp,attackUp,defenseUp,speedDown | S:-
+FighterCameraCtrler.as[DU6S]: F:角色镜头：在通用镜头控制器之上按目标角色聚焦自身或对手。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/ctrl/game_ctrls/GameCameraCtrler.as | A:setTarget,getTarget,focusSelf,focusTarget | S:-
+FighterCtrler.as[DB8L]: F:角色总控制器：串起动作、命中、特效与语音，统一暴露血量/气与销毁。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/fighter/ctrler/FighterMcCtrler.as | A:getEffectCtrl,getVoiceCtrl,hp,energy,destory | S:-
+FighterEffectCtrl.as[DU7M]: F:角色特效：必杀立绘、发光、抖动与震屏的起停。 | R:- | A:setBishaFace,shine,shake,startShake,endShake | S:-
+FighterKeyCtrl.as[DU7M]: F:键位输入控制器：把触屏/键盘输入翻译成移动与出招，并在经典模式下改走另一套键位。 | R:- | A:initlize,render,renderAnimate,moveLEFT | S:-
+FighterMcCtrler.as[DB9L]: F:帧脚本驱动层：帧标签映射动作与命中、受击/钢体/替身计时、拼招窗口、动作看门狗与强制收招。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/fighter/FighterMC.as,code:BVNscripts/scripts/net/play5d/game/bvn/fighter/FighterMain.as,code:BVNscripts/scripts/net/play5d/game/bvn/interfaces/IFighterActionCtrl.as | A:getAction,getCurAction,getFighterMc,getActionCtrler,watchAction,forceEndStuckAction | S:看门狗以主帧、标签、getCurrentFrameCount 三者都不变判卡死；forceEndStuckAction 同时清拼招/换人冻结/受击计时。renderHurt 的安全网门控是 explodeHitFrame，不是钢体窗口。
+FighterVoice.as[DD3T]: F:角色语音键名：受击、击飞与死亡三个固定音效名。 | R:- | A:- | S:-
+FighterVoiceCtrler.as[DD5T]: F:语音控制：设置语音包并按事件播发音效。 | R:- | A:setVoice,playVoice | S:-
+
+===/<repository>/BVNscripts/scripts/net/play5d/game/bvn/fighter/ctrler/ai/===
+FighterAILogic.as[DA8L]: F:AI 决策实现：按距离与状态挑招、维护候选优先级，并在 HELL/CRAZY 下做随机纽带连招。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/fighter/ctrler/ai/FighterAILogicBase.as | A:updateBisha,updateLinkAI,render | S:updateContOrder 用 sortOn("order",2|0x10)：order 越大优先级越高，调优先级别把方向写反。
+FighterAILogicBase.as[DA8M]: F:AI 决策基类：难度档位、候选动作排序与概率表，getAIResult 按等级取权重。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/fighter/ctrler/ai/FighterAILogic.as | A:getAIResult,addContOrder,updateConting,updateActionAI | S:getAIResult 第 7 个参数 param7 是 CRAZY 专属列；概率表不补第 7 列会回落 HELL，1~6 档不受影响。
+
+===/<repository>/BVNscripts/scripts/net/play5d/game/bvn/fighter/events/===
+FighterEvent.as[DM6T]: F:角色事件常量：发弹、加攻击单位、加辅助、命中、受击恢复与击倒。 | R:- | A:- | S:-
+FighterEventDispatcher.as[DM5T]: F:角色事件静态派发器：集中登记与派发角色相关事件，支持整体移除监听。 | R:- | A:hasEventListener,addEventListener,removeEventListener,removeAllListener,dispatchEvent | S:-
+
+===/<repository>/BVNscripts/scripts/net/play5d/game/bvn/fighter/models/===
+ClashVerdictVO.as[DB5T]: F:拼招裁决结果纯数据：结论类型、双方命中与角色、事件矩形、面长与起手帧快照。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/fighter/ctrler/ClashResolver.as,code:BVNscripts/scripts/net/play5d/game/bvn/fighter/models/HitVO.as | A:WIN_A,WIN_B,TIE | S:不持有逻辑、不改状态；应用由 GameMainLogicCtrler.applyClash 负责。
+FighterHitModel.as[DD6T]: F:角色命中模型：按动作名与帧取判定 HitVO，并提供按显示名查表。 | R:- | A:getHitVO,getHitVOLike,getHitVOByDisplayName,clear | S:-
+HitVO.as[DD6T]: F:命中数据：伤害、命中类型、击退与抓取/必杀判定，可克隆后按次改写。 | R:- | A:clone,isBisha,isCatch,getDamage | S:-
+
+===/<repository>/BVNscripts/scripts/net/play5d/game/bvn/fighter/utils/===
+McAreaCacher.as[DP6T]: F:判定区域缓存：按帧缓存 MC 的命中矩形，避免逐帧重算。 | R:- | A:areaFrameDefined,getAreaByFrame,cacheAreaByFrame,getAreaByDisplayName | S:-
+
+===/<repository>/BVNscripts/scripts/net/play5d/game/bvn/fighter/vos/===
+FighterBuffVO.as[DD4T]: F:增减益数值对象：持续帧、倍率与逐帧渲染，用于速度/攻防临时变化。 | R:- | A:setHold,render | S:-
+MoveTargetParamVO.as[DD4T]: F:移动目标参数：目标坐标、速度与到位回调，供援护与位移技能复用。 | R:- | A:setTarget,clear | S:-
+
+===/<repository>/BVNscripts/scripts/net/play5d/game/bvn/input/===
+GameInputType.as[DD3T]: F:输入类型常量：区分键盘、触屏、网络等输入来源。 | R:- | A:- | S:-
+GameInputer.as[DU7L]: F:输入总控：按 MENU/P1/P2 通道聚合输入源，统一分发按键、justDown 与配置刷新。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/mob/GameInterfaceManager.as,code:BVNscripts/scripts/net/play5d/game/bvn/ctrl/game_ctrls/GameCtrl.as,code:BVNscripts/scripts/net/play5d/game/bvn/data/GameData.as | A:initlize,initInput,setInput,updateConfig,listenKeys,unListenKeys | S:_inputMap 由 GameInterfaceManager.getGameInput 构建，initInput() 可整体重建；GameCtrl.isResetting 时一律返回 false；暂停时跳过手柄输入。
+GameKeyInput.as[DU6S]: F:键盘输入实现：读键位配置、维护焦点开关，把按键翻译成动作。 | R:- | A:initlize,setConfig,focus | S:-
+IGameInput.as[DU3T]: F:输入源接口：统一的初始化、配置、焦点与使能契约。 | R:- | A:- | S:-
+
+===/<repository>/BVNscripts/scripts/net/play5d/game/bvn/interfaces/===
+BaseGameSprite.as[DB8L]: F:可战斗单位基类：攻防系数、MC 与队伍、命中受击与渲染队列的公共实现。 | R:- | A:attackRate,defenseRate,mc | S:-
+GameInterface.as[AU5T]: F:旧 PC 界面接口：提供默认菜单静态表，已被移动端界面管理器取代。 | R:- | A:getDefaultMenu | S:默认菜单表已废弃；改菜单只动 GameInterfaceManager.getGameMenu 与 MenuBtnGroup.getFucByLabel。
+IAssetLoader.as[IG3T]: F:资源加载接口：XML/SWF/位图三类加载的统一签名。 | R:- | A:- | S:-
+IExtendConfig.as[IG2T]: F:扩展配置接口：自定义按键/摇杆配置的读写契约。 | R:- | A:- | S:-
+IFighterActionCtrl.as[DU4T]: F:角色动作控制器接口：移动/出招/播放与逐帧推进，键盘与 AI 共用。 | R:- | A:- | S:-
+IGameInterface.as[AU4T]: F:界面控制器接口：初始化、销毁与逐帧刷新的共同契约。 | R:- | A:- | S:-
+IGameSprite.as[DB5T]: F:游戏单位接口：位置、队伍、渲染与命中判定的最小集合。 | R:- | A:- | S:-
+IInnerSetUI.as[AU3T]: F:内嵌设置界面接口：设置项的读写与事件派发。 | R:- | A:- | S:-
+ILoger.as[RO3T]: F:日志接口：统一的 log/warn/error 三个入口。 | R:- | A:- | S:-
+
+===/<repository>/BVNscripts/scripts/net/play5d/game/bvn/map/===
+FloorVO.as[DD4T]: F:地板值对象：矩形与命中测试，供触底与行走判定。 | R:- | A:hitTest | S:-
+MapMain.as[DB7M]: F:地图主体：按层加载 stage 图形与地板，提供舞台尺寸、边界、触底距离与楼层命中查询。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/state/GameState.as,code:BVNscripts/scripts/net/play5d/game/bvn/data/MapVO.as,code:BVNscripts/scripts/net/play5d/game/bvn/map/FloorVO.as | A:initlize,getStageSize,getMapBottomDistance,getFloorHitTest,setVisible,render | S:getFloorHitTest 返回命中楼层的 FloorVO；旧字段别名由 bindLegacyAlias 绑定，不要依赖旧名。
+
+===/<repository>/BVNscripts/scripts/net/play5d/game/bvn/mob/===
+GameInterfaceManager.as[AU9L]: F:移动端界面总控：菜单/选人/设置/排行页面、主菜单跳转，以及输入路由与配置应用。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/interfaces/IGameInterface.as,code:BVNscripts/scripts/net/play5d/game/bvn/input/GameInputer.as,code:BVNscripts/scripts/net/play5d/game/bvn/mob/data/ExtendConfig.as | A:getGameMenu,getSettingMenu,getGameInput,updateInputConfig,refreshJoystickRouting,applyConfig | S:单手柄模型：screen_p1/joy_p1 固定挂 P1 通道、joy_p2 恒禁；控制哪一方由 GameCtrl.switchControlPlayer 交换 inputType。菜单条目与跳转只有 getGameMenu 和 MenuBtnGroup.getFucByLabel 两处。
+ScreenRotater.as[RU5T]: F:屏幕旋转支持：检测方向并切换横竖屏。 | R:- | A:isSupported,init | S:-
+
+===/<repository>/BVNscripts/scripts/net/play5d/game/bvn/mob/ctrls/===
+LANClientCtrl.as[IM7L]: F:局域网客户端：搜索主机、连接、收发输入与延迟统计。 | R:- | A:initlize,findHost,cancelFindHost,updateDelay | S:-
+LANGameCtrl.as[IM6T]: F:局域网对局流程：房主参数下发、30fps 与拼招开关同步、进入选人/结束回菜单。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/mob/data/HostVO.as,code:BVNscripts/scripts/net/play5d/game/bvn/mob/sockets/SocketClient.as,code:BVNscripts/scripts/net/play5d/game/bvn/mob/views/lan/LANGameState.as | A:goLANGameState,gameStart,gameEnd | S:gameStart 会 setGameFps(30) 并同步 clashEnabled；两端必须同值，否则拼招判定分叉。
+LANServerCtrl.as[IM7M]: F:局域网服务端：起停服务、维护房主信息、广播开局与帧同步。 | R:- | A:startServer,stopServer,gameStart,host | S:-
+LanGameMenuCtrl.as[IM5T]: F:局域网菜单控制：建房/加入房的界面状态与销毁。 | R:- | A:init,dispose | S:-
+LockFrameClientLogic.as[IM6M]: F:帧锁定同步客户端：接收同步帧、对齐输入并按帧推进渲染。 | R:- | A:reset,dispose,receiveUpdate,receiveSyncUpdate,render | S:-
+LockFrameServerLogic.as[IM6M]: F:帧锁定同步服务端：收集输入、推进帧号并向客户端广播。 | R:- | A:reset,dispose,render,receiveInput | S:-
+MobileCtrler.as[AU6S]: F:移动端生命周期控制：暂停/恢复与广告切换时的场景挂起。 | R:- | A:adPause,adResume,pause,resume | S:-
+SelectFighterClientLogic.as[IM5S]: F:局域网选人客户端：提交本机选择并接收服务端确认。 | R:- | A:init,dispose,receiveSelect | S:-
+SelectFighterServerLogic.as[IM5S]: F:局域网选人服务端：汇总双方选择并下发确认。 | R:- | A:init,dispose,receiveSelect | S:-
+
+===/<repository>/BVNscripts/scripts/net/play5d/game/bvn/mob/data/===
+ClientVO.as[ID4T]: F:局域网客户端值对象：客户端标识与状态。 | R:- | A:id | S:-
+ExtendConfig.as[DC5S]: F:扩展配置：键盘开关、无限气、三套手柄配置、屏幕按键配置与 joyTarget 的读写/存档互转。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/mob/data/ScreenPadConfigVO.as,code:BVNscripts/scripts/net/play5d/game/bvn/mob/input/JoyStickConfigVO.as,code:BVNscripts/scripts/net/play5d/game/bvn/mob/input/JoySticker.as | A:toSaveObj,readSaveObj,updateJoyConfig | S:joy2Config 独立存档/设备分配；updateJoyConfig 每次重试设备分配并把 P1 整张键位表拷给菜单；joy_p2 在单手柄模型下只禁 enabled 不动 deviceId。
+HostVO.as[ID5T]: F:房主信息值对象：名称、模式、血量/时长/拼招开关，JSON 与 4 字节字节流互转。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/mob/ctrls/LANGameCtrl.as | A:toJson,readJson,toByteArray,readByteArray,getGameModeStr | S:字节流顺序 gameMode/gameTime/hp/clashEnabled；旧端只有 3 字节时 clashEnabled 保持默认 true，不能读越界。
+ScreenPadConfigVO.as[DC5S]: F:虚拟摇杆配置：按键位置/大小、无限气等开关与按 key 读写。 | R:- | A:applyInfiniteEnergy,toObj,readObj,setValueByKey | S:-
+SocketInputData.as[ID4T]: F:网络输入数据：一次同步帧内的按键与摇杆状态，可清空复用。 | R:- | A:clear | S:-
+
+===/<repository>/BVNscripts/scripts/net/play5d/game/bvn/mob/events/===
+LanEvent.as[IM3T]: F:局域网事件常量：连接、断开与开局等事件名。 | R:- | A:- | S:-
+ScreenPadEvent.as[DU3T]: F:虚拟摇杆事件：按键按下/抬起等事件与携带数据。 | R:- | A:- | S:-
+
+===/<repository>/BVNscripts/scripts/net/play5d/game/bvn/mob/input/===
+GameJoystickInput.as[DU6M]: F:手柄输入实现：按设备/键位配置轮询方向与动作，支持独立 deviceId、启用开关与边沿日志。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/mob/input/JoySticker.as,code:BVNscripts/scripts/net/play5d/game/bvn/mob/input/JoyStickConfigVO.as,code:BVNscripts/scripts/net/play5d/game/bvn/input/GameInputer.as | A:initlize,setConfig,getDeviceId,setDeviceId,attack,jump | S:_prevKeys 按实例隔离，只用于边沿日志/同帧去重，不改变“当前帧按住”语义；暂停时由 GameInputer 跳过本类。
+GameSocketInput.as[IM6M]: F:网络输入实现：把局域网收到的输入帧喂给本地动作层，并释放远端占用的输入。 | R:- | A:setInputers,renderInput,freeRender | S:-
+InputManager.as[DU5T]: F:输入源管理：登记并切换当前生效的输入实现。 | R:- | A:- | S:-
+JoyStickConfigVO.as[DC5S]: F:手柄按键配置：设备布局映射（已按 Xbox 无线手柄实测）与存档对象互转。 | R:- | A:readObj,toObj | S:-
+JoyStickSetVO.as[DC4T]: F:手柄单键映射：物理键位与动作的对应，支持读写配置对象。 | R:- | A:readObj,toObj | S:-
+JoySticker.as[DH6L]: F:手柄轮询器：枚举设备、读原始轴/键值，转成方向/按键并输出边沿调试日志。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/mob/input/GameJoystickInput.as,code:BVNscripts/scripts/net/play5d/game/bvn/mob/input/JoyStickConfigVO.as | A:initlize,getAllDeivces,getDeviceId,isActive,isDownAnyKey,pollInputLog | S:_prevValues 按 deviceId 共享；边沿日志由 pollInputLog 轮询，实际输入查询仍走 isDown/getDownKey。
+ScreenPadInput.as[DU5S]: F:虚拟摇杆输入实现：把屏幕按键状态包装成统一的输入源。 | R:- | A:initlize,setConfig,focus | S:-
+
+===/<repository>/BVNscripts/scripts/net/play5d/game/bvn/mob/screenpad/===
+ScreenPadArrow.as[DU7M]: F:虚拟方向键区：多个方向键合并成最终方向，并处理未按下的键集合。 | R:- | A:setKeyIds,getAllKeyIds,clearKey,getNotDownKeyIds | S:-
+ScreenPadAsset.as[DU3T]: F:虚拟摇杆皮肤资源：按键与方向的图与坐标来源。 | R:- | A:- | S:-
+ScreenPadBtn.as[DU2T]: F:普通虚拟按键，仅继承基类外观与行为。 | R:- | A:- | S:-
+ScreenPadBtnBase.as[DU6S]: F:虚拟按键基类：按下/抬起状态、缩放与可见性，以及挂载到舞台时的回调。 | R:- | A:init,setScale,isDown,setVisible,onAdd | S:-
+ScreenPadGame.as[DU8L]: F:局内虚拟摇杆：按配置铺按键、处理多点触控、P1/P2 切换与重建，产出屏幕按键输入。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/fighter/FighterMain.as,code:BVNscripts/scripts/net/play5d/game/bvn/ctrl/game_ctrls/GameCtrl.as,code:BVNscripts/scripts/net/play5d/game/bvn/mob/GameInterfaceManager.as | A:getBtns,reBuild,render,resetControlPlayer,getBtnPosData,showEditMode | S:屏幕按键只写 screen_p1（P1 通道）；切到 P2 由 GameCtrl 交换 FighterKeyCtrl.inputType。render 用 getControlledFighter 找当前读 P1 通道的角色，必杀/辅助/卍解显隐跟随它，不再固定 P1。
+ScreenPadManager.as[DU8M]: F:摇杆总管：按当前界面状态创建/拆除摇杆，登记触控监听并提供测试模式。 | R:- | A:initlize,reBuild,listen,addTouchListener | S:手机端非 GameState/选人界面一律走 menuMode，没有虚拟方向键，界面上要能自己滚/拖，别依赖方向键。
+ScreenPadSelectFighter.as[DU7M]: F:选人界面摇杆：为选人格子铺方向与确认键，并处理显隐与触控。 | R:- | A:reBuild,show,hide,touchHandler | S:-
+ScreenPadUtils.as[DU4T]: F:摇杆工具：坐标与像素互转、按控件名取箭头/按钮。 | R:- | A:getArrow,getButton,getPointByCM,cm2pixel | S:-
+
+===/<repository>/BVNscripts/scripts/net/play5d/game/bvn/mob/sockets/===
+PacketBuffer.as[IN5T]: F:收包缓冲：按到达顺序积包并成批取出，避免粘包丢帧。 | R:- | A:push,getPackets,clear | S:-
+PacketUtils.as[IN5T]: F:封包工具：加/去包头与压缩解压。 | R:- | A:createByteArrayWithHead,addByteArrayHead,compress,uncompress | S:-
+SocketClient.as[IN6S]: F:TCP 客户端封装：连接、关闭与发送（含 JSON），把事件转成 SocketEvent。 | R:- | A:connect,close,send,sendJSON | S:-
+SocketServer.as[IN7M]: F:TCP 服务端封装：绑定端口、维护连接并向客户端广播。 | R:- | A:bind,close | S:-
+
+===/<repository>/BVNscripts/scripts/net/play5d/game/bvn/mob/sockets/events/===
+SocketEvent.as[IN4T]: F:Socket 事件：连接、断开、收数据、关闭与错误，携带解析后的数据对象。 | R:- | A:getDataObject | S:-
+
+===/<repository>/BVNscripts/scripts/net/play5d/game/bvn/mob/sockets/udp/===
+UDPDataVO.as[IN4T]: F:UDP 数据对象：同一份载荷可按字节、字符串或对象读取。 | R:- | A:getDataByteArray,getDataString,getDataObject,setData | S:-
+UDPSocket.as[IN5T]: F:UDP 收发封装：监听、解监听、注册数据处理与发送，带超时与缓冲长度常量。 | R:- | A:listen,unListen,addDataHandler,removeDataHandler,send | S:-
+UdpDataType.as[IN3T]: F:UDP 载荷类型常量：字节流、字符串与对象。 | R:- | A:- | S:-
+
+===/<repository>/BVNscripts/scripts/net/play5d/game/bvn/mob/utils/===
+ANEFileReader.as[IO9L]: F:外置文件封装：路径解析、目录创建与文件读写，失败时回退内置资源。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/mob/utils/FileUtils.as | A:registerProvider,resolveExternalPath,createDirectory | S:两个开关职责已拆分：EXTERNAL_ENABLED 是外置资源总开关（默认 true），ANE_ENABLED 才是原生扩展尝试（默认 false）；把后者当总开关会静默废掉整条外置链路。
+AdManager.as[IO6S]: F:广告管理：初始化 SDK、在合适的时机弹插屏或激励视频。 | R:- | A:initAD,cancelInitBack,onGameInited,showInterAdOrVideoAd | S:-
+FileUtils.as[IO6S]: F:文件工具：按应用目录拼 URL、创建目录、读写文本与文件。 | R:- | A:writeFile,writeAppFloderFile,getAppFloderFileUrl,createFloder,readTextFile | S:-
+JsonUtils.as[IN4T]: F:JSON 工具：判断字符串是否像 JSON 并解析成对象。 | R:- | A:isJsonString,str2json | S:-
+LANUtils.as[IN4T]: F:局域网工具：参数串与时间串的拼装。 | R:- | A:updateParams,getTimeStr | S:-
+LanSyncType.as[IN3T]: F:同步消息类型常量：开局、结束、回合开始与回合结束。 | R:- | A:- | S:-
+LockFrameLogic.as[IN5T]: F:帧锁定逻辑入口：按角色初始化服务端或客户端同步实现并统一销毁。 | R:- | A:initServer,initClient,dispose | S:-
+MsgType.as[IN3T]: F:局域网消息类型常量：聊天、开局、加入与加入回执。 | R:- | A:- | S:-
+SelectFighterDataType.as[IN3T]: F:选人同步数据类型常量：按键、选择、下一步、完成与序号。 | R:- | A:- | S:-
+SocketMsgFactory.as[IN5T]: F:消息工厂：按协议构造找房、加入、开局等 LAN 消息包。 | R:- | A:createFindHostMsg,createFindHostBackMsg,createJoinMsg | S:-
+UIAssetUtil.as[DU6S]: F:UI 资源工具：从外部 UI SWF 取类并生成显示对象或位图。 | R:- | A:initalize,createDisplayObject,createBitmapData,getItemClass | S:-
+UMengAneManager.as[IO4T]: F:友盟统计 ANE 封装：初始化与前后台生命周期上报。 | R:- | A:initlize,onDeactive,onActive | S:-
+
+===/<repository>/BVNscripts/scripts/net/play5d/game/bvn/mob/views/===
+AdPauseView.as[DU3T]: F:广告期间的暂停遮罩视图。 | R:- | A:- | S:-
+CustomScreenBtnView.as[DU6M]: F:自定义屏幕按钮视图：按配置绘制按键并提供显示对象给摇杆层。 | R:- | A:getDisplay | S:-
+CustomSetBtnItemUI.as[DU5S]: F:自定义设置项 UI：单项设置的显示、显隐与取值。 | R:- | A:getUI,show,hide | S:-
+GameSideBg.as[DU4T]: F:对局侧边背景：按当前场景更新位图并在销毁时释放。 | R:- | A:update,destory | S:-
+JoyStickSetUI.as[DU6M]: F:手柄按键设置页：按设备列出键位、改键并淡入淡出。 | R:- | A:setConfig,fadIn,fadOut,getUI | S:-
+SetScreenBtnView.as[DU6M]: F:屏幕按键自定义视图：拖动摆放虚拟按键并保存位置。 | R:- | A:closeSelf | S:它直挂 _gameSprite 而非场景栈，必须登记进 launch._gameSpriteOverlays 并在切场景时清理，否则会继续吃按键。
+ViewManager.as[DU6S]: F:视图入口：进入 P1/P2 摇杆设置页与屏幕按键设置。 | R:- | A:goP1JoyStickSet,goP2JoyStickSet,setScreenBtns | S:-
+
+===/<repository>/BVNscripts/scripts/net/play5d/game/bvn/mob/views/lan/===
+HostDialogItem.as[IU5T]: F:局域网房主列表项：展示房主信息与选中态。 | R:- | A:getSelectData,selected | S:-
+LANExitDialog.as[AU5T]: F:局域网退出确认框：显示、隐藏与销毁。 | R:- | A:show,hide,isShowing,destory | S:-
+LANGameState.as[AU7M]: F:局域网对局状态页：建房/加入后进入，负责建场景与收尾。 | R:- | A:build,afterBuild,destory | S:-
+LANHostCreateDialog.as[AU6M]: F:局域网建房对话框：填模式与人数并提交建房。 | R:- | A:build,afterBuild,close | S:-
+
+===/<repository>/BVNscripts/scripts/net/play5d/game/bvn/state/===
+CameraState.as[AU5S]: F:相机调试页：手动验证镜头跟随与边界。 | R:- | A:build,afterBuild,destory | S:-
+CongratulateState.as[AU5S]: F:通关祝贺页：展示结算与按钮位置计算。 | R:- | A:build,getBtnY | S:-
+CreditsState.as[AU4S]: F:制作名单页。 | R:- | A:build,afterBuild,destory | S:-
+GameCamera.as[DU9L]: F:战斗相机：每帧把焦点包围盒换算成舞台 scrollRect 与缩放，并对焦目标、限位与立即对齐。 | R:- | A:getScreenRect,updateNow,setStageBounds,destory | S:它是纯几何计算器、不持有显示对象；改「画面不跟手」要查这里的换算与限位，别去找位图。
+GameCameraFocusWatch.as[DU7M]: F:必杀特写的撤销看门狗：特写超时或目标失效时把镜头拉回常规跟随。 | R:- | A:tick,destory | S:它只兜引擎发起的必杀/完凯特写；玩家手动缩放不归它管，不要把两者混在一个状态里。
+GameLoadingState.as[AU7S]: F:对局加载页：备好地图与双方角色后进入战斗。 | R:- | A:build,loadGame,afterBuild | S:-
+GameOverState.as[AU7M]: F:失败/续关页：展示失败、续关与结束两种分支。 | R:- | A:showContinue,showGameOver,build | S:-
+GameState.as[AU9L]: F:战斗主状态页：建对局场景、装配地图与角色、逐帧渲染并处理暂停与退出。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/map/MapMain.as,code:BVNscripts/scripts/net/play5d/game/bvn/ctrl/game_ctrls/GameCtrl.as,code:BVNscripts/scripts/net/play5d/game/bvn/fighter/FighterMain.as | A:build,initFight,resetFight,getMap,addGameSprite,render | S:render 与 renderAnimate 分层，异常不能互相打断；initFight 负责出生点与镜头初始焦点，resetFight 只处理 currentFighter。
+HowToPlayState.as[AU4S]: F:操作说明页。 | R:- | A:build,afterBuild,destory | S:-
+LoadingState.as[AU7M]: F:启动加载页：预加载基础资源、推进双方选人完成并进入下一阶段。 | R:- | A:p1SelectFinish,p2SelectFinish,selectFinish | S:-
+LogoState.as[AU3T]: F:启动 logo 页，展示后进入下一状态。 | R:- | A:build,afterBuild,destory | S:-
+MenuState.as[AU6S]: F:主菜单页：承载菜单按钮组并处理进入与退出。 | R:- | A:build,afterBuild,destory | S:-
+RuleState.as[AU6S]: F:规则设置页：复用设置框架展示竞技规则项并提交。 | R:- | A:build,afterBuild,destory | S:-
+SelectFighterStage.as[AU9L]: F:编排人物和辅助选择、双页翻动、双人光标、子框与搜索定位，按模式推进选人阶段。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/ui/select/BookSearch.as,code:BVNscripts/scripts/net/play5d/game/bvn/data/SelectCharListConfigVO.as | A:build,display,CURRENT_PAGE | S:搜索时暂停常规输入，优先定位仍启用的 P1。子框与父格共享坐标，需保存子格偏移并跟随展开动画。TAG 跳过辅助选择。
+SettingState.as[AU6S]: F:设置页：主列表、内嵌子页与 APPLY 保存退出。 | R:- | A:build,goInnerSetPage,afterBuild | S:手机端没有虚拟方向键，设置列表必须能拖拽滚动，否则末尾 APPLY（唯一保存退出入口）点不到。
+WinnerState.as[AU7M]: F:胜利结算页：展示胜者与继续/离开。 | R:- | A:build,afterBuild,destory | S:-
+
+===/<repository>/BVNscripts/scripts/net/play5d/game/bvn/ui/===
+ControlSetUI.as[DU5S]: F:按键设置内页：按键映射编辑与淡入淡出。 | R:- | A:getUI,fadIn,fadOut,destory | S:-
+GameUI.as[AU6S]: F:全局对话框：确认、提示与关闭，带显示中判定。 | R:- | A:showingDialog,confrim,alert,closeAlert | S:-
+IGameUI.as[AU4T]: F:对话框接口：确认/提示/关闭的契约。 | R:- | A:- | S:-
+KeyMapping.as[DC4T]: F:键位映射：把动作名对应到物理键并支持改键。 | R:- | A:setKey | S:-
+MenuBtn.as[DU6M]: F:菜单按钮：悬停/常态外观切换与事件转发。 | R:- | A:removeAllEventListener,isHover,hover,normal | S:重写 addEventListener 时判据必须是本类 _listeners[type]==null；用 ui.hasEventListener 会把直挂在 ui 上的触屏监听当成已注册，静默吞掉回调。
+MenuBtnGroup.as[DU8L]: F:菜单按钮组：布局、淡入与点击派发，并把 label 映射成目标页面。 | R:- | A:build,fadIn,mouseHandler,destory | S:label→页面的映射只有两处：本类的 getFucByLabel 与 GameInterfaceManager.getGameMenu。
+MoveListSp.as[DU4T]: F:招式表展示层：显示/隐藏与销毁。 | R:- | A:show,hide,destory | S:-
+PauseDialog.as[AU6S]: F:暂停对话框：显示/隐藏、是否显示中与销毁。 | R:- | A:show,hide,isShowing,destory | S:-
+QuickTransUI.as[DU4T]: F:快速转场遮罩：一进一出或单次淡入淡出。 | R:- | A:fadInAndOut,fadIn,fadOut | S:-
+SetBtn.as[DU6M]: F:设置行按钮：标题与取值显示、悬停态与销毁。 | R:- | A:hover,hoverOut,destory | S:-
+SetBtnDialog.as[DU4T]: F:设置项弹窗容器：显示与隐藏。 | R:- | A:show,hide | S:-
+SetBtnGroup.as[DU9L]: F:设置列表：行布局、滚动、触屏拖拽与 APPLY 提交。 | R:- | A:initScroll,enableScrollDrag,initMainSet,destory | S:scrollRect.y 增大=显示更靠下；有效视口要按 GAME_SIZE.y/scaleY≈545 算，按 600 算末尾 APPLY 会被屏幕裁掉且不可命中。
+SetBtnLine.as[DU3T]: F:设置列表的分隔/标题行。 | R:- | A:show,hide | S:-
+SetCtrlBtnUI.as[DU6S]: F:按键控制设置内页：改键、恢复与淡入淡出。 | R:- | A:getUI,setKey,fadIn,destory | S:-
+TransUI.as[DU5T]: F:场景转场遮罩：淡入、淡出与销毁。 | R:- | A:fadIn,fadOut,destory | S:-
+UIUtils.as[DU3T]: F:UI 文本工具：按模板格式化显示串。 | R:- | A:formatText | S:-
+WinUI.as[AU5T]: F:胜利提示 UI：展示与销毁。 | R:- | A:show | S:-
+
+===/<repository>/BVNscripts/scripts/net/play5d/game/bvn/ui/dialog/===
+AlertUI.as[AU5T]: F:提示对话框：设置文案与销毁。 | R:- | A:setMsg,destory | S:-
+ConfrimUI.as[AU5T]: F:确认对话框：设置文案、确认与取消回调。 | R:- | A:setMsg,destory | S:-
+
+===/<repository>/BVNscripts/scripts/net/play5d/game/bvn/ui/fight/===
+EnergyBar.as[DU6M]: F:能量条：绑定角色并随方向翻转显示能量值。 | R:- | A:setFighter,setDirect,destory | S:-
+FightBar.as[AU8L]: F:管理战斗顶部头像、主副血条、计时、比分、胜场及淡入淡出和位图显示。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/ui/fight/FighterHpBar.as,code:BVNscripts/scripts/net/play5d/game/bvn/ui/fight/FightTimeUI.as | A:setFighter,setLayoutMode,render,fadIn,fadOut,initScore | S:切换布局帧后要重新绑定血条和计时实例。静态快照与动态文字分开，额外血条还受各自显示标记约束。
+FightFaceGroup.as[DU5T]: F:头像组：按方向摆放双方头像并绑定角色。 | R:- | A:setFighter,setDirect | S:-
+FightFaceUI.as[AU5T]: F:根据角色数据取得战斗头像并挂到头像格容器，空角色隐藏格子。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/ctrl/AssetManager.as | A:setData,setDirect | S:副头像实例可以缺省，setDirect 为空实现，不承担镜像。
+FightNameUI.as[AU6M]: F:在四个姓名栏显示双方当前角色和模式对应的队友，锁定字体并按可用宽度缩放。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/ui/fight/FightUI.as | A:setGroups | S:当前角色为空时回退第一人，TAG 后备由调用方另传。每次排版恢复初始宽度和位置，避免连续换人累积缩放。
+FightQiBarMode.as[DU3T]: F:气条显示模式常量。 | R:- | A:- | S:-
+FightScoreUI.as[AU4T]: F:实例化战斗资源的分数文本并按整数更新。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/ui/fight/FightBar.as | A:setScore | S:依赖 txtmc_score 的 txt 字段和父级 ct，资源类缺失时写分数无效。
+FightTimeUI.as[AU6S]: F:绑定战斗计时文本，显示无限时间或按游戏剩余秒数刷新数字。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/ui/fight/FightBar.as | A:rebindUI,timeUI,render | S:无限时间用文本显示 ∞。时间轴切帧可替换父实例，取文本及渲染时都检查挂载关系。
+FightUI.as[AU8L]: F:组装战斗信息栏、气槽、连击与姓名显示，协调回合提示、暂停、胜负动画和换人刷新。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/ui/fight/FightBar.as,code:BVNscripts/scripts/net/play5d/game/bvn/ui/fight/FightNameUI.as,code:BVNscripts/scripts/net/play5d/game/bvn/ui/fight/QiBar.as | A:initlize,refreshTagGroup,showWins,destory | S:TAG 切人时除了更新当前角色，还要把双方后备数据传给姓名栏。开局提示从第五回合起使用决胜帧。
+FighterHpBar.as[AU7M]: F:驱动血量、延迟红条、数值和伤害文字，支持血条实例重绑与镜像校正。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/ui/fight/FightBar.as | A:rebindUI,setFighter,render,destory | S:四条血条统一由代码更新文本。受击与击飞采用不同红条等待时间，镜像时文字须反向缩放。
+HitsUI.as[AU5T]: F:更新连击数字及显示、续击和隐藏动画。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/ui/fight/FightUI.as | A:show,hide,destory | S:根据实际文字宽度对齐，hits1 还要反向补偿容器位置。连续显示走 update 帧。
+QiBar.as[AU7L]: F:按角色气量驱动分段气槽与数字帧，同时管理辅助头像、就绪状态和出入场。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/ui/fight/FightUI.as | A:setFighter,setFaceData,render,destory | S:每百点气对应一段。三段分别限制填充比例，数字使用整数段数加一作为帧号，不要直接传原始气量。
+
+===/<repository>/BVNscripts/scripts/net/play5d/game/bvn/ui/select/===
+BookSearch.as[AU7M]: F:提供选人搜索输入、名字与 ID 匹配、带头像的五行分页结果和定位回调。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/state/SelectFighterStage.as | A:BookSearch,opened,close | S:去空白并忽略大小写，精确项优先。仅桌面启用键盘时响应快捷键，打开后 R 可正常输入。选择结果把子项及父格交回舞台，不确认出战。
+MapSelectUI.as[DU7M]: F:地图选择：列表翻页、选中与触屏事件。 | R:- | A:addMouseEvents,select,prev,destory | S:-
+SelectFighterItem.as[DU8L]: F:选人格子：人物预览、角标、插件子框与点击/长按处理。 | R:- | A:updateBadge,showBadge,showPlugins | S:重写 addEventListener 的判据必须是本类 _listeners[type]==null；用 ui.hasEventListener 会把直挂 ui 的触屏监听当成已注册而吞掉回调。
+SelectIndexUI.as[DU6S]: F:选人顺序 UI：读写双方出场顺序。 | R:- | A:getP1Order,getP2Order,setP1Order,setP2Order | S:-
+SelectIndexUIGroup.as[DU7M]: F:顺序组：排序、人物与招式缩放与顺序读写。 | R:- | A:getOrder,setOrder,setFighterScale,setFZScale | S:-
+SelectUIFactory.as[AU5T]: F:按玩家编号绑定输入通道和选人数据，创建左右书页预览组与选择器。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/state/SelectFighterStage.as | A:createSelecter | S:资源导出类为 bookP1 和 bookP2，预览组禁用自身及子项鼠标事件，避免遮挡格子。
+SelectedFighterGroup.as[DU5T]: F:已选人物组：增删与刷新已选格子。 | R:- | A:addFighter,updateFighter,destory | S:-
+SelectedFighterUI.as[AU5M]: F:管理已选人物的预览头像、中文名、序号和辅助标识，按触控模式绑定事件。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/ui/select/SelectUIFactory.as | A:setFighter,setFighterIndex,setAssister,mouseEnabled,destory | S:书页头像按高 112 等比缩放后在宽 90 的窗口内居中，名称另有专用位置。
+SelecterItemUI.as[DU6S]: F:选择器单项：完成选择、当前选中集合与是否已选判定。 | R:- | A:selectFinish,getCurrentSelectes,setCurrentSelect,isSelected | S:-
+
+===/<repository>/BVNscripts/scripts/net/play5d/game/bvn/utils/===
+AssetBatchLoader.as[IP6S]: F:批量资源加载器：按清单加载并汇总进度与失败。 | R:- | A:load | S:-
+BitmapAssetLoader.as[IP6T]: F:位图加载队列：排队加载并按 key 取回 Bitmap。 | R:- | A:getBitmap,loadQueue | S:-
+BlendModeCompat.as[DP6T]: F:混合模式兼容层：把滤镜/混合模式映射成 GPU 模式可用的方案并判定安全性。 | R:- | A:map,isGpuSafe | S:GPU 模式下外部包 Bitmap 上直接挂滤镜会失效或黑屏，必须走位图代理层这条路径。
+EffectManager.as[DU6S]: F:特效视图工厂：按命中/特效 VO 产出视图与发光对象。 | R:- | A:getEffectVOByHitVO,getEffectView,getShine,destory | S:-
+GameLoger.as[RO4T]: F:日志代理：可替换的日志实现与统一入口。 | R:- | A:setLoger,log | S:-
+KeyBoarder.as[DU5T]: F:键盘监听器：初始化、焦点与开关。 | R:- | A:initlize,focus,listen,unListen | S:-
+MCUtils.as[DU4T]: F:MC 工具：判断帧标签是否存在与设置色相。 | R:- | A:hasFrameLabel,setHUE | S:-
+ResUtils.as[DP6S]: F:资源取用工具：从外部 SWF 取类并生成显示对象或位图。 | R:- | A:initalize,getItemClass,createDisplayObject | S:-
+URL.as[AU4T]: F:外链入口：访问网站与购买外设等跳转。 | R:- | A:go,markURL,website,buyJoystick | S:-
+
+===/<repository>/BVNscripts/scripts/net/play5d/game/bvn/views/effects/===
+BishaFaceEffectView.as[DU5T]: F:必杀立绘特效：设置立绘、淡入与销毁。 | R:- | A:setFace,fadIn,destory | S:-
+BitmapFilterView.as[RP7M]: F:为战斗对象生成带滤镜的位图，跟随目标朝向、坐标和动画帧刷新并释放旧图。 | R:- | A:update,render,getDisplay,isDestoryed | S:仅帧号与帧名都相同且已有边界时才允许复用。空帧绘制返回空值也要先计算边界，避免首次定位访问空对象。
+BlackBackView.as[DU6S]: F:黑场遮罩：淡入淡出与逐帧推进。 | R:- | A:fadIn,fadOut,renderAnimate,destory | S:-
+BuffEffectView.as[DU5T]: F:增减益特效视图：按增益数据刷新表现。 | R:- | A:setBuff | S:-
+EffectView.as[DU7M]: F:特效视图基类：目标与位置、启动播放与销毁。 | R:- | A:setTarget,setPos,start,destory | S:-
+ShadowEffectView.as[DU6S]: F:角色影子：跟随宿主逐帧更新。 | R:- | A:render,destory | S:-
+ShineEffectView.as[DU6S]: F:发光特效：初始化、逐帧渲染与自移除。 | R:- | A:init,render,removeSelf,destory | S:-
+SpecialEffectView.as[DU5T]: F:特殊特效视图：播放一组固定表现的动画特效。 | R:- | A:- | S:-
+SteelHitEffect.as[DU5T]: F:钢体（霸体）命中特效：打中钢体时的反馈表现。 | R:- | A:- | S:-
+
+===/<repository>/BVNscripts/scripts/net/play5d/game/bvn/views/filter/===
+BitmapDataPool.as[DP7S]: F:位图数据池：按尺寸借出与归还 BitmapData，并支持收缩。 | R:- | A:acquire,release,trim | S:-
+FilterNodeProxy.as[DP9L]: F:单个滤镜节点的位图代理：attach 到宿主、把滤镜效果画进离屏位图并逐帧更新。 | R:- | A:attach,detach,dispose | S:宿主被移出渲染列表时必须 detach，否则代理位图会作为独立显示对象残留在舞台上（GlowFilter 尤其明显）。
+FilterPad.as[DP5T]: F:滤镜参数填充工具：按尺寸补边与求和，保证卷积核在边缘不失真。 | R:- | A:of,sumOf | S:-
+FilterProxyManager.as[DP9L]: F:滤镜代理总管：登记渲染根、按签名复用代理节点并在根注销时清理。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/views/filter/FilterNodeProxy.as | A:registerRoot,unregisterRoot,get | S:代理挂在被代理对象之外，只移除宿主不注销根会留下孤儿代理，表现为画面残影或内存只增不减。
+FilterSignature.as[DP7M]: F:滤镜签名：把滤镜参数与源内容算成可比较的签名，供代理复用判定。 | R:- | A:compute,computeAlt,content,contentText | S:签名覆盖滤镜参数与内容；改参数等于换签名，旧代理不会被复用，排查「改了没生效」先看这里。
+
+===/<repository>/BVNscripts/scripts/net/play5d/kyo/display/===
+BitmapText.as[DU6S]: F:位图字体文本控件：按字符表拼出可换行文本并支持对齐与颜色。 | R:- | A:- | S:-
+MCNumber.as[DU4T]: F:位图数字显示：按数值拼出数字精灵。 | R:- | A:createNum | S:-
+
+===/<repository>/BVNscripts/scripts/net/play5d/kyo/display/bitmap/===
+BitmapFont.as[DU5T]: F:位图字体数据：字符表、行高与字符克隆。 | R:- | A:translate,clone | S:-
+BitmapFontLoader.as[DU5T]: F:位图字体加载器：从资源装载字体并登记。 | R:- | A:loadFonts,loadFont,clear | S:-
+BitmapFontText.as[DU4T]: F:位图字体文本：渲染字体串并支持颜色变换。 | R:- | A:colorTransform | S:-
+
+===/<repository>/BVNscripts/scripts/net/play5d/kyo/display/shapes/===
+Box.as[DU2T]: F:矩形绘制精灵。 | R:- | A:- | S:-
+
+===/<repository>/BVNscripts/scripts/net/play5d/kyo/input/===
+KyoKeyCode.as[DU4T]: F:键码表：键码与可读名称互查。 | R:- | A:code2name | S:-
+KyoKeyVO.as[DU3T]: F:键值对象：键码与状态，支持克隆与打印。 | R:- | A:toString,clone | S:-
+
+===/<repository>/BVNscripts/scripts/net/play5d/kyo/loader/===
+BitmapLoader.as[DP4T]: F:位图加载：按 URL 取位图资源。 | R:- | A:load | S:-
+KyoClassLoader.as[DP5T]: F:类加载器：从外部 SWF 取类定义并缓存。 | R:- | A:getClass,load | S:-
+KyoSoundLoader.as[DP5T]: F:声音加载器：装载音效与音乐并按 key 取用、卸载。 | R:- | A:loadSounds,getSound,unload | S:-
+KyoURLoader.as[DP6S]: F:URL 加载器：GET/POST 请求并按扩展名判定文件类型。 | R:- | A:load,post,getFileType | S:-
+
+===/<repository>/BVNscripts/scripts/net/play5d/kyo/sound/===
+KyoBGSounder.as[DP6S]: F:背景音乐播放器：播放/暂停/音量与循环控制。 | R:- | A:- | S:-
+
+===/<repository>/BVNscripts/scripts/net/play5d/kyo/stage/===
+Istage.as[AU3T]: F:舞台状态接口：构建、构建完成与销毁。 | R:- | A:- | S:-
+KyoStageCtrl.as[AU8M]: F:舞台控制：切换状态页、管理图层与转场。 | R:- | A:goStage,addLayer | S:-
+
+===/<repository>/BVNscripts/scripts/net/play5d/kyo/stage/effect/===
+IStageFadEffect.as[AU2T]: F:转场效果接口：淡入与淡出。 | R:- | A:- | S:-
+ZoomEffect.as[DU4T]: F:缩放转场效果：淡入淡出时缩放。 | R:- | A:fadIn,fadOut | S:-
+
+===/<repository>/BVNscripts/scripts/net/play5d/kyo/stage/events/===
+KyoStageEvent.as[AU3T]: F:舞台事件常量：状态切换等。 | R:- | A:- | S:-
+
+===/<repository>/BVNscripts/scripts/net/play5d/kyo/utils/===
+KyoMath.as[KG3T]: F:数学工具：范围钳制、区间判定与小数处理。 | R:- | A:fixRange,inRange,decimal | S:-
+KyoRandom.as[KG4T]: F:随机工具：按列表取一项/取若干项/权重随机。 | R:- | A:getRandomInArray,getRandomSomeInArray,getRandomOne | S:-
+KyoUtils.as[KG6L]: F:通用工具集：数组按字段查找/去重、字符串与显示对象等日常操作。 | R:- | A:array_findOneByPortal,array_removeByPortal,array_findAllByPortal | S:-
+UUID.as[KG4T]: F:UUID 生成器。 | R:- | A:create | S:-
+WebUtils.as[IG6S]: F:网页交互工具：打开链接、注册 JS 回调与锁定链接判定。 | R:- | A:getURL,addJSCallBack,checkLockedURL | S:-
+setFrameOut.as[DU3T]: F:帧尾回调辅助函数：在 MC 播到指定帧后执行一次回调。 | R:- | A:- | S:-
+
+===/<repository>/doc/37-extended/===
+00-README.md[SG6S]: F:3.7 扩展版拆解文档集的总纲：目标/约束/优先级、事实基线、分册导航、发布包核对入口与维护约定。 | R:code:doc/README.md,code:doc/37-extended/01-diff-inventory.md,code:doc/37-extended/07-release-audit-2026-12-13.md | A:- | S:源码基线仍是 scripts/ 的 104 反编译树；Shonen-Clash-main.zip 只是更早的 3.7 基础子集，不是 1.0.6 源码，不能替代基线或整批覆盖。
+01-diff-inventory.md[SG6L]: F:双向差异清单：3.7 独有 227 类逐类登记、主项目独有 39 类「别覆盖清单」、同名陷阱与五个挂载点。 | R:code:doc/37-extended/00-README.md,code:doc/37-extended/07-release-audit-2026-12-13.md | A:- | S:移植前必查 §4.2，同路径同名文件不能整文件覆盖；227/39 是 104 基线，105 新增 5 个业务类并改 14 文件，换快照要按 07 重跑。
+02-camera.md[SU5L]: F:相机专题：3.7 单类 GameCamera 与主项目三件套的逐方法对照，含跟随/缩放/钳制/震屏公式与移植代价。 | R:code:doc/37-extended/00-README.md | A:- | S:整文件覆盖 3.7 的 GameCamera 会废掉主项目三个类并破坏 TAG 双人聚焦，只能按 §6.4 的最小顺序改。
+03-json-map.md[SB5L]: F:JSON 关卡专题：MUGEN def → stage.json 的字段全集、三层渲染器、视差/平铺/混合模式与控制器子集。 | R:code:doc/37-extended/00-README.md | A:- | S:层的 type 只有 3 个值但只有一个影响分支；时间基准不是帧数，坐标与视差必须按 §4.6 的算式写。
+04-selfdrawn-ui.md[SU5L]: F:自绘 UI 专题：分层、五套坐标系、四个案例类（MenuBtnGroup/MapSelectUI/FightUI/MosouBanner）与可复用契约。 | R:code:doc/37-extended/00-README.md | A:- | S:145/152 类纯代码绘制，另 7 个按名取 SWF 子元件；主项目是 SWF+AS 链接形态，§6.3 的五处搬不动。
+05-gamepad-continue.md[SU5L]: F:手柄与局内重开专题：四实现路由、改键 UI 与存档同步、四个「Continue」与两条重置链。 | R:code:doc/37-extended/00-README.md | A:- | S:四个「Continue」不是同一件事；主项目是原地重置式，照搬 3.7 的重建式会把整局重入口。
+06-updater.md[SV5L]: F:自动更新专题：GitHub Release 查版本、URLStream 分块下载、写 .ver 与下次启动 loadBytes 顶替自身。 | R:code:doc/37-extended/00-README.md,code:doc/37-extended/07-release-audit-2026-12-13.md | A:七个类职责,两条入口链,检查状态机,下载时序,移植判定 | S:版本比较是抽出 tag 数字拼成整数，不是语义化版本；旧快照 VERSION_CODE=104，1.0.6 资产是 105，tag 1.0.6 数字化为 106 会重复提示，见 07。下载无断点续传且起手删旧文件。
+07-release-audit-2026-12-13.md[SG6S]: F:3.7 参考快照与官方发布包核对：新 SWF 1.0.6/105 的身份、zip main 80eb8da 的缺口、104→105 的类级增量与使用边界。 | R:code:doc/37-extended/00-README.md,code:doc/37-extended/01-diff-inventory.md,code:doc/37-extended/06-updater.md | A:发布包身份,类级差异,zip 缺口,使用边界 | S:zip 不是 1.0.6 源码：main 停在 2026-10-08，308 类中 112 个与 104/105 基线不同；不要用 zip 覆盖 scripts/。
+glossary.md[SG3S]: F:3.7 拆解文档集的术语表，按册分段统一黑话与易混词。 | R:code:doc/37-extended/00-README.md | A:- | S:专门记「四个 Continue 不是一件事」这类易混点；术语的正式定义以各册正文为准。
+zh-cn-ui-strings.tsv[SL4M]: F:按序号、区域、来源、原文、中文和显示场景整理菜单及控制图示的文案对照。 | R:- | A:- | S:相似键在手柄图中可能表示摇杆或十字键，须结合来源和场景区分。
+
+===/<repository>/doc/38-rule-stage/===
+plan.md[SW4S]: F:PC 工程新增独立规则页的实施计划：改动清单、验证步骤、已知坑与执行记录。 | R:code:doc/38-rule-stage/rule-stage.md | A:- | S:§5 的执行记录已全部回退，PC 侧现状没有这个页面；真正的改造目标后来改成了主项目手机版（§6）。
+rule-stage.md[SB5S]: F:3.8 独立规则页实现详解：入口调用链、界面三层、数据层、14 项规则与 3.3↔3.8 逐项对照。 | R:code:doc/38-rule-stage/plan.md | A:- | S:规则项走 ConfigVO 字段 + optoinKey 绑定（错拼是既有事实）；UI 复用 setting.fla，新元件链接名 rule_ui、角色实例名 yuna。
+
+===/<repository>/doc/===
+AI-SYSTEM-DOC.md[SA4L]: F:PC 分支 AI 系统全量说明：等级概率表、AImain 集成、FighterAILogic 变更对照与完整数据流。 | R:code:doc/crazy-ai/crazy-ai.md | A:架构总览,等级概率系统,AImain 集成,PC 版变更对照,数据流 | S:历史文档：文内基准路径 BVNscripts/PC/ 已不存在；AI_level 第 7 列（CRAZY）的现行事实见 doc/crazy-ai/crazy-ai.md。
+README.md[SG6S]: F:doc/ 的唯一目录：目录树、按主题快速定位表、3.7 发布包核对入口与文档维护约定。 | R:code:CLAUDE.md,code:doc/agent-rules.md,code:doc/37-extended/07-release-audit-2026-12-13.md | A:- | S:新增或移动文档要同步本文件与 CLAUDE.md 的文档地图；37-extended 现为 7 册，07 记录 1.0.6/105 与 zip 80eb8da 的差异。
+_api_doc.txt[SB6T]: F:人物 FLA 帧脚本 API 手册：$fighter_ctrler 的属性表与 defineAction/defineBishaFace/targetInRange 等方法契约。 | R:- | A:- | S:单行纯文本且混有 &quot; 实体（原始文档导出痕迹），不是 AS 类签名表，查类签名要读源码。
+agent-rules.md[SG6T]: F:AGENTS.md 的细则层：自维护规则全文、变更台账、分支策略、复杂改动四条硬约束与路径基线。 | R:code:AGENTS.md,code:doc/README.md | A:- | S:不进每会话注入；新规则默认写这里，只有「跨批次有效且违反即出事」才升级进 AGENTS.md（目标 70 行、上限 90 行）。
+ane-dev-guide.md[SE5M]: F:ANE 开发指南：extension.xml 契约、Java 与 SWC 两层、打包命令、集成方式、调试与移动端存储路径。 | R:code:doc/ane/proposal.md | A:- | S:通用流程仍可用，但本项目 ANE 已于 2026-10-09 按设计停用（Error #2113），别照本指南重启这条路线。
+architecture.md[SG6M]: F:工程结构与目录清单：技术栈、分层架构图、配置与外置与读取三条数据流、目录分类与路径依赖图、ANE 子系统现状、关键路径常量。 | R:code:CLAUDE.md | A:项目概述,技术栈,分层架构,数据流,目录结构,关键路径常量 | S:本文是结构参考不是事实源：包 id 与路径以代码和 CLAUDE.md 为准（application.xml 写 com.bvn.yy798，ADT 前缀成 air.）；ANE 三开关均已不具备启用条件，EXTERNAL_ENABLED 才是外置资源总开关。
+decisions-agents-md-slim.md[SG4T]: F:AGENTS.md 精简决策记录：为何砍到 70 行目标、三段骨架（目标/约束/优先级）的来源与被删内容的去向。 | R:code:AGENTS.md,code:doc/agent-rules.md | A:- | S:被删条目是下沉到细则层，不是不重要。
+decisions-ai-link-chain.md[SA5S]: F:记录 HELL 与 CRAZY 可用纽带随机连招的选择条件、气量判断和阶段交付范围。 | R:code:doc/crazy-ai/crazy-ai.md | A:- | S:必杀动作须在进入候选池前检查气量，防止抽中后扣气失败而浪费选择。
+decisions-screenpad-control-persistence.md[SU5T]: F:比较触屏控制方在重开、换人和队伍轮替时的保持策略，列出输入路由回归矩阵。 | R:code:doc/decisions-screenpad-control-visibility.md | A:- | S:固定手柄目标的按钮表现、新局重置和存档策略仍列为待定。
+decisions-screenpad-control-visibility.md[SU5T]: F:说明切换控制方后，必杀、特殊和变身按钮自动显隐的角色选择依据。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/mob/screenpad/ScreenPadGame.as | A:- | S:按实际读取 P1 通道的角色计算气量和变身资格，不能固定读取一队当前人。
+decisions-select-video.md[SU4T]: F:选人与加载界面视频的 D1~D5 决策：25s 上限、进选人释放 StageVideo 槽、循环与翻页兼容兜底。 | R:code:doc/README.md | A:- | S:黑底、不循环、第二次没画面都指向 StageVideo 槽未释放。
+decisions-人物包整合.md[SB4S]: F:人物包按作者分组重写 fighter.xml 与 select.xml 的结论与待定问题。 | R:code:doc/README.md | A:结论,分组方案,待定问题 | S:只重写配置不动 select 排版；遗留问题在文内「待定」。
+gpu-filter-proxy.md[SP6L]: F:记录移动端 GPU 模式对外部人物滤镜的位图代理、烘焙边界、兼容处理和回归判据。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/GameConfig.as | A:- | S:绘制带滤镜节点时一次 draw 已包含滤镜，再应用会重复。钢身和金身链路已与代理总开关分离。
+hud-v4-integration.md[SU6S]: F:规定战斗 HUD 第四版的舞台几何、配色、元件与运行代码绑定及多人模式适配。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/ui/fight/FightBar.as,code:BVNscripts/scripts/net/play5d/game/bvn/ui/fight/FighterHpBar.as | A:- | S:右侧镜像用矩阵 a 判断，直接写负缩放可能抵消镜像。切换补间帧后需延迟重烘以清掉旧血条。
+menu-layout-decisions.md[SU5S]: F:记录主菜单分列、锚点与 TEAM 三级分组的取舍，以及真实位图字宽和高度验证。 | R:- | A:- | S:八项直接拆两列超出可用宽度，最终按 VS、DUO、TAG 分组，避免缩小行高裁掉中文副标题。
+mobile-keyboard-todo.md[SU4T]: F:记录手机文字输入后游戏按键唤醒输入法的反馈、对照复现步骤与验收要求。 | R:- | A:- | S:触发条件及原因尚未确认，验收还要检查返回文本框能否正常输入。
+release-branding.md[SV5T]: F:汇总版本常量、角标、性能面板、外链标识、安装包版本及制作组署名的发布核对点。 | R:code:tools/Test/application.xml,code:BVNscripts/scripts/launch.as | A:- | S:显示版本带 V，安装包 versionNumber 用纯数字分段，外链标识要求 ASCII。
+runtime-pitfalls.md[SR7L]: F:汇总编译打包、启动资源、移动触控、选人、调试和受击问题的机理、定位步骤与变更记录。 | R:code:CLAUDE.md,code:build.bat | A:- | S:反编译工程依赖宽松类型检查与 AIR 外部库。最小包要同步收缩配置，不能只裁资源文件。
+select-book.example.xml[FC4T]: F:展示主角色跨屏、左右页分别平铺和按行排列、空位及独立辅助页的配置写法。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/data/SelectStageConfigVO.as | A:char_list,assist_list | S:示例 ID 需替换为资源包里的实际 ID。空 item 在手排行中占格。
+select-regression-matrix.md[SQ5M]: F:选人界面回归测试矩阵（批次 6.5）：改选人相关类时要跑的行级用例。 | R:code:doc/runtime-pitfalls.md | A:用例矩阵,刷新规则 | S:改 SelectFighterItem、SelectFighterStage、SelectStageConfigVO 或 MenuBtn 时要同步刷矩阵里的行号。
+未入包角色清单.md[SP4L]: F:精简包缺口清单：2026-11-01 基准下 352 个、5612 MB 未入包角色的作者与体积。 | R:code:doc/README.md | A:- | S:数字是 2026-11-01 基准，之后加减包要重算，别拿它当实时缺口。
+
+===/<repository>/doc/adr/===
+ADR-001-单页窗口与翻页交互.md[SU5T]: F:决策记录：选人排版工具改 800×600 单页视口 + 可配置 PAGE_HEIGHT 翻页，含越界判据与被否决方案。 | R:- | A:- | S:拖动要把屏幕坐标按 scale 反算回 xml 值；undo 快照必须含 currentPage 与 PAGE_HEIGHT，否则跨页撤销会错位。
+README.md[SG4T]: F:ADR 规范：四位序号命名、最小模板与「何时才该写 ADR」的三条判据。 | R:code:doc/adr/ADR-001-单页窗口与翻页交互.md | A:- | S:按 mattpocock domain-modeling 的 ADR-FORMAT 维护；三条件不全部成立时不该写 ADR。
+
+===/<repository>/doc/ane/===
+detailed-design.md[SE4M]: F:ANE 详细设计：模块职责、ANEFileReader 与 GameLoader 的公共接口契约、错误降级表与测试计划。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/mob/utils/ANEFileReader.as | A:ANEFileReader 公共 API,GameLoader 公共 API,错误处理,测试计划 | S:createExtensionContext 恒抛 #2113，实际始终走 AIR File 降级；ANE_ENABLED=false 不等于关掉外置资源子系统。
+high-level-design.md[SE4S]: F:ANE 高层设计：架构概览、模块边界、数据流、外部依赖与考虑过的备选方案。 | R:code:doc/ane/detailed-design.md | A:- | S:整套设计的前提是「ANE 能被加载」，该前提已被运行时 Error #2113 推翻，只能作为历史设计参考。
+proposal.md[SE4T]: F:ANE 原生文件读取子系统的立项说明：目标、非目标、12 条功能需求与验收标准。 | R:code:doc/ane/detailed-design.md | A:- | S:文中包名与外置路径是设计期旧值（写的是 Android/data 与旧包名），现状以 CLAUDE.md 的「外部资源契约」为准。
+
+===/<repository>/doc/ane/tasks/===
+progress.md[SE3T]: F:ANE 子系统的任务台账：T1~T23 完成情况、已运行命令、决策记录与阻塞项。 | R:code:doc/ane/proposal.md | A:当前状态,任务,已运行命令,决策记录,阻塞项,下一步 | S:停在 2026-06 的待办；ANE 已于 2026-10-09 按 #2113 停用。
+
+===/<repository>/doc/archive/===
+AI-SYSTEM-DOC.root-stale-2026-09-01.md[SA3L]: F:根目录旧版 AI 系统文档的归档副本，内容与 doc/ 内的同名文档同源。 | R:code:doc/AI-SYSTEM-DOC.md | A:- | S:已被 doc/ 内的 10-09 版取代，只作历史比对。
+CONTEXT.md[SG3T]: F:项目领域术语表：Fighter/FighterMcCtrler/FighterMain/doHurt 等词条的唯一定义与「避免说法」。 | R:code:doc/adr/README.md | A:- | S:重跑该技能会在仓库根重新生成同名文件；它只放定义不放实现。
+_api_doc.root-duplicate.txt[SB1T]: F:doc/_api_doc.txt 的字节级重复副本，人物帧脚本 API 手册的归档拷贝。 | R:code:doc/_api_doc.txt | A:- | S:两者 sha256 完全相同，改一处等于两处不同步。
+cleanup-2026-11-17.md[SO4T]: F:2026-11-17 工作区清理记录：永久删了什么（可再生/零引用）、进回收站什么、什么明确不删及理由。 | R:code:_msg.txt | A:结果,永久删除,进回收站,明确不删,连带改动,回退方式 | S:「明确不删」那 8 项是断链风险清单，清理前先对这张表。
+grill-me-SKILL.md[SG1T]: F:第三方技能 Grill Me（苏格拉底式追问）的定义文件，原样归档。 | R:- | A:- | S:第三方技能，不是本项目指令；与 AGENTS.md 冲突时以后者为准。
+push-guide-2026-10-11.md[SV2S]: F:原根目录的 GitHub 推送操作手册，记录 2026-10-11 当时沙箱不能写 git 的替代做法。 | R:code:doc/agent-rules.md | A:- | S:已过时：它假定的沙箱限制不再成立，提交与分支规程以 doc/agent-rules.md 为准。
+
+===/<repository>/doc/archive/_report/===
+2026-10-08_资源迁移与精简包.md[SG3S]: F:银鱼改到 BVNY/Test 的资源迁移与 3.9GB 精简包记录：3.892GB / 1620 文件口径的来源。 | R:code:doc/archive/_report/README.md | A:- | S:体积与文件数口径只对 2026-10-08 那次快照成立，别拿它当现行基准。
+2026-10-09_ANE-诊断报告.md[SE5L]: F:ANE #2113 诊断报告：8 类变量的逐项实测排除过程与结论，含从 APK 取 AIR 运行时库的排查手法。 | R:code:CLAUDE.md,code:doc/ane/tasks/progress.md | A:结论速览,逐项实测,排除清单,上游对照 | S:结论是「AIR 运行时缺陷、与本项目代码无关」；重启 ANE 路线前必须先读完，否则会重走已排除的 8 类变量（SWF 版本、命名空间、支持 profile、第三方 ANE 对照组等）。
+2026-10-09_分支B验收报告.md[SE5S]: F:分支 B 验收报告：外置根目录改到 Android/media、首启自建目录、#2113 日志归零与外置配置优先级的真机证据。 | R:code:CLAUDE.md,code:doc/ane/tasks/progress.md | A:结论速览,代码改动,真机证据 | S:这份报告就是「为何用 Android/media 而不是 Android/data」的原始证据；外置开关拆成 EXTERNAL_ENABLED 与 ANE_ENABLED 也出自本轮。
+2026-10-23_GPU滤镜探针结论.md[SG6T]: F:GPU 滤镜真机探针结论：F1~F6 的 GPU 与 CPU 正对照结果，以及对实现的四条硬性影响。 | R:code:doc/gpu-filter-proxy.md,code:doc/archive/_report/filter_probe_gpu.json | A:结论表,四条硬性影响,与 Adobe 文档差异,复现方法,已知坑 | S:draw() 已把滤镜算进去，再逐滤镜 applyFilter 会把每个滤镜叠加两次；pad 要按 ceil(blur×0.8)+6 且四边对称取大值，不能按 1.5×blur 算。
+AB-evidence.txt[SG3T]: F:2026-11-12 滤镜开关 A/B 的原始日志摘录：FPROXY 启停与「时停」事件的时序对照。 | R:code:doc/archive/_report/key-log-lines.txt | A:- | S:只是日志切片，不含判定结论；结论见 doc/gpu-filter-proxy.md 附录。
+README.md[SG4T]: F:归档报告索引：每份报告的主题与被谁引用，以及历史路径 tools/Test/_report 的来历。 | R:code:doc/archive/cleanup-2026-11-17.md | A:- | S:正文里的 tools/Test/_report/… 是当时路径；现行位置就是本目录。
+filter_probe_cpu.json[SG3M]: F:GPU 滤镜探针的 CPU 正对照原始测量数据，逐格统计颜色像素数。 | R:code:doc/archive/_report/filter_probe_gpu.json | A:- | S:CPU 组是正对照：它看不到滤镜时，GPU 组的「看不见」就不成立。
+filter_probe_gpu.json[SG3M]: F:GPU 滤镜探针的 GPU 组原始测量数据，与 cpu 版逐项对照。 | R:code:doc/archive/_report/filter_probe_cpu.json | A:- | S:先确认 valid_red_blocks=true 且 CPU 组 F1 成立，否则不可信。
+key-log-lines.txt[SG3T]: F:2026-11-12 滤镜、选人与菜单排查时的关键日志行摘录。 | R:code:doc/archive/_report/AB-evidence.txt | A:- | S:是摘录不是全量日志；复现要回真机重跑。
+
+===/<repository>/doc/crazy-ai/===
+crazy-ai.md[SA5M]: F:记录手机端 CRAZY 难度移植，比较概率门槛、原有决策逻辑和兼容方式。 | R:code:doc/decisions-ai-link-chain.md | A:- | S:旧六档表没有第七项时用第六项回退，不能把缺省值视作零概率。
+
+===/<repository>/doc/external-fighter-37/===
+detailed-design.md[SE4T]: F:外部人物的接口契约：路径规范化、四类加载器共用解析器、VO 字段清单与错误处理约定。 | R:code:doc/external-fighter-37/high-level-design.md | A:路径契约,加载器契约,人物契约,错误处理,实施顺序 | S:缓存键必须用规范化 URL，否则同一资源会有外部与内置两份缓存。
+external-ane-user-guide.md[SE3T]: F:给作者看的外置资源使用说明：Android/media 目录结构、必备 config 关系、ADB 推送与日志检查。 | R:code:CLAUDE.md | A:- | S:根目录是 Android/media/<包名>/；ANE 已停用，外置走 AIR File。
+high-level-design.md[SE4T]: F:外部人物兼容层的高层设计：ExternalAssetResolver 的四层回退、五条核心决策与风险清单。 | R:code:doc/external-fighter-37/detailed-design.md | A:架构,核心决策,数据流与时序,风险 | S:禁止在 UI 或 GameLoader 里重复拼路径，路径决策只能集中在解析层。
+proposal.md[SE4T]: F:3.7 外部人物读取迁移提案：目标、边界、基线选型、成功标准与待验证问题。 | R:code:doc/external-fighter-37/high-level-design.md | A:目标,边界,基线与选型,成功标准,待验证问题 | S:排除 launchWUFAN 热更新与 Continue/Gamepad，别混进来。
+source-comparison.md[SE4T]: F:3.7 与主项目的能力对照表，含主项目真实调用链（loadConfig→initByXML→scanExternalAssets→mergeByXML）。 | R:code:doc/external-fighter-37/detailed-design.md | A:能力对照表,调用链,结论 | S:只把路径决策集中到加载层，不抄热更新也不替换 GameLoader。
+
+===/<repository>/doc/external-fighter-37/tasks/===
+android-validation.md[SE3T]: F:任务卡：Android 集成验证——三开关核对、外部目录准备、打包安装与五组场景的完成定义。 | R:code:doc/external-fighter-37/tasks/progress.md | A:- | S:五组场景是内置、外部、回退、损坏、ANE 禁用，缺一组不算完成。
+asset-resolution.md[SE3T]: F:任务卡：统一资源解析——路径规范化、外部与内置探测、四类加载器接入与缓存键统一。 | R:code:doc/external-fighter-37/tasks/fighter-registration.md | A:- | S:完成定义里含「无重复路径逻辑」，加新加载口前先复用解析层。
+fighter-registration.md[SE3T]: F:任务卡：外部人物注册与加载——扫描占位 VO、XML 合并与 SWF 加载的时序。 | R:code:doc/external-fighter-37/tasks/metadata-and-assets.md | A:- | S:固定内置优先；重复 ID 只记跳过日志，不许静默覆盖内置人物。
+metadata-and-assets.md[SE3T]: F:任务卡：元数据与附属资源——头像四字段与 bgmRate 要和 SWF、XML 同规则。 | R:code:doc/external-fighter-37/tasks/progress.md | A:- | S:缺头像或缺 BGM 必须有确定回退，不能因此让角色整个不可用。
+progress.md[SE4T]: F:外部人物迁移的执行台账：已完成项、已运行检查、阻塞项与真机待验清单。 | R:code:doc/external-fighter-37/proposal.md | A:- | S:已核实 ANE 返回的是外部目录父级，不是 .../files/BVN/assets/。
+
+===/<repository>/doc/jingji/===
+detailed-design.md[SB5S]: F:竞技规则移植的详细设计：6 个 ConfigVO 字段、菜单重组、各行为消费点与验收断言。 | R:code:doc/jingji/proposal.md | A:配置层,菜单层,行为消费点,验收 | S:设置项在进入下一场对局初始化时生效，不做对局中实时热切换；optoinKey 的错拼是既有绑定键，别「顺手修正」。
+high-level-design.md[SB4T]: F:竞技规则移植的高层设计：菜单两级模式组与 6 项规则的落点划分。 | R:code:doc/jingji/detailed-design.md | A:- | S:顶层不含 MISC/LAN，固定 TEAM/SINGLE 两级模式组。
+prompt.md[SB3T]: F:竞技项的实现控制 prompt：给执行者的口径、边界与逐步交付要求。 | R:code:doc/jingji/proposal.md | A:- | S:是执行口径不是需求源，冲突以 proposal 与 detailed-design 为准。
+proposal.md[SB5T]: F:竞技规则移植立项：6 项规则（initialQi 等）与菜单重组的目标、非目标、验收与默认值。 | R:code:doc/jingji/detailed-design.md | A:目标,非目标,功能需求,约束与假设,验收检查 | S:6 项新默认值会改当前手感（气 0→100、刚身冻结默认关等），已与用户确认接受，别当 bug 回退。
+
+===/<repository>/doc/jingji/tasks/===
+progress.md[SW3T]: F:竞技项执行台账（自称唯一真相源）：任务状态、跑过的命令与偏差记录。 | R:code:doc/jingji/proposal.md | A:- | S:冲突时以它为准，但它只记到本轮最后更新，代码事实回源码核。
+t1-config.md[SB3T]: F:任务卡 t1：配置层 ConfigVO 增 6 字段、toSaveObj 落盘与老存档缺字段的自动补齐。 | R:code:doc/jingji/tasks/progress.md | A:- | S:老存档缺新键时要保类声明默认值，不能读成 0 或 false。
+t2-menu.md[SB3T]: F:任务卡 t2：GameInterfaceManager 菜单按两级模式组重组，保留中文标签、不加 LAN。 | R:code:doc/jingji/tasks/progress.md | A:- | S:改动点是 getGameMenu() 与 getSettingMenu()，别动旧 PC 静态表。
+t3-behaviors-simple.md[SB3T]: F:任务卡 t3：气量、刚身、镜头与灵替键四项简单行为的消费点对齐。 | R:code:doc/jingji/tasks/progress.md | A:- | S:灵替键默认要求方向组合，改错会让人以为灵替失效。
+t4-wankai.md[SB3T]: F:任务卡 t4：允许变身（allowWankai）守卫，默认 true。 | R:code:doc/jingji/tasks/progress.md | A:- | S:守卫要盖住所有进入卍解的入口，只堵主路径仍能绕过。
+t5-repeat.md[SB3T]: F:任务卡 t5：防重复连子系统，落在 FighterMcCtrler。 | R:code:doc/jingji/tasks/progress.md | A:- | S:默认关闭会改手感，回归要同时验连招不断链。
+t6-repeat-infra.md[SB3T]: F:任务卡 t6：防重复连依赖的基础设施（招式状态记录与清理时机）。 | R:code:doc/jingji/tasks/progress.md | A:- | S:记录必须随动作结束清理，否则下一招会被误判成重复。
+t7-final.md[SB2T]: F:任务卡 t7：索引更新与终验，含 CLAUDE.md 与 doc 索引同步。 | R:code:doc/jingji/tasks/progress.md | A:- | S:终验要求 build.bat 零错误，并 rg 确认 6 个 optoinKey 两处都在。
+
+===/<repository>/doc/kai-chang/===
+proposal.md[SB5M]: F:第一局开场缺失修复的立项提案（全模式第一局不播开场）与方案取舍。 | R:code:doc/README.md | A:问题,方案,取舍,验收 | S:只影响「第一局」，全场次都改会破坏既有演出节奏；执行记录在 kai-chang/tasks/progress.md。
+
+===/<repository>/doc/kai-chang/tasks/===
+progress.md[SW3T]: F:开场修复的任务台账（自称唯一真相源）：任务状态、已跑命令与待验项。 | R:code:doc/kai-chang/proposal.md | A:- | S:冲突时以它为准；但它只记到本轮，代码事实回源码核。
+
+===/<repository>/doc/plans/===
+2026-09-07-选人界面工具-单页窗口与翻页.md[SU4M]: F:选人排版工具的「单页窗口 + 翻页」实施计划：800×600 视口、PAGE_HEIGHT 可配置与验证步骤。 | R:code:doc/adr/ADR-001-单页窗口与翻页交互.md | A:- | S:是计划不是现状；最终决策见 ADR-001 与工具自带 README。
+2026-11-08-选人界面工具-触摸版.md[SU4S]: F:选人排版工具「触摸版」计划：用手势替代鼠标交互，单文件可直接在手机上打开。 | R:code:doc/plans/2026-09-07-选人界面工具-单页窗口与翻页.md | A:- | S:目标是手机触摸语义（手势拖拽/双指），不是把鼠标界面缩小。
+2026-11-12-MuMu幽灵步与滤镜实验开关.md[SP4T]: F:MuMu 模拟器「幽灵步」黑幕与手机滤镜实验开关的排查与开闭方案。 | R:code:doc/gpu-filter-proxy.md | A:- | S:实验开关只用于定位，别留在正式包里；幽灵步是模拟器渲染差异，不是游戏逻辑 bug。
+game-faithful-vertical-pagination_plan.md[SU3T]: F:选人排版工具的垂直分页对齐游戏内模型的实施计划。 | R:code:doc/plans/2026-09-07-选人界面工具-单页窗口与翻页.md | A:- | S:页高与每行位置须由 select.xml 的 layout 推导，代码里不写死。
+refimg-layering-fix-plan.md[SU3S]: F:选人排版工具参考图图层的修正计划（定稿）。 | R:code:doc/plans/game-faithful-vertical-pagination_plan.md | A:- | S:参考图只用于对位，不能参与命中判定。
+select-xml-paging-fix-plan.md[SU3T]: F:select.xml 分页清洗与默认内嵌的修复计划。 | R:code:tools/Test/assets/config/select.xml | A:- | S:清洗会改 layout 与 row/item 的 offset，改完必须重跑选人回归矩阵。
+
+===/<repository>/doc/tag-mode/===
+decisions-2026-10-30.md[SB5T]: F:换人模式反修决策 D1~D5：封输入、残影清理与先发顺序。 | R:code:doc/tag-mode/plan.md | A:- | S:换出残留必须先清干净再入场，否则残影会带旧 hit 判定。
+plan.md[SB5S]: F:TAG 模式实施计划：9 个任务、换人时序、共享池算法、空中时停与验收清单。 | R:code:doc/tag-mode/proposal.md | A:任务拆分,换人时序,共享池,验收 | S:空中换人走鬼步同款时停并扣 60 气；换出无敌 2 秒——时序写错会让共享池对不上。
+progress.md[SW4S]: F:TAG 模式执行台账：改过的文件、跑过的命令、偏差与待验项。 | R:code:doc/tag-mode/plan.md | A:- | S:只记本轮进度；HP/气/能量/换人槽四人共享这类结论以 proposal 为准。
+proposal.md[SB6T]: F:换人模式立项：模式 16/17、每方 2 人只出场 1 人、辅助键换人、共享血池与 D1~D13 决策。 | R:code:CLAUDE.md | A:目标,成功标准,已定决策,已核实代码事实 | S:换人不播开场动画；共享池是四人共用一份，不要按角色各存一份——这是整套设计的地基。
+
+===/<repository>/docs/===
+01-安装与发布说明.md[SV5T]: F:介绍安装、首次启动时创建的资源目录、两种发行形式、中文文件传输与升级。 | R:code:docs/02-外置资源目录与配置.md | A:- | S:新旧包可共存，设置与存档各自独立。外置资源需按新包名迁移。
+02-外置资源目录与配置.md[SC5T]: F:说明人物、辅助、地图、预载和选人配置之间的对应关系及内外资源读取规则。 | R:code:docs/04-常见问题.md,code:doc/select-book.example.xml | A:- | S:外置角色需同时具备定义、可读文件和名单引用。文中旧式字段说明应对照双页示例，当前 item 正文承载 ID。
+03-人物子框写法与触发.md[SU4T]: F:人物子框写法与触发：角色级 plugins= 属性、格子级 <plugin id> 子节点、长按展开与上限八个。 | R:code:docs/02-外置资源目录与配置.md | A:- | S:子框两条写法互斥；item 里除 plugin 子节点外不能有别的文字，否则整格找不到角色。
+04-常见问题.md[SR4T]: F:按人物或地图缺失、启动失败和资源未刷新等症状列出排查步骤与日志标记。 | R:code:docs/02-外置资源目录与配置.md | A:- | S:修改外置资源后需要退出应用重新启动，仅返回主菜单不会重新扫描。
+05-发行说明-2026-11-18.md[SU3T]: F:2026-11-18 这轮的发行说明：新增与修复条目及升级注意。 | R:code:docs/01-安装与发布说明.md | A:- | S:按轮次记，不代表当前版本；现行行为以代码与 CLAUDE.md 为准。
+06-发行说明-2.0.5.md[SV5T]: F:说明发行包身份变化、旧资源迁移方式、手柄设置及已知限制。 | R:code:docs/01-安装与发布说明.md,code:doc/gamepad/gamepad.md | A:- | S:旧包目录不会自动沿用。手柄改键页的 APPLY 只更新内存，返回设置列表再应用才能持久化。
+README.md[SG4T]: F:将使用者引导到安装、配置、人物子框、故障排查和不同版本的发行说明。 | R:code:docs/01-安装与发布说明.md,code:docs/06-发行说明-2.0.5.md | A:- | S:开发资料另有 doc 目录，旧发行说明对应不同包名。
+
+===/<repository>/extensions/BVNFileReader/===
+.gitignore[FV3T]: F:ANE 工程忽略规则：build 中间产物与产出的 .ane 不入库。 | R:code:extensions/BVNFileReader/build_ane.bat | A:- | S:忽略的是产物；源码与 extension.xml 必须提交。
+build_ane.bat[OV4S]: F:ANE 五步构建流水线：javac → jar → SWC → ADT 打包 ANE → 复制到 tools/Test。 | R:code:extensions/BVNFileReader/extension.xml | A:java 编译,jar,swc,ane 打包,复制 | S:锁定 JDK 8（class v52 才被 d8 接受）；平台固定 Android-ARM64，换平台要同时改 extension.xml。
+extension.xml[FE4T]: F:ANE 平台声明：扩展 ID、版本与 Android-ARM64 平台条目。 | R:code:extensions/BVNFileReader/build_ane.bat | A:- | S:extensionID 必须与 application.xml 的 <extensions> 一致；现在后者被注释。
+
+===/<repository>/extensions/BVNFileReader/Android/===
+AndroidManifest.xml[FI3T]: F:ANE 自带的 Android 清单模板：声明组件与权限供 ADT 合并。 | R:code:extensions/BVNFileReader/extension.xml | A:- | S:这份只在 ANE 被真正加载时生效，application.xml 里的扩展声明已注释。
+
+===/<repository>/extensions/BVNFileReader/Android/src/com/bvn/filereader/===
+BVNDataFilesProvider.java[IE3L]: F:ANE 的 DocumentsProvider 实现（SAF 目录入口），配合唤醒 Activity 把资源目录暴露给系统文件管理器。 | R:code:extensions/BVNFileReader/Android/src/com/bvn/filereader/BVNDataFilesWakeUpActivity.java | A:- | S:未启用：application.xml 里已把 provider 与 activity 注释掉。
+BVNDataFilesWakeUpActivity.java[IE3T]: F:与 DocumentsProvider 配套的透明唤醒 Activity，用于让系统打开 SAF 目录。 | R:code:extensions/BVNFileReader/Android/src/com/bvn/filereader/BVNDataFilesProvider.java | A:- | S:同样被注释停用；没有 provider 时单独存在无意义。
+BVNFileReaderExtension.java[IE4T]: F:FREExtension 入口：createContext 返回扩展上下文，initialize 与 dispose 为空实现。 | R:code:extensions/BVNFileReader/Android/src/com/bvn/filereader/BVNFileReaderExtensionContext.java | A:- | S:失败点在 AIR 的 SecurityDomain 检查（#2113），比本类更早，改它救不回来。
+BVNFileReaderExtensionContext.java[IE5M]: F:扩展上下文：内联实现 readBytes/listDir/exists 三个 FREFunctions 与上下文生命周期。 | R:code:extensions/BVNFileReader/as3/com/bvn/filereader/BVNFileReaderLib.as | A:createContext,readBytes,listDir,exists | S:三个函数是 AS 侧 readBytes/listDir/exists 的唯一原生实现；改签名要同时改 BVNFileReaderLib.as 与 ANEFileReader 封装。
+
+===/<repository>/extensions/BVNFileReader/as3/com/bvn/filereader/===
+BVNFileReaderLib.as[IE5T]: F:ANE 的 AS3 库源码（SWC 源）：声明 FRE 函数表并提供 readBytes/listDir/exists 静态入口。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/mob/utils/ANEFileReader.as | A:- | S:是 SWC 源不是运行时实现；编译进 SWC 后由 ANEFileReader 经 ExtensionContext 调用。
+
+===/<repository>/tools/Test/===
+application.xml[FV7T]: F:声明 AIR 应用身份、版本、入口、横屏 GPU 窗口、图标及 Android 清单属性。 | R:code:BVNscripts/scripts/launch.as,code:tools/script/debug_mob.bat | A:id,versionNumber,initialWindow,android | S:文件读取扩展在注释内，不会随描述符启用。修改应用标识会影响已有存档与外置目录。
+
+===/<repository>/tools/Test/assets/config/===
+assist.xml[FD6L]: F:登记辅助人物的 ID、名称、作品分类、文件及大小头像，供辅助选人解析。 | R:code:tools/Test/assets/config/select.xml | A:assist_config | S:三个随机入口没有 file 节点，不能按缺失普通助战文件处理。
+fighter.xml[FD7L]: F:以 ID 定义角色资源、起始帧、各类头像、关系、台词和音乐，为名单及战斗加载提供数据。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/data/FighterVO.as,code:tools/Test/assets/config/select.xml | A:fighter_config | S:名称和 ID 可不同。三个随机入口有头像但没有人物文件，普通人物的头像也区分选人、血条与获胜用途。
+map.xml[FD6L]: F:将场景 ID 和名称关联至地图文件、预览图及背景音乐。 | R:code:tools/Test/assets/config/mission.xml | A:map_config | S:随机入口只有预览图，不能当作可直接加载的普通地图。
+mission.xml[FD6M]: F:按作品类别与模式组织关卡顺序，为各关指定角色队列、辅助和地图。 | R:code:tools/Test/assets/config/fighter.xml,code:tools/Test/assets/config/assist.xml,code:tools/Test/assets/config/map.xml | A:mession,design,stage | S:根节点沿用 mession 拼写，fighter 允许逗号分隔的多角色及随机项。
+preload.xml[FD4T]: F:开局预加载清单：bgm 与 sounds 两组，列出进战斗前要先加载的文件。 | R:code:tools/Test/assets/config/map.xml | A:- | S:只影响进战斗的等待时间；漏列的会按需加载，不会缺失。
+salect.xml[FC6S]: F:为模式编号 1 提供独立的双页人物和辅助名单及舞台布局。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/ctrl/GameLogic.as | A:char_list,assist_list | S:加载器按 salect.xml 原拼写查找，这份名单和 select.xml 独立维护。
+select.xml[FC7L]: F:定义常规选人的舞台参数、九屏人物及四屏辅助名单，左右页分别排列。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/data/SelectStageConfigVO.as,code:tools/Test/assets/config/fighter.xml,code:tools/Test/assets/config/assist.xml | A:stage_setting,char_list,assist_list | S:item 正文是资源 ID。不能在已有 page 的同一名单末尾直接追加旧式 row。
+
+===/<repository>/tools/ane/android/===
+ANEFileReaderContext.java[IE2T]: F:早期 ANE 实现里的扩展上下文（tools/ane 那套），与 extensions/ 版并存。 | R:code:tools/ane/android/ANEFileReaderExtension.java | A:- | S:属弃用实现；现行构建走 extensions/BVNFileReader/。
+ANEFileReaderExtension.java[IE2T]: F:早期 ANE 的 FREExtension 入口。 | R:code:tools/ane/android/ANEFileReaderContext.java | A:- | S:同属弃用实现，不要照它改现行 ANE。
+ExistsFunction.java[IE2T]: F:早期 ANE 的 exists 原生实现（独立 Function 类）。 | R:code:tools/ane/android/ANEFileReaderContext.java | A:- | S:弃用；现行实现是 extensions 里内联的 FREFunctions。
+ListDirFunction.java[IE2T]: F:早期 ANE 的 listDir 原生实现（独立 Function 类）。 | R:code:tools/ane/android/ANEFileReaderContext.java | A:- | S:弃用；现行实现是 extensions 里内联的 FREFunctions。
+ReadBytesFunction.java[IE2T]: F:早期 ANE 的 readBytes 原生实现（独立 Function 类）。 | R:code:tools/ane/android/ANEFileReaderContext.java | A:- | S:弃用；现行实现是 extensions 里内联的 FREFunctions。
+
+===/<repository>/tools/ane/===
+build_ane.bat[XV2T]: F:弃用提示脚本：只打印「请改用 extensions/BVNFileReader/build_ane.bat」后退出。 | R:code:extensions/BVNFileReader/build_ane.bat | A:- | S:它不执行任何构建，跑它「成功」不代表 ANE 被构建。
+build_ane_now.bat[XV2T]: F:早期 ANE 的一键构建脚本（tools/ane 那套）。 | R:code:tools/ane/build_ane.bat | A:- | S:与 build_ane.bat 同属弃用链，现行构建走 extensions/。
+extension.xml[FE2T]: F:早期 ANE 的平台声明（tools/ane 那套）。 | R:code:tools/ane/build_ane_now.bat | A:- | S:弃用；extensionID 与现行 extensions/ 版不同源，别混用。
+
+===/<repository>/tools/===
+route_model.py[XC3S]: F:按任务复杂度推荐 AI 模型的脚本，由 /route-model 技能或手动调用。 | R:- | A:- | S:agent-rules 变更台账已把它登记为「删（宿主专有，与本仓库干活无关）」，不属项目工具链。
+
+===/<repository>/tools/script/===
+add_asset.py[XV6L]: F:批量加角色、辅助与地图的工具：wizard、快速、扫描与配置四种模式，自动写入 fighter/select/map 配置。 | R:code:tools/Test/assets/config/fighter.xml | A:wizard 模式,快速添加,批量扫描,配置模式 | S:直接改母本配置；跑前先备份，跑完按「外置人物三条」核对一致性。
+add_asuma_kushina.py[XD4S]: F:补齐主包和精简包的阿斯玛登记，并把玖辛奈加入精简包辅助名单。 | R:code:tools/Test/assets/config/select.xml | A:main | S:写入时追加带偏移的旧式行，直接作用于分页名单会混用格式。
+add_map_rukia.py[XD4T]: F:向精简包补随机地图和露琪亚变体，将新 ID 加到主格插件列表。 | R:- | A:main | S:直接写文件。找不到主格已有 plugins 属性时只提示，仍会写人物配置。
+add_maps.py[XV4S]: F:批量加地图：扫描地图 SWF 与预览图并写入 map.xml。 | R:code:tools/Test/assets/config/map.xml | A:- | S:缺预览图的条目会进配置但选图黑块，加完要补 img。
+add_picks.py[XV3S]: F:批量给人物补选人索引与头像引用。 | R:code:tools/Test/assets/config/select.xml | A:- | S:只补索引不建人物；没有 fighter 节点的条目不会被加载。
+add_rare_naruto.py[XD4M]: F:从主包挑选精简包尚缺的火影人物，检查头像、音乐和文件完整性后按容量补入。 | R:code:tools/script/build_slim_roster.py | A:main | S:写入分支仍按旧式 row 追加选人格子，不能直接混入分页名单。
+add_touhou.py[XV3S]: F:批量导入东方系列人物的一组配置脚本。 | R:code:tools/script/add_asset.py | A:- | S:与 add_asset 同源逻辑，别两套并行改伤同一份配置。
+book_layout.py[XD6T]: F:将旧人物与辅助名单按每屏三十二格先左后右分页，保留已分页的组。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/data/SelectStageConfigVO.as | A:paginate,convert | S:忽略空旧格并清除格子偏移。迷你模式每个仅剩两项的分块左右各一人。输出独占新建，拒绝覆盖。
+build_roster.py[XV4M]: F:生成人物花名册（作者、体积、是否入包）的统计脚本。 | R:code:doc/未入包角色清单.md | A:- | S:统计口径随 assets 母本变化，出清单要标基准日期。
+build_slim.py[XV6M]: F:从 assets 母本生成精简包 assets_slim：按势力、关卡数与地图下限裁剪，默认 dry-run。 | R:code:tools/script/pack_only.bat | A:dry-run,write,裁剪规则 | S:有 --dry-run 与 --write 两档；先 dry-run 看裁剪计数再写盘，删完 assets_slim 只能靠重跑它重建。
+build_slim_roster.py[XD5M]: F:整理精简包角色簇、去重与子角色关联，重写主格并补辅助随机入口。 | R:code:tools/script/book_layout.py | A:main | S:写模式原地改动多份配置，生成的是旧式行布局，子格关联落在人物定义的 plugins 属性。
+debug-desktop.xml[FV5T]: F:为桌面调试指定可调整的 800×600 窗口、标准边框与直接渲染模式。 | R:code:tools/script/debug.bat | A:initialWindow,supportedProfiles | S:仅支持 extendedDesktop，启动内容相对调试脚本传入的资源根解析。
+debug-sdk.ps1[XV5T]: F:给 AIR 建立兼容的 Android SDK 目录视图，链接指定构建工具、平台和平台工具。 | R:code:tools/script/debug_mob.bat | A:ANDROID_SDK | S:只暴露 33.0.2 构建工具，已存在的链接目标不一致时抛错，不覆盖系统 SDK。
+debug.bat[XV6T]: F:定位 AIR 调试器，编译主程序并用桌面描述符和测试资源根启动窗口。 | R:code:build.bat,code:tools/script/debug-desktop.xml | A:debug.bat | S:传入自定义 SWF 仍先编译，随后将不同路径的输入复制到测试入口位置。
+debug_mob.bat[XV7M]: F:组织 Android 调试构建、常规或最小资源打包，并委托设备脚本安装与启动。 | R:code:build.bat,code:tools/script/debug-sdk.ps1,code:tools/script/deploy-debug.ps1,code:tools/Test/application.xml | A:debug_mob.bat | S:兼容构建工具由单独 SDK 视图提供。最小模式校验裁剪后的内置资源，恢复模式交给部署脚本处理。
+deploy-debug.ps1[XV6T]: F:选择在线设备，执行调试安装、外置资源隔离或恢复、启动校验和日志过滤。 | R:code:tools/script/debug_mob.bat | A:Mode,Target | S:最小模式下备份和活动目录同时有内容会拒绝继续。恢复模式结束后不启动游戏。
+fdbg.bat[XV4T]: F:通用 fdb 断点调试脚本，可指定要调试的 swf。 | R:code:tools/script/debug.bat | A:- | S:要断点必须带调试版 swf，发布版连不上。
+finalize_maps.py[XV4M]: F:地图收尾脚本：补齐并校验 map.xml 条目的 file、img 与 bgm。 | R:code:tools/script/add_maps.py | A:- | S:补不到的资源要报出来而不是留空字段，否则运行期静默黑图。
+fix_mission_refs.py[XD5M]: F:修复主包关卡中的无效角色和地图引用，按现有名称、组内频次及地图映射选替代项。 | R:code:tools/Test/assets/config/mission.xml,code:tools/Test/assets/config/fighter.xml,code:tools/Test/assets/config/map.xml | A:main | S:写模式原地更新关卡；模糊匹配失败时可能改变实际出场角色，应先看预演。
+install-mattpocock-skills.ps1[XV3T]: F:把第三方 mattpocock 技能包安装到 .agents/skills 与 .claude/skills 的脚本。 | R:code:doc/agent-rules.md | A:- | S:装出的目录被 .gitignore 忽略，不属于本项目文档与指令。
+merge_source_pack.py[XD5M]: F:分主包合并与精简包增量两阶段复制旧包资源，补登记并更新名单。 | R:code:tools/Test/assets/config/select.xml,code:tools/script/book_layout.py | A:phase_main,phase_slim | S:两个阶段均生成旧式选人行，遇到已分页的名单需先解决格式冲突。精简阶段另有容量限制。
+pack_min.ps1[XV6T]: F:按选项编译和生成最小资源，打包独立运行的 Android 安装包并保存版本日期副本。 | R:code:build.bat,code:tools/Test/application.xml | A:SkipBuild,SkipAssets,Version | S:不连接设备。跳过生成时复用现有产物，图标必须显式随包提供。
+pack_only.bat[XV6T]: F:编译主程序，校验基础资源和配置白名单，调用 AIR 打包常规 Android 安装包。 | R:code:build.bat,code:tools/Test/application.xml | A:pack_only.bat | S:默认只打包，传入 mumu 还会安装到模拟器。两份拼写不同的选人配置都要随包。
+pack_termux.sh[XV3T]: F:Termux（Android 内 bash）环境的打包脚本。 | R:code:tools/script/pack_only.bat | A:- | S:旧 Termux 路径已废弃，现行打包走 pack_only 与 debug_mob。
+patch_pagination.as[XV3S]: F:选人分页的补丁片段源码（打补丁到主源码的分页逻辑）。 | R:code:doc/plans/select-xml-paging-fix-plan.md | A:- | S:是补丁片段不是编译单元，别加入 source-path。
+
+===/<repository>/tools/script/lang/debug/===
+437.bat[XV1T]: F:debug.bat 的本地化文案库（代码页 437，英文），按 tag 分发提示语。 | R:code:tools/script/debug.bat | A:- | S:不是可执行入口；单独跑只会打印一行提示。
+932.bat[XV1T]: F:debug.bat 的本地化文案库（代码页 932，日文），按 tag 分发提示语。 | R:code:tools/script/debug.bat | A:- | S:不是可执行入口；单独跑只会打印一行提示。
+936.bat[XV1T]: F:debug.bat 的本地化文案库（代码页 936，简中），按 tag 分发提示语。 | R:code:tools/script/debug.bat | A:- | S:不是可执行入口；单独跑只会打印一行提示。
+949.bat[XV1T]: F:debug.bat 的本地化文案库（代码页 949，韩文），按 tag 分发提示语。 | R:code:tools/script/debug.bat | A:- | S:不是可执行入口；单独跑只会打印一行提示。
+
+===/<repository>/tools/script/lang/debug_mob/===
+437.bat[XV1T]: F:debug_mob.bat 的本地化文案库（代码页 437，英文）。 | R:code:tools/script/debug_mob.bat | A:- | S:只提供文案，不执行打包。
+932.bat[XV1T]: F:debug_mob.bat 的本地化文案库（代码页 932，日文）。 | R:code:tools/script/debug_mob.bat | A:- | S:只提供文案，不执行打包。
+936.bat[XV1T]: F:debug_mob.bat 的本地化文案库（代码页 936，简中）。 | R:code:tools/script/debug_mob.bat | A:- | S:只提供文案，不执行打包。
+949.bat[XV1T]: F:debug_mob.bat 的本地化文案库（代码页 949，韩文）。 | R:code:tools/script/debug_mob.bat | A:- | S:只提供文案，不执行打包。
+
+===/<repository>/tools/script/lang/fdbg/===
+437.bat[XV1T]: F:fdbg.bat 的本地化文案库（代码页 437，英文）。 | R:code:tools/script/fdbg.bat | A:- | S:只提供文案，不执行调试。
+932.bat[XV1T]: F:fdbg.bat 的本地化文案库（代码页 932，日文）。 | R:code:tools/script/fdbg.bat | A:- | S:只提供文案，不执行调试。
+936.bat[XV1T]: F:fdbg.bat 的本地化文案库（代码页 936，简中）。 | R:code:tools/script/fdbg.bat | A:- | S:只提供文案，不执行调试。
+949.bat[XV1T]: F:fdbg.bat 的本地化文案库（代码页 949，韩文）。 | R:code:tools/script/fdbg.bat | A:- | S:只提供文案，不执行调试。
+
+===/<repository>/tools/script/lang/sync/===
+437.bat[XV1T]: F:同步脚本的本地化文案库（代码页 437，英文）。 | R:- | A:- | S:对应的主脚本已不在 tools/script 顶层，这套文案属残留。
+932.bat[XV1T]: F:同步脚本的本地化文案库（代码页 932，日文）。 | R:- | A:- | S:对应的主脚本已不在 tools/script 顶层，这套文案属残留。
+936.bat[XV1T]: F:同步脚本的本地化文案库（代码页 936，简中）。 | R:- | A:- | S:对应的主脚本已不在 tools/script 顶层，这套文案属残留。
+949.bat[XV1T]: F:同步脚本的本地化文案库（代码页 949，韩文）。 | R:- | A:- | S:对应的主脚本已不在 tools/script 顶层，这套文案属残留。
+
+===/<repository>/tools/swf_probe/===
+swf_tags.py[XV3S]: F:SWF tag 级解析探针：读出文件里有哪些 tag 与尺寸信息。 | R:code:tools/xfl-ui/swf_probe.py | A:- | S:只读分析工具；解析失败时先确认是 FWS、CWS 还是 ZWS 封装。
+
+===/<repository>/tools/xfl-ui/as3/===
+BookLayoutTest.as[TU5T]: F:验证双页显式坐标、空格、子角色、追加项、辅助页、超限拒绝和旧名单跨页换算。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/data/SelectStageConfigVO.as,code:BVNscripts/scripts/net/play5d/game/bvn/data/SelectCharListConfigVO.as | A:BookLayoutTest | S:异常配置被拒绝后原数据仍应可用，旧名单偏移只保存在原始列表。
+FightBytes.as[XD2T]: F:XFL 工装用的字节持有类，把 fight.swf 的字节当资源携带。 | R:code:tools/xfl-ui/publish.jsfl | A:- | S:只服务 XFL 发布自检，不进主 SWF 源码树。
+PrevFight.as[XD3S]: F:战斗 UI 预览用的 AS3 小工具类（XFL 工程内）。 | R:code:tools/xfl-ui/publish.jsfl | A:- | S:预览专用，不带业务逻辑；别把它当运行时实现。
+
+===/<repository>/tools/xfl-ui/===
+pc_probe.py[XV3S]: F:PC 侧探针脚本：用独立播放器验证 SWF 行为并抓结果。 | R:code:tools/xfl-ui/swf_probe.py | A:- | S:结果依赖本机运行时版本，结论要标 AIR 版本。
+probe_video_frame.as[XV3T]: F:视频抽帧探针：验证选人与加载界面视频的帧与 StageVideo 槽行为。 | R:code:doc/decisions-select-video.md | A:- | S:只用于定位视频问题；槽位释放的结论记在 decisions-select-video。
+publish.jsfl[XV5T]: F:在 Animate 打开战斗界面 XFL，检查库中自定义元件并按开关导出内嵌战斗 SWF。 | R:code:BVNscripts/scripts/EmbeddedAssets.as | A:DO_EXPORT,PROFILE | S:打开目标必须是经过 URL 编码的 XFL 标记文件。导出会覆盖编译资源，检查模式结束后也会退出 Animate。
+publish_37fight.jsfl[XV4T]: F:专用于 3.7 战斗 UI 的发布脚本（同一套 JSFL 流程的参数变体）。 | R:code:tools/xfl-ui/publish.jsfl | A:- | S:产物只作参考比对，不覆盖主项目 UI。
+publish_pageflip.jsfl[XV4T]: F:选人翻页页面的发布脚本。 | R:code:tools/xfl-ui/publish.jsfl | A:- | S:页高与行数由 select.xml 推导，发布 UI 不会替它改配置。
+publish_select_book.jsfl[XV5T]: F:按脚本位置找到双页选人 FLA，检查九个必要的 AS 导出类，生成预览 SWF。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/ui/select/SelectUIFactory.as | A:- | S:缺少任一链接类会抛错。输出在美术目录，不会自动替换编译用的 select.swf。
+shot_analyze.py[XQ4S]: F:分析战斗截图视口和指定区域的主色占比，输出字符色块图并可另存放大图。 | R:code:doc/hud-v4-integration.md | A:main,detect_viewport,nearest | S:去黑边按间隔采样近黑像素，暗色画面可能被裁入边框，需结合指定区域复核。
+swf_probe.py[XV3S]: F:XFL 产物的 SWF 探针：校验导出的 SWF 是否含预期元件。 | R:code:tools/xfl-ui/validate_xfl.py | A:- | S:校验失败先查发布脚本选的 profile，不是先怀疑 XFL 源。
+validate_xfl.py[XV4S]: F:XFL 结构校验：检查 DomDocument 与库链接是否完整。 | R:code:tools/xfl-ui/publish.jsfl | A:- | S:手改 XFL 后必须过这一关再发布；漏链接要到发布时才报错。
+
+===/<repository>/选人界面排版工具/===
+README.md[SG5M]: F:select.xml 解析与布局代码索引：配置入口、VO 层、选人状态机、UI 组件、常量、加载链与字段映射。 | R:code:tools/Test/assets/config/select.xml | A:配置入口,VO 层,状态控制器,UI 组件,常量速查,字段映射 | S:文内行数是当时的 select.xml，配置改过会漂；以代码为准。
+_browser-harness.js[XV4M]: F:无头浏览器测试夹具：给工具的 verify 脚本提供 DOM 与画布桩。 | R:code:选人界面排版工具/verify_browser.js | A:- | S:只服务本地验证，不进工具本体。
+_tmp_analyze.py[XV1T]: F:一次性分析脚本（临时分析 select.xml 数值）。 | R:- | A:- | S:临时脚本，无引用；不要当工具逻辑的一部分。
+_tmp_analyze2.py[XV1T]: F:一次性分析脚本（第二轮，临时）。 | R:- | A:- | S:临时脚本，无引用；结论已进文档。
+_tmp_analyze3.py[XV1T]: F:一次性分析脚本（第三轮，临时）。 | R:- | A:- | S:临时脚本，无引用；结论已进文档。
+_tmp_analyze4.py[XV1T]: F:一次性分析脚本（第四轮，临时）。 | R:- | A:- | S:临时脚本，无引用；结论已进文档。
+_verify_final.py[XV2T]: F:收尾时跑一次的最终校验脚本。 | R:code:选人界面排版工具/verify.js | A:- | S:一次性脚本，结果不可重复依赖。
+plan.md[SW4L]: F:选人界面排版工具的实施计划：目标、改动点、验证步骤与已知坑。 | R:code:doc/adr/ADR-001-单页窗口与翻页交互.md | A:目标,改动点,验证步骤,已知坑 | S:计划不是现状；最终行为以工具本体与 ADR-001 为准。
+verify-batch-spacing.js[XQ4S]: F:验证批量间距：同一 row 内多个 item 的 offset 累加是否符合预期。 | R:code:选人界面排版工具/verify.js | A:- | S:输入用夹具 select.xml，换真配置前先对齐字段。
+verify-canvas-size.js[XQ4M]: F:验证画布尺寸：800×600 物理像素与 layout 缩放的映射。 | R:code:doc/adr/ADR-001-单页窗口与翻页交互.md | A:- | S:断言按 800×600 写死，改视口要同步改这里。
+verify-comprehensive.js[XQ4T]: F:综合验证入口：把多组断言跑一遍的汇总脚本。 | R:code:选人界面排版工具/verify.js | A:- | S:哪个子脚本挂了要看单项，别只看汇总通过。
+verify-dragdrop.js[XQ4S]: F:验证拖拽：拖动后坐标要按 scale 反算回 xml 值。 | R:code:选人界面排版工具/verify-target.js | A:- | S:像素坐标不等于 xml 数值，断言必须比对反算结果。
+verify-fixture-56.xml[XQ3S]: F:56 项夹具配置：验证用的固定 select.xml 样本。 | R:code:选人界面排版工具/verify.js | A:- | S:夹具不要当成品配置用，它只为覆盖边界。
+verify-grid-reshape.js[XQ4M]: F:验证网格重排：行列变化后 item 位置与页高重算。 | R:code:选人界面排版工具/verify-pagination.js | A:- | S:页数变化要保留相对页码，否则翻页断言会假失败。
+verify-list-jump.js[XQ4S]: F:验证列表跳转：点索引跳页与滚动定位。 | R:code:选人界面排版工具/verify-page-switch.js | A:- | S:跳页后必须重算可见窗口，别只改 currentPage。
+verify-logic.js[XQ4M]: F:纯逻辑验证：解析、分页与快照/撤销数据。 | R:code:选人界面排版工具/xml解析流程.md | A:- | S:逻辑层不碰 DOM，才能在 node 下直接跑。
+verify-page-switch.js[XQ4M]: F:验证翻页切换：滚轮、键盘与按钮三条触发路径。 | R:code:doc/adr/ADR-001-单页窗口与翻页交互.md | A:- | S:滚轮跨页才翻、同页内 snap，这条语义别改成连续滚。
+verify-pagination.js[XQ4S]: F:验证分页：总页数、PAGE_HEIGHT 与页边界。 | R:code:选人界面排版工具/verify-grid-reshape.js | A:- | S:总页数 = ceil(layout.height/PAGE_HEIGHT)，边界要含末页。
+verify-roundtrip.js[XQ4S]: F:验证往返一致性：解析后写回不得丢字段或改格式。 | R:code:选人界面排版工具/verify-logic.js | A:- | S:往返要按原文本风格写回，否则下次 diff 全是噪声。
+verify-stub.js[XQ2T]: F:桩实现：给验证脚本提供最小 DOM 与画布替身。 | R:code:选人界面排版工具/verify.js | A:- | S:桩只模拟用到的方法，缺方法要补桩而不是改工具。
+verify-target-fix.js[XQ4M]: F:验证目标位置修正（历史偏差修复的回归用例）。 | R:code:doc/plans/refimg-layering-fix-plan.md | A:- | S:依赖参考图标定数据；换素材要重标。
+verify-target.js[XQ4T]: F:验证单个 item 的目标坐标与命中区。 | R:code:选人界面排版工具/verify-target-fix.js | A:- | S:命中区与视觉位置不是一回事，两个都要断言。
+verify.js[XQ4T]: F:工具验证总入口（node 侧）：依次跑各 verify 脚本。 | R:code:选人界面排版工具/verify_browser.js | A:- | S:与 verify_browser.js 分工：一个 node 一个浏览器，别混跑。
+verify_browser.js[XQ4M]: F:浏览器侧验证入口：用 harness 在无头环境跑 UI 断言。 | R:code:选人界面排版工具/_browser-harness.js | A:- | S:需要先起 harness；直接 node 跑会缺 DOM。
+xml解析流程.md[SG5M]: F:select.xml 的解析流程说明：字段含义、累加 offset 规则与布局推导顺序。 | R:code:选人界面排版工具/README.md | A:字段含义,offset 规则,布局推导 | S:offset 是累加的（row 与 item 各带一层），算错会整体位移。
+代码索引.md[SG5M]: F:工具源码的代码索引：入口、模块划分与关键函数定位。 | R:code:选人界面排版工具/README.md | A:- | S:索引随代码漂，改完要同步这两份文档。
+
+===/<repository>/选人界面排版工具/解析素材/===
+select.xml[FD4L]: F:解析用的样例 select.xml（1067 行），供工具开箱加载演示与回归。 | R:code:选人界面排版工具/verify-fixture-56.xml | A:stage_setting,char_list | S:是样例不是现网配置，别把它拷去 assets/config。
+
+===/<repository>/doc/clash/===
+plan.md[SB5L]: F:定义拼招判定、双方攻击相交时的处理顺序、规则开关持久化和局域网一致性要求。 | R:code:doc/clash/progress.md | A:- | S:属于实施方案，未决项和实际验收范围须结合进度记录核对。
+progress.md[SB5T]: F:记录拼招从双向命中计算到判定和结算的实现、验证步骤及已知限制。 | R:code:doc/clash/plan.md | A:- | S:局域网仅同步开关，容差和判定窗口仍依赖两端本地常量一致。
+recoil-stuck-plan.md[SR4T]: F:为拼招弹开后双方停在防御姿态的问题安排复现、日志分辨和修复验证。 | R:code:doc/clash/progress.md | A:- | S:时间继续且挨打可恢复的现象符合多种假设，文中假设不是已验证根因。
+tie-pause-plan.md[SB5T]: F:记录同时拼招的轻重击定格、镜头方案、兼容边界和回滚办法。 | R:code:doc/clash/progress.md,code:BVNscripts/scripts/net/play5d/game/bvn/GameConfig.as | A:- | S:旧方案的重击放大镜头已与现行实现有差异，定格时长以代码常量为准。
+
+===/<repository>/doc/gamepad/===
+gamepad.md[SH5S]: F:介绍手柄配置入口、默认映射、虚拟设备测试与改键保存限制。 | R:- | A:- | S:控件编号依设备而异。文中改键页返回设置列表后还需执行 APPLY，双设备分配列为待办。
+
+===/<repository>/doc/ui-concepts/===
+index.html[XU4T]: F:提供 76 张界面提案的离线图册，支持键盘切图、分类标签和选人翻页演示。 | R:code:DESIGN.md | A:- | S:只有全部分类提供翻页，原型状态不能用来推断游戏功能是否已接入。
+
