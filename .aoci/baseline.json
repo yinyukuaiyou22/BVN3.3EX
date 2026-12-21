@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-11-19T01:24:57Z",
-  "updated_at": "2026-12-21T08:51:16Z",
+  "updated_at": "2026-12-21T09:29:20Z",
   "files": {
     ".backup/book-2026-12-20-1939/tests/BookLayoutTest.as": {
       "role": "observe",
@@ -4184,9 +4184,9 @@
     },
     "BVNscripts/scripts/net/play5d/game/bvn/Debugger.as": {
       "role": "index",
-      "sha256": "ce8d8132b304e37aff097cdcd4925f6a50945fcdfff50399926cfded98a72a9e",
+      "sha256": "29c36bc4ec344b41087753b4766c4f74f4d02da4feaf1f572af148f603fe510b",
       "size": 44015,
-      "normalized_sha256": "ce8d8132b304e37aff097cdcd4925f6a50945fcdfff50399926cfded98a72a9e"
+      "normalized_sha256": "29c36bc4ec344b41087753b4766c4f74f4d02da4feaf1f572af148f603fe510b"
     },
     "BVNscripts/scripts/net/play5d/game/bvn/GameConfig.as": {
       "role": "index",
@@ -5408,9 +5408,9 @@
     },
     "BVNscripts/scripts/net/play5d/game/bvn/ui/select/BookTabs.as": {
       "role": "index",
-      "sha256": "ca5d7272b7245328b174259d1501a74bc6495e2588ecd1462886a69864021721",
-      "size": 6988,
-      "normalized_sha256": "ca5d7272b7245328b174259d1501a74bc6495e2588ecd1462886a69864021721"
+      "sha256": "ccc8ec3076c34ffd172d5a2b7fee813298bb40a5be6267c9b71642fd13eb63e0",
+      "size": 8463,
+      "normalized_sha256": "ccc8ec3076c34ffd172d5a2b7fee813298bb40a5be6267c9b71642fd13eb63e0"
     },
     "BVNscripts/scripts/net/play5d/game/bvn/ui/select/MapSelectUI.as": {
       "role": "index",
@@ -5912,9 +5912,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "32c40d2e93f561c127828b8b4d21a45b110b7339e9b3d88e05117579eee03f41",
-      "size": 139031,
-      "normalized_sha256": "32c40d2e93f561c127828b8b4d21a45b110b7339e9b3d88e05117579eee03f41"
+      "sha256": "46bb153990083dccf81a4535d0fdc6be9b00f99660fd963a7118c4432c7b0b7c",
+      "size": 139103,
+      "normalized_sha256": "46bb153990083dccf81a4535d0fdc6be9b00f99660fd963a7118c4432c7b0b7c"
     },
     "aoci.meta.txt": {
       "role": "index",

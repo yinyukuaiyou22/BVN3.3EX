@@ -368,7 +368,7 @@ QiBar.as[AU7L]: F:按角色气量驱动分段气槽与数字帧，同时管理�
 
 ===/<repository>/BVNscripts/scripts/net/play5d/game/bvn/ui/select/===
 BookSearch.as[AU7M]: F:提供选人搜索输入、名字与 ID 匹配、带头像的五行分页结果和定位回调。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/state/SelectFighterStage.as | A:BookSearch,opened,close | S:去空白并忽略大小写，精确项优先。仅桌面启用键盘时响应快捷键，打开后 R 可正常输入。选择结果把子项及父格交回舞台，不确认出战。
-BookTabs.as[AU6S]: F:从选人书本拆出普通及高亮底板并补齐封皮，加载分类图标，提供鼠标与触屏书签切换和翻组。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/state/SelectFighterStage.as,code:BVNscripts/scripts/net/play5d/game/bvn/ctrl/AssetManager.as | A:BookTabs | S:取样依赖 bg 前一层的书本形状与固定舞台坐标。缺图保留名称，切换回调同意才更新高亮。触摸后短时忽略合成点击。
+BookTabs.as[AU6M]: F:拆分书本底图并动态生成分类书签，管理图标、名称、触摸点击与数字键跨组定位。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/state/SelectFighterStage.as,code:BVNscripts/scripts/net/play5d/game/bvn/ui/select/BookSearch.as | A:BookTabs | S:取样依赖 bg 前一层的书本形状和舞台坐标。主键盘按全局顺序直达前十项，零对应第十项，四项一组。搜索优先，移出舞台须同时解除捕获和冒泡监听。切换回调拒绝时不移动高亮。
 MapSelectUI.as[DU7M]: F:地图选择：列表翻页、选中与触屏事件。 | R:- | A:addMouseEvents,select,prev,destory | S:-
 SelectFighterItem.as[DU8L]: F:选人格子：人物预览、角标、插件子框与点击/长按处理。 | R:- | A:updateBadge,showBadge,showPlugins | S:重写 addEventListener 的判据必须是本类 _listeners[type]==null；用 ui.hasEventListener 会把直挂 ui 的触屏监听当成已注册而吞掉回调。
 SelectIndexUI.as[DU6S]: F:选人顺序 UI：读写双方出场顺序。 | R:- | A:getP1Order,getP2Order,setP1Order,setP2Order | S:-
