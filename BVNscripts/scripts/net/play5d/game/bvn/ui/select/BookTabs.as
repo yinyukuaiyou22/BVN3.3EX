@@ -4,6 +4,7 @@ package net.play5d.game.bvn.ui.select
    import flash.events.*;
    import flash.geom.*;
    import flash.text.*;
+   import flash.ui.Keyboard;
    import flash.utils.getTimer;
    import net.play5d.game.bvn.ctrl.AssetManager;
 
@@ -46,6 +47,46 @@ package net.play5d.game.bvn.ui.select
          refresh();
          addEventListener(MouseEvent.CLICK,clickTab);
          addEventListener(TouchEvent.TOUCH_TAP,clickTab);
+         addEventListener(Event.ADDED_TO_STAGE,attach);
+         addEventListener(Event.REMOVED_FROM_STAGE,detach);
+      }
+
+      private var hostStage:Stage;
+
+      private function attach(e:Event):void
+      {
+         hostStage = stage;
+         // 搜索框的键盘监听优先级为 1000，先让它处理输入。
+         hostStage.addEventListener(KeyboardEvent.KEY_DOWN,onKey,true,900);
+         hostStage.addEventListener(KeyboardEvent.KEY_DOWN,onKey,false,900);
+      }
+
+      private function detach(e:Event):void
+      {
+         if(!hostStage) return;
+         hostStage.removeEventListener(KeyboardEvent.KEY_DOWN,onKey,true);
+         hostStage.removeEventListener(KeyboardEvent.KEY_DOWN,onKey);
+         hostStage = null;
+      }
+
+      private function onKey(e:KeyboardEvent):void
+      {
+         if(!visible || e.ctrlKey || e.altKey || e.shiftKey) return;
+         if(e.target is TextField && TextField(e.target).type == TextFieldType.INPUT) return;
+         if(e.keyCode < Keyboard.NUMBER_0 || e.keyCode > Keyboard.NUMBER_9) return;
+         var index:int = e.keyCode == Keyboard.NUMBER_0 ? 9 : int(e.keyCode) - Keyboard.NUMBER_1;
+         if(index >= tabs.length) return;
+         e.stopImmediatePropagation();
+         e.preventDefault();
+         chooseTab(index);
+      }
+
+      private function chooseTab(index:int):void
+      {
+         if(active != index && !change(tabs[index].roster)) return;
+         first = int(index / COUNT) * COUNT;
+         active = index;
+         refresh();
       }
 
       // stg_select 的书本是 bg 后面的独立 Shape。只采样一次，保留天空和翻页按钮。
@@ -169,9 +210,8 @@ package net.play5d.game.bvn.ui.select
          else if(key == "next") first = Math.min(int((tabs.length - 1) / COUNT)*COUNT,first + COUNT);
          else
          {
-            var i:int = int(key);
-            if(active == i || !change(tabs[i].roster)) return;
-            active = i;
+            chooseTab(int(key));
+            return;
          }
          refresh();
       }
