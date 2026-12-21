@@ -22,7 +22,10 @@ set FLEX_HOME=%PROJ%\flex4.16.1-air51.0.1.1
 set FLEX_BIN=%FLEX_HOME%\bin
 set "ADT=%FLEX_BIN%\adt.bat"
 set "CERT=%FLEX_BIN%\mycert.p12"
-if not defined BVN_KEYSTORE_PASS set "BVN_KEYSTORE_PASS=yinyu7798"
+if not defined BVN_KEYSTORE_PASS (
+    echo [ERROR] Set BVN_KEYSTORE_PASS before packaging. 1>&2
+    exit /b 1
+)
 
 set "ANDROID_SDK="
 for %%d in ("D:\Android\SDK" "C:\Android\SDK" "E:\Android\SDK" "%ANDROID_HOME%") do (
