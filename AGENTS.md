@@ -65,7 +65,7 @@
 ```text
 ./build.bat                   # PC 编译 SWF（每次源码改动后必跑）
 tools/script/debug.bat        # PC 编译 + adl 调试
-tools/script/debug_mob.bat    # 手机：打 APK + adb 安装 + fdb（需 $env:BVN_KEYSTORE_PASS）
+tools/script/debug_mob.bat    # 手机：打 APK + adb 安装 + logcat（需 $env:BVN_KEYSTORE_PASS；加第二参 pack 只打包，配 Shizuku 装机见 CLAUDE.md）
 tools/script/fdbg.bat [swf]   # 通用 fdb 断点调试
 ```
 

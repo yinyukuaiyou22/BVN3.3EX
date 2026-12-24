@@ -93,7 +93,7 @@ AI 难度相关约定：`AI_level` 共 7 档（1 VERY EASY … 6 HELL、7 CRAZY�
 
 ## 外部资源契约
 
-Android 包名是 `air.com.bvn.yy798`，外置根目录是 `/storage/emulated/0/Android/media/air.com.bvn.yy798/BVN/assets/`。目录约定为 `config/`、`fighter/`、`face/`、`map/`、`bgm/`、`sounds/`。
+应用 ID 取自 `tools/Test/application.xml` 的 `<id>`（当前为 `BVNEXyinyu`），安装包名是 `air.BVNEXyinyu`，外置根目录是 `/storage/emulated/0/Android/media/air.BVNEXyinyu/BVN/assets/`（2.0.5 之前的旧包名是 `air.com.bvn.yy798`，两者是独立应用，可同时安装、存档不互通）。目录约定为 `config/`、`fighter/`、`face/`、`map/`、`bgm/`、`sounds/`。
 
 > **为什么是 `Android/media` 而不是 `Android/data`**（2026-10-09 真机实测，Android 13 / vivo V2073A）：
 > `Android/data/<pkg>/` 只能由 Android 框架通过 `getExternalFilesDir()` 创建，应用用原始路径 `mkdir` 必失败（`Error #3001`）；
@@ -140,12 +140,57 @@ tools/script/debug_mob.bat
 
 密码、私钥、设备序列号、用户目录和临时日志不得提交。Android APK 白名单不包含 `assets/swf` UI 目录；不要把生成的 APK、SWF、ANE 或测试二进制加入源码提交。
 
+## 真机测试：Shizuku 安装（推荐日常装机，免数据线）
+
+日常真机测试**安装环节走 Shizuku**（手机上直接装，免数据线、免 PC 端 `adb install`）；只有看日志、推拉外置资源或恢复 `min` 资源目录时才需要 adb（同样可用无线调试，不必插线）。
+
+### 1. 手机端准备（一次性配置）
+
+1. 手机安装 Shizuku，以及一个支持 Shizuku 的安装器（如 MT 管理器、Install with Shizuku 等）。
+2. 开发者选项里开启「无线调试」，在 Shizuku 里走「通过无线调试启动」配对并启动服务（Android 11+ 全程在手机上完成；Android 10 及以下需先用电脑 `adb shell sh /sdcard/Android/data/moe.shizuku.privileged.api/start.sh` 启动一次）。
+3. 在 Shizuku「已授权应用」里给安装器打勾授权。
+4. **手机重启后 Shizuku 服务会停止**，需重新启动一次（无线调试方式重启后配对仍在，直接点启动即可）。
+
+### 2. PC 端只打包（不连手机、不碰 adb）
+
+```powershell
+$env:BVN_KEYSTORE_PASS = "<本机证书密码>"
+tools/script/debug_mob.bat full pack   # 完整包：tools/Test/bvn.apk
+tools/script/debug_mob.bat min  pack   # 精简包：tools/Test/bvn_min.apk（只带 min_assets 内置资源）
+```
+
+- 第一个参数是模式（`min` 默认 / `full`），**第二个参数 `pack` 让 `debug_mob.bat` 打完包直接结束**：跳过 `deploy-debug.ps1`，不检查在线设备、不 `adb install`、不在结尾 `pause`。脚本内部会先跑 `./build.bat` 编译 SWF，不用提前手动编译。
+- 优先用 `debug_mob.bat <mode> pack` 而不是 `pack_only.bat`：前者会先跑 `debug-sdk.ps1`，把打包用的 D8 指到 Build Tools 33.0.2（规避 Build Tools 36 拒绝 AIR 51 main-dex list）；`pack_only.bat` 只打 `bvn.apk`、默认不装机（传 `mumu` 才装模拟器），但直接用系统 SDK、没走 `debug-sdk.ps1`。
+- 生成的 APK 在 `tools/Test/` 下，按规则不进 git 提交；用文件传输发到手机即可（QQ/微信文件助手、局域网共享、数据线拷文件都可以——**拷文件不需要 `adb install`**）。
+
+### 3. 手机上用 Shizuku 安装
+
+用已授权 Shizuku 的安装器打开刚拷进来的 APK 执行安装。覆盖安装会保留应用数据和外置目录，效果等同 `adb install -r`。
+
+本地三个打包脚本（`debug_mob.bat`、`pack_only.bat`、`pack_min.ps1`）都用同一张 `flex4.16.1-air51.0.1.1/bin/mycert.p12` 签名，本机自打自装直接覆盖没问题。**如果手机上原先装的是不同证书签的包**（如别人电脑打的包），覆盖安装会报签名冲突（`INSTALL_FAILED_UPDATE_INCOMPATIBLE`）：**别直接卸载**，卸载会连同 `Android/media/air.BVNEXyinyu/BVN/` 下的外置资源一起删掉——先用文件管理器把外置 `assets` 备份到别的目录，再卸载重装、把资源拷回。
+
+**注意与 ADB 部署链路的资源目录差异**：不带 `pack` 跑 `debug_mob.bat` 时，`deploy-debug.ps1` 除安装外还会切换外置资源目录——`min` 模式把 `/storage/emulated/0/Android/media/air.BVNEXyinyu/BVN/assets` 改名为 `assets_full`（让精简包不被外置资源覆盖），`full` / `restore` 模式把 `assets_full` 还原回 `assets`。**Shizuku 安装不会执行这段逻辑**：
+- 平时只走 Shizuku 装 `bvn.apk`（`full`）：外置目录原样不动，外置人物/地图直接生效，最省心。
+- 以前用不带 `pack` 的 `debug_mob.bat min` 装过精简包，后来改走 Shizuku 装 `full` 却发现外置人物没了：去 `/storage/emulated/0/Android/media/air.BVNEXyinyu/BVN/` 看是不是还留着 `assets_full`——有就用手机文件管理器把它改回 `assets`（若已有 `assets` 先把现有的改名备份，不要让两个目录同时有内容），或者连一次无线 adb 执行 `tools/script/debug_mob.bat restore`（`restore` 模式不检查 `BVN_KEYSTORE_PASS`，但要求设备 adb 在线）。
+- Shizuku 安装不会替你启动游戏和抓 logcat，装完在桌面手动点开图标即可。
+
+### 4. 需要日志 / 调试时接无线 adb（也不用数据线）
+
+手机开「无线调试」后，在 PC 上执行（连接端口看「无线调试」首页，不是配对端口；首次配对用 `adb pair <手机IP>:<配对端口>`）：
+
+```powershell
+adb connect <手机IP>:<端口>
+```
+
+连上后「真机日志」一节的所有 `adb` 命令照常可用；想走脚本装包+部署也可以显式指定设备号：`tools/script/debug_mob.bat full <手机IP>:<端口>`。
+注意 `tools/script/fdbg.bat` 是在 PC 上用 `fdb -unit` 跑本地 `launch.swf` 的桌面调试器，不走手机 adb，也不要把它当手机真机断点工具用。
+
 ## 真机日志
 
-文件日志位于 `/data/user/0/air.com.bvn.yy798/com.bvn.yy798/Local Store/bvn_debug.log`。
+日志由 `Debugger.as` 写入 `File.applicationStorageDirectory/bvn_debug.log`，路径为 `/data/user/0/air.BVNEXyinyu/BVNEXyinyu/Local Store/bvn_debug.log`（AIR 目录规则 `/data/user/0/air.<id>/<id>/Local Store/`，其中 `<id>` 是 `application.xml` 的应用 ID；改 `<id>` 后包名与这层目录会一起变）。下面的 `adb` 命令在 `adb connect` 无线设备后同样适用（`android:debuggable="true"` 时 `run-as` 可用）。
 
 ```bash
-adb exec-out run-as air.com.bvn.yy798 cat "/data/user/0/air.com.bvn.yy798/com.bvn.yy798/Local Store/bvn_debug.log"
+adb exec-out run-as air.BVNEXyinyu cat "/data/user/0/air.BVNEXyinyu/BVNEXyinyu/Local Store/bvn_debug.log"
 adb logcat -v threadtime | findstr /i "AdobeAIR BVNFileReader ANEFileReader GameLoader EXT-RESOLVE EXT-READ FATAL"
 ```
 
