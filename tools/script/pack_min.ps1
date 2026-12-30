@@ -35,6 +35,11 @@ foreach ($d in 'D:\Android\SDK','C:\Android\SDK','E:\Android\SDK',$env:ANDROID_H
 }
 if (-not $sdk) { throw 'Android SDK not found (looked for D:\Android\SDK and friends)' }
 
+# AIR 51 的 main-dex-list 与 Build Tools 36 不兼容，复用 debug_mob 的 33.0.2 兼容视图
+$env:ANDROID_SDK = $sdk
+& (Join-Path $proj 'tools\script\debug-sdk.ps1')
+$sdk = Join-Path $env:LOCALAPPDATA 'BVN\air-sdk33'
+
 if (-not $Version) {
    $xml = Get-Content (Join-Path $test 'application.xml') -Raw -Encoding UTF8
    if ($xml -match '<versionNumber>([^<]+)</versionNumber>') { $Version = $Matches[1] } else { $Version = 'dev' }
