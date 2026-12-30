@@ -2,6 +2,7 @@ package net.play5d.game.bvn.fighter.ctrler.ai
 {
    import flash.display.*;
    import flash.geom.*;
+   import net.play5d.game.bvn.Debugger;
    import net.play5d.game.bvn.fighter.FighterMain;
    
    public class FighterAILogicBase
@@ -26,6 +27,9 @@ package net.play5d.game.bvn.fighter.ctrler.ai
       private var _contOrder:Array = [];
       
       private var _AImain:MovieClip = null;
+      
+      /** 2026-10-27：getHitRange 抛错的“只记一次”标记（缺 AImain 的角色包会每帧抛 #1009，不能刷屏） */
+      private var _rangeErrLogged:Boolean = false;
       
       /**
        * 是否为 CRAZY 档（设置项 AI_level = 7，菜单 "CRAZY"/"疯狂"）。
@@ -176,12 +180,32 @@ package net.play5d.game.bvn.fighter.ctrler.ai
       
       protected function targetInRange(param1:String) : Boolean
       {
+         if(!Boolean(this._target))
+         {
+            return false;
+         }
          var _loc2_:Rectangle = this._target.getBodyArea();
          if(!_loc2_)
          {
             return false;
          }
-         var _loc3_:Rectangle = this._fighter.getHitRange(param1);
+         // 2026-10-27：角色包缺 AImain / 帧名时，FighterMC.initHitRange() 会抛 #1009
+         // （CLAUDE.md 已记过这个坑）。AI 判定是每帧调用的，抛一次就等于每帧刷一条错误，
+         // 所以这里兜住并退化为「判定不到」——由上层走距离回退，而不是让整条 render 链崩掉。
+         var _loc3_:Rectangle = null;
+         try
+         {
+            _loc3_ = this._fighter.getHitRange(param1);
+         }
+         catch(eRange:Error)
+         {
+            if(!this._rangeErrLogged)
+            {
+               this._rangeErrLogged = true;
+               try { Debugger.log("[AI] getHitRange 失败（走距离回退） key=" + param1 + " :" + eRange); } catch(_e:Error) {}
+            }
+            return false;
+         }
          if(!_loc3_)
          {
             return false;

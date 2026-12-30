@@ -1,4 +1,4 @@
-﻿package net.play5d.game.bvn.mob.screenpad
+package net.play5d.game.bvn.mob.screenpad
 {
    import flash.display.*;
    import flash.events.EventDispatcher;
@@ -407,6 +407,11 @@ private var _p1p2WasDown:Boolean = false;
       
       private function specialEnabled(param1:FighterMain) : Boolean
       {
+         // 换人模式(TAG)：辅助键就是换人键，就绪判据 = 换人槽（原辅助槽）满
+         if(GameMode.isTagMode())
+         {
+            return param1.fzqi >= param1.fzqiMax;
+         }
          if(param1.actionState == 21)
          {
             return param1.qi >= 100 && param1.hasEnergy(50);

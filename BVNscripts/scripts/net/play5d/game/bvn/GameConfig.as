@@ -89,6 +89,21 @@ package net.play5d.game.bvn
       public static const CLASH_TIE_PAUSE_LIGHT:int = 300;
       public static const CLASH_TIE_PAUSE_HEAVY:int = 400;
 
+      // ===== 2026-12-03 必杀/卍解动作看门狗（修「放完 Si 角色卡死」） =====
+      /** 自动动作看门狗总开关；若某人物包有超长定格被误收招，改 false 重编即可完全关掉（回合计时看门狗仍保留） */
+      public static const ACTION_WATCHDOG_ENABLED:Boolean = true;
+      /**
+       * 必杀/卍解/替身术等开放式动作的最长存活时间（秒）。
+       * 人物包靠帧脚本自己 `endBisha()/idle()` 收招；一旦漏调或被受击/KO 打断，
+       * 引擎没有任何出口（3.3 原版同样没有）。超时后强制 idle 并释放 bisha 场景。
+       * 正常必杀 < 6 秒，12 秒只兜底，不改变正常流程。
+       */
+      public static const ACTION_WATCHDOG_SECONDS:Number = 12;
+      /** 主时间轴连续不推进的毫秒数（4 秒）→ 判定动作卡死 */
+      public static const ACTION_STALL_MS:int = 4000;
+      /** 回合结束等待胜者离开 12/13/50 动作态的最长帧数（60fps≈1 秒） */
+      public static const GAME_END_WIN_WAIT_FRAMES:int = 60;
+
       public static const HURT_DAMPING_X:Number = 0.1;
       
       public static const HURT_DAMPING_Y:Number = 0.5;
@@ -213,13 +228,6 @@ package net.play5d.game.bvn
 
       /** 总开关。false = 完全回到没有兼容层的行为（用于 A/B 排查） */
       public static var GPU_FILTER_PROXY:Boolean = true;
-
-      /**
-       * 钢身/金身轮廓滤镜（EffectCtrl.startFilter → BitmapFilterView）总开关。
-       * 2026-11-12：手机端由「滤镜效果（实验功能）」写入；PC 端保持 true 不变。
-       * 关闭时只省略轮廓视图，钢身状态位与判定照常。
-       */
-      public static var FILTER_EFFECT_ENABLED:Boolean = true;
 
       /** 并发代理上限 */
       public static var FPROXY_MAX_PROXIES:int = 12;

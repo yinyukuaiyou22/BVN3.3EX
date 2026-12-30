@@ -29,9 +29,16 @@ package net.play5d.game.bvn.fighter.models
       
       public var checkDirect:Boolean = true;
       
+      /**
+       * 命中时把镜头拉到被击者身上（3.9 官方 HitVO.focusTarget）。
+       * 角色包在 defineAction(name, params) 里写 focusTarget:true 即可生效；
+       * 镜头会在该次时停（freeze）结束时由 EffectCtrl 收回。
+       */
+      public var focusTarget:Boolean = false;
+      
       public var currentArea:Rectangle;
       
-      private var _cloneKey:Array = ["id","owner","power","powerRate","hitType","isBreakDef","hitx","hity","hurtTime","hurtType","currentArea","checkDirect"];
+      private var _cloneKey:Array = ["id","owner","power","powerRate","hitType","isBreakDef","hitx","hity","hurtTime","hurtType","currentArea","checkDirect","focusTarget"];
       
       public function HitVO(param1:Object = null)
       {

@@ -3,6 +3,7 @@ package net.play5d.game.bvn.fighter.ctrler
    import flash.display.*;
    import flash.geom.Point;
    import flash.geom.Rectangle;
+   import flash.utils.getTimer;
    import net.play5d.game.bvn.*;
    import net.play5d.game.bvn.ctrl.*;
    import net.play5d.game.bvn.ctrl.game_ctrls.*;
@@ -53,6 +54,22 @@ package net.play5d.game.bvn.fighter.ctrler
       
       /** 拼招弹开窗口（30Hz 拍）：只封输入、不接管动画，归零时强制收招（2026-11-29） */
       private var _clashRecoilFrame:int = 0;
+
+      // ===== 2026-12-03 必杀动作看门狗 =====
+      /** 当前必杀态（12/13/50）已累计的活跃毫秒；菜单/长暂停不计 */
+      private var _superActiveMs:int = 0;
+      private var _superWatchState:int = 0;
+      private var _superWatchLastMs:int = 0;
+      /** 主时间轴帧号/标签连续未变化的毫秒数（全局看门狗按 60Hz 调，用毫秒更稳） */
+      private var _mcStuckMs:int = 0;
+      private var _mcStuckFrame:int = -1;
+      private var _mcStuckName:String = "";
+      /**
+       * 渲染链存活计数（FighterMC._curFrameCount，每次 renderAnimate 都会 +1）。
+       * 用它区分「真卡死」与「人物故意 stop() 定格/主帧不变但子 MC 在演」：
+       * 后者计数仍在涨，不触发看门狗。
+       */
+      private var _mcAliveFrameCount:int = -1;
 
       private var _isTouchFloor:Boolean = true;
       
@@ -258,6 +275,185 @@ package net.play5d.game.bvn.fighter.ctrler
          this._mc.stopRenderMainAnimate();
       }
       
+      /**
+       * 2026-12-03：动作看门狗（必杀/卍解/普通招式通用）。
+       *
+       * 人物包的必杀靠帧脚本自己 `endBisha()/idle()` 收招；被受击、KO、或人物包自身的
+       * `$mc_ctrler.stop()` 打断时，引擎原先没有任何出口 —— 表现是角色停在必杀动作、
+       * 每帧仍带着命中盒，暂停→继续只前进一帧。
+       *   - 任意「有动作」期间，主时间轴连续 6 秒没有任何帧号推进 → 强制收招；
+       *   - 必杀/卍解态（12/13/50）额外有 12 秒总时长上限，兜「在动但极慢」。
+       * 正常的普通招式/必杀都远短于这两个阈值，不会误伤。
+       */
+      public function watchAction(now:int = 0) : void
+      {
+         if(this._fighter == null)
+         {
+            return;
+         }
+         if(!GameConfig.ACTION_WATCHDOG_ENABLED)
+         {
+            return;
+         }
+         if(now <= 0)
+         {
+            now = getTimer();
+         }
+         var st:int = int(this._fighter.actionState);
+         var isSuper:Boolean = st == 12 || st == 13 || st == 50;
+         var inAction:Boolean = isSuper || this._doingAction != null || this._doingAirAction != null;
+         if(!inAction)
+         {
+            this._superWatchState = 0;
+            this._superActiveMs = 0;
+            this._superWatchLastMs = 0;
+            this._mcStuckMs = 0;
+            this._mcStuckFrame = -1;
+            this._mcStuckName = "";
+            this._mcAliveFrameCount = -1;
+            return;
+         }
+         var delta:int = 0;
+         if(this._superWatchState == st && this._superWatchLastMs > 0)
+         {
+            delta = now - this._superWatchLastMs;
+            // >1s 的间隔视为菜单/切后台一类的外部暂停，不计入动作存活时间
+            if(delta < 0 || delta > 1000)
+            {
+               delta = 0;
+            }
+         }
+         if(this._superWatchState != st)
+         {
+            this._superActiveMs = 0;
+            this._mcStuckMs = 0;
+            this._mcStuckFrame = -1;
+            this._mcStuckName = "";
+            this._mcAliveFrameCount = -1;
+         }
+         this._superWatchState = st;
+         this._superWatchLastMs = now;
+         this._superActiveMs += delta;
+         var changed:Boolean = false;
+         if(this._mc != null)
+         {
+            var f:int = this._mc.getCurrentFrame();
+            var nm:String = this._mc.currentFrameName;
+            // 渲染链还在推进（哪怕主帧被 stop() 定住、子 MC 在演）就不算卡死
+            var fc:int = this._mc.getCurrentFrameCount();
+            if(f != this._mcStuckFrame || nm != this._mcStuckName || fc != this._mcAliveFrameCount)
+            {
+               this._mcStuckFrame = f;
+               this._mcStuckName = nm;
+               this._mcAliveFrameCount = fc;
+               this._mcStuckMs = 0;
+               changed = true;
+            }
+         }
+         if(!changed && delta > 0)
+         {
+            this._mcStuckMs += delta;
+         }
+         var maxMs:int = Math.round(GameConfig.ACTION_WATCHDOG_SECONDS * 1000);
+         if((isSuper && this._superActiveMs >= maxMs) || this._mcStuckMs >= GameConfig.ACTION_STALL_MS)
+         {
+            this.forceEndStuckAction("watchdog state=" + st + " mc=" + this._mcStuckName + "#" + this._mcStuckFrame + " renderMain=" + (this._mc != null ? this._mc.isRenderMainAnimate : false) + " stuckMs=" + this._mcStuckMs + " ms=" + this._superActiveMs);
+         }
+      }
+
+      /**
+       * 2026-12-03：强制结束卡死的动作态（看门狗 / 回合结束共用）。
+       * 只清引擎侧状态并释放必杀场景，不修改人物包；正常流程不会调用。
+       */
+      public function forceEndStuckAction(param1:String = "") : void
+      {
+         if(this._fighter == null)
+         {
+            return;
+         }
+         try
+         {
+            Debugger.log("【动作看门狗】强制收招 id=" + this._fighter.id
+               + " state=" + this._fighter.actionState
+               + " act=" + this._doingAction
+               + " mc=" + (this._mc != null ? this._mc.currentFrameName + "#" + this._mc.getCurrentFrame() : "null")
+               + " label=" + (this._mc != null ? this._mc.getCurrentLabel() : "")
+               + " renderMain=" + (this._mc != null ? this._mc.isRenderMainAnimate : false)
+               + " stuckMs=" + this._mcStuckMs
+               + " ms=" + this._superActiveMs
+               + " reason=" + param1);
+         }
+         catch(logErr:Error)
+         {
+         }
+         this._superWatchState = 0;
+         this._superActiveMs = 0;
+         this._superWatchLastMs = 0;
+         this._mcStuckMs = 0;
+         this._mcStuckFrame = -1;
+         this._mcStuckName = "";
+         this._mcAliveFrameCount = -1;
+         this._clashRecoilFrame = 0;
+         this._clashLinkFrame = 0;
+         this._ghostStepIng = false;
+         this._ghostStepFrame = 0;
+         this._tagFreezeIng = false;
+         this._moveTargetParam = null;
+         this._moveTargetLocked = false;
+         this._defenseHoldFrame = 0;
+         this._hurtHoldFrame = 0;
+         this._hurtStuckFrame = 0;
+         if(this._action != null)
+         {
+            this._action.isHurtFlying = false;
+            this._action.isHurting = false;
+            this._action.isDefenseHiting = false;
+            this._action.hitTarget = null;
+            this._action.hitTargetChecker = null;
+         }
+         try
+         {
+            EffectCtrl.I.forceEndScene(this._fighter);
+         }
+         catch(sceneErr:Error)
+         {
+         }
+         if(this._mc != null)
+         {
+            try
+            {
+               this._mc.stopHurtFly();
+               this._mc.resumeRenderMainAnimate();
+            }
+            catch(mcErr:Error)
+            {
+            }
+         }
+         try
+         {
+            this.idle();
+         }
+         catch(idleErr:Error)
+         {
+            try
+            {
+               this._fighter.actionState = 0;
+            }
+            catch(e:Error)
+            {
+            }
+         }
+         // 人物包的持久攻击体（wall/bj 等）不会随 idle 自动消失；强制收招时一并清掉，
+         // 否则它们仍会每帧直接 beHit，把对手继续钉在受击态。
+         try
+         {
+            GameCtrl.I.removeAttackersOf(this._fighter);
+         }
+         catch(atkErr:Error)
+         {
+         }
+      }
+
       public function dash(param1:Number = 3) : void
       {
          this._action.isDashing = true;

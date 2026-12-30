@@ -2,6 +2,7 @@ package net.play5d.game.bvn.ctrl.game_ctrls
 {
    import flash.events.*;
    import flash.geom.*;
+   import flash.utils.getTimer;
    import net.play5d.game.bvn.*;
    import net.play5d.game.bvn.ctrl.*;
    import net.play5d.game.bvn.data.*;
@@ -88,6 +89,15 @@ import net.play5d.game.bvn.utils.*;
          return this._fighterEventCtrl.getAttacker(param1,param2);
       }
       
+      /** 2026-12-03：强制收招时清掉该角色的全部攻击体（wall/bj 等持久 beHit 源）。 */
+      public function removeAttackersOf(param1:Object) : void
+      {
+         if(this._fighterEventCtrl != null)
+         {
+            this._fighterEventCtrl.removeAttackersOf(param1);
+         }
+      }
+
       public function setRenderHit(param1:Boolean) : void
       {
          if(Boolean(this._mainLogicCtrl))
@@ -802,6 +812,9 @@ import net.play5d.game.bvn.utils.*;
             return;
          }
          ++this.renderFrame;
+         // 2026-12-03：动作看门狗。必须放在 !_isRenderGame 早退之前 —— 角色卡死时
+         // 可能连 renderAnimate 都不再被调用（只靠 justRender 维持），按帧遍历精灵才兜得住。
+         this.tickFighterWatchdog();
          EffectCtrl.I.render();
          this.gameState.render();
          // 换人模式(TAG)：换人必须在 sprite 迭代之外执行，且空中换人的时停计数也要在
@@ -852,6 +865,45 @@ import net.play5d.game.bvn.utils.*;
          }
       }
       
+      /**
+       * 2026-12-03：每帧遍历角色，驱动 FighterMcCtrler 的动作看门狗。
+       * 不依赖 renderAnimate（角色卡死时它可能整条链都不再被调用）。
+       */
+      private function tickFighterWatchdog() : void
+      {
+         if(this.gameState == null)
+         {
+            return;
+         }
+         var list:Vector.<IGameSprite> = this.gameState.getGameSprites();
+         if(list == null || list.length < 1)
+         {
+            return;
+         }
+         // 看门狗可能触发 forceEndStuckAction → removeGameSprite，不能在原 Vector 上边遍历边删
+         list = list.concat();
+         var now:int = getTimer();
+         var i:int = 0;
+         while(i < list.length)
+         {
+            var sp:IGameSprite = list[i];
+            if(sp is FighterMain && !sp.isDestoryed())
+            {
+               var fm:FighterMain = sp as FighterMain;
+               var ctr:FighterCtrler = fm.getCtrler();
+               if(ctr != null)
+               {
+                  var mc:FighterMcCtrler = ctr.getMcCtrl();
+                  if(mc != null)
+                  {
+                     mc.watchAction(now);
+                  }
+               }
+            }
+            i++;
+         }
+      }
+
       private function checkRenderAnimate() : void
       {
          if(this._renderAnimateGap > 0)

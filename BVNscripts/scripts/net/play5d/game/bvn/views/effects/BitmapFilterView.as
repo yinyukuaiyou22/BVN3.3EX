@@ -25,6 +25,14 @@ package net.play5d.game.bvn.views.effects
       
       private var _bitmapFrame:int;
       
+      /**
+       * 2026-12-01：动作名也进缓存键。
+       * 只比 _curFrameCount 时，换动作后帧号很容易撞上（两个动作都跑到第 5 帧），
+       * 这里会误判「姿势没变」不重烘，发光位图停在旧动作上 —— 真机表现就是
+       * 「刚身/金身的光晕残留一阵子，动作变了光还是老的」。
+       */
+      private var _bitmapFrameName:String = null;
+      
       private var _targetDisplay:DisplayObject;
       
       private var _targetBounds:Rectangle;
@@ -89,15 +97,17 @@ package net.play5d.game.bvn.views.effects
          if(Boolean(this._targetFighter))
          {
             _loc1_ = int(this._targetFighter.getMC().getCurrentFrameCount());
+            var frameName:String = this._targetFighter.getMC().currentFrameName;
             // 2026-10-26：判据必须带上"_targetBounds 已经算过"。
             // 首次渲染时 getCurrentFrameCount() 可能正好是 0（等于 _bitmapFrame 的初值），
             // 于是这里早退、_targetBounds 保持 null，紧接着 render() 里读 _targetBounds.x
             // 就抛 #1009 —— 真机日志里那条 "RENDER_ERR ... BitmapFilterView/render" 就是它。
-            if(_loc1_ == this._bitmapFrame && Boolean(this._targetBounds))
+            if(_loc1_ == this._bitmapFrame && frameName == this._bitmapFrameName && Boolean(this._targetBounds))
             {
                return;
             }
             this._bitmapFrame = _loc1_;
+            this._bitmapFrameName = frameName;
          }
          if(Boolean(this._bitmap.bitmapData))
          {

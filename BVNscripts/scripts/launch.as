@@ -30,7 +30,15 @@ package
       public static var FULL_SCREEN_SIZE:Point = new Point();
       
       private static const DEBUG_PANEL_ENABLED:Boolean = false;
-      
+
+      /**
+       * 临时调试开关：失焦时不暂停。
+       * 用途：PC 端后台验证 HUD —— AIR 窗口失焦会走 MobileCtrler.pause()（System.pause + 暂停框），
+       * 导致后台抓图/点击时游戏整个停住。打开后可以在不抢用户焦点的前提下跑完整流程。
+       * **交付前必须改回 false。**
+       */
+      private static const DEBUG_NO_PAUSE_ON_DEACTIVATE:Boolean = false;
+
       private var _mainGame:MainGame;
       
       private var _gameSprite:Sprite;
@@ -139,7 +147,10 @@ package
          if(param1.type == "deactivate")
          {
             Debugger.flushLogFile();
-            MobileCtrler.I.pause();
+            if(!DEBUG_NO_PAUSE_ON_DEACTIVATE)
+            {
+               MobileCtrler.I.pause();
+            }
          }
          else
          {

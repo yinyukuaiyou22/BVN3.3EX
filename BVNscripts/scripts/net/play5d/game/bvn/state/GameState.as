@@ -55,12 +55,6 @@ package net.play5d.game.bvn.state
        */
       private var _cameraDefaultZoom:Number = 2;
       
-      /** 拼招定格镜头的保持帧数（30Hz 拍）；归零时收镜（2026-11-29） */
-      private var _clashCamHold:int = 0;
-
-      /** 拼招定格前 autoZoom 的原值；定格期间关掉自动夹取，收镜时还原 */
-      private var _clashAutoZoomPrev:Boolean = true;
-
       public var gameUI:GameUI;
       
       public function GameState()
@@ -191,6 +185,16 @@ package net.play5d.game.bvn.state
          if(Boolean(this._map.frontLayer))
          {
             this._gameLayer.addChild(this._map.frontLayer);
+         }
+         // 2026-12-03：图层被移出 mapMc 后，老人物包仍按 3.3 的结构访问
+         // getMap().mapMc.map / .front / getMap().bgLayer —— 补回同名引用，
+         // 否则帧脚本抛 #1010，nextFrame 回滚到坏帧，动作永远收不了尾。
+         try
+         {
+            this._map.bindLegacyAlias();
+         }
+         catch(mapAliasErr:Error)
+         {
          }
          this._cameraFocus = [];
          var _isDuo:Boolean = GameMode.isDuoMode() || GameMode.is1v2Mode();
@@ -393,55 +397,6 @@ package net.play5d.game.bvn.state
       }
       
       /**
-       * 拼招「同时」的短暂特写：镜头对准双方并拉近（2026-11-29）。
-       * owner 用 ENGINE —— GameCameraFocusWatch 不接管，由调用方在定格结束时 cameraResume()。
-       */
-      public function cameraFocusClash(param1:DisplayObject, param2:DisplayObject) : void
-      {
-         var _loc3_:int = GameConfig.CAMERA_TWEEN_SPD / GameConfig.SPEED_PLUS_DEFAULT;
-         if(!this.camera)
-         {
-            return;
-         }
-         var _loc4_:Array = [];
-         if(Boolean(param1))
-         {
-            _loc4_.push(param1);
-         }
-         if(Boolean(param2))
-         {
-            _loc4_.push(param2);
-         }
-         // autoZoom 每帧按包围盒重算并夹到 [autoZoomMin, autoZoomMax]（默认 2.5），
-         // 不关掉的话 setZoom(3) 下一帧就被压回去 —— 这是「有设定但看不出缩放」的原因。
-         if(this._clashCamHold <= 0)
-         {
-            this._clashAutoZoomPrev = this.camera.autoZoom;
-         }
-         this.camera.autoZoom = false;
-         this.camera.focus(_loc4_,false,GameCamera.FOCUS_OWNER_ENGINE);
-         this.camera.setZoom(5);
-         this.camera.tweenSpd = _loc3_;
-      }
-
-      /** 拼招定格镜头的保持帧数：到点后由 render() 收镜（30Hz 拍，15 拍≈0.5s）。 */
-      public function holdClashCamera(param1:int) : void
-      {
-         this._clashCamHold = param1;
-      }
-
-      /** 拼招定格镜头结束：还原 autoZoom 并收回双方镜头。 */
-      public function cameraResumeFromClash() : void
-      {
-         if(this.camera)
-         {
-            this.camera.autoZoom = this._clashAutoZoomPrev;
-         }
-         this._clashCamHold = 0;
-         this.cameraResume();
-      }
-
-      /**
        * 更新聚焦对象（3.9 官方 GameStage.updateCameraFocus）。
        * 换人 / 增员后调用：把 _cameraFocus 整个换掉并把倍率拉回 2。
        */
@@ -594,14 +549,6 @@ package net.play5d.game.bvn.state
       public function render() : void
       {
          var _loc1_:Rectangle = null;
-         if(this._clashCamHold > 0)
-         {
-            --this._clashCamHold;
-            if(this._clashCamHold <= 0)
-            {
-               this.cameraResumeFromClash();
-            }
-         }
          // 镜头看门狗必须先于 camera.render()：撤销动作改的是 focus 数组，同一帧就能生效
          if(Boolean(this._cameraFocusWatch))
          {

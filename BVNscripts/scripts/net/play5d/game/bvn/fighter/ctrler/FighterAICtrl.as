@@ -1,6 +1,8 @@
 package net.play5d.game.bvn.fighter.ctrler
 {
    import net.play5d.game.bvn.ctrl.game_ctrls.*;
+   import net.play5d.game.bvn.data.GameMode;
+   import net.play5d.game.bvn.fighter.FighterActionState;
    import net.play5d.game.bvn.fighter.FighterMain;
    import net.play5d.game.bvn.fighter.ctrler.ai.*;
    import net.play5d.game.bvn.interfaces.*;
@@ -203,6 +205,32 @@ package net.play5d.game.bvn.fighter.ctrler
       public function ghostJumpDown() : Boolean
       {
          return this._AIlogic.ghostJumpDowm;
+      }
+      
+      /**
+       * 换人模式(TAG)的 AI 换人策略：换人槽满 + 地面站立 + 血量低于 45% 时换人。
+       * 换完槽归零，因此天然只触发一次；AI 不做空中换人（要额外扣 60 气，不划算）。
+       */
+      public function tagSwitch() : Boolean
+      {
+         if(!GameMode.isTagMode() || !Boolean(this.fighter) || !Boolean(this._AIlogic))
+         {
+            return false;
+         }
+         if(this.fighter.fzqi < this.fighter.fzqiMax)
+         {
+            return false;
+         }
+         if(Boolean(this.fighter.isInAir))
+         {
+            return false;
+         }
+         if(this.fighter.actionState != FighterActionState.NORNAL)
+         {
+            return false;
+         }
+         var _loc1_:Number = this.fighter.hpMax > 0 ? this.fighter.hp / this.fighter.hpMax : 1;
+         return _loc1_ < 0.45;
       }
    }
 }

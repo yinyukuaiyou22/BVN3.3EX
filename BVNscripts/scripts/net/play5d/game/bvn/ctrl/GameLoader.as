@@ -440,6 +440,17 @@ var loadComplete:* = function(param1:DisplayObject):void
             lastRow = 0;
             lastCol = hc - 1;
          }
+         // 预先取「第 0 行各列」的实际 offset。它已经含了
+         // <row offset="435,0"> 与 <item offset="-135,0"> 的合成值，
+         // 直接复用才能让追加行与原生行落在同一竖列上。
+         var colOffMap:Object = {};
+         for each(item in list.list)
+         {
+            if(item && item.y == 0 && item.offset && colOffMap[item.x] == null)
+            {
+               colOffMap[item.x] = item.offset;
+            }
+         }
          var added:int = 0;
          for each(var fighter:FighterVO in FighterModel.I.getAllFighters())
          {
@@ -451,13 +462,11 @@ var loadComplete:* = function(param1:DisplayObject):void
                lastCol = 0;
                lastRow++;
             }
-            // 必须带与 select.xml 相同的列偏移。实测 HCount=5、gapX=190（游戏坐标），
-            // 而 select.xml 每行是用 <item offset="-135,0"> 递减 135 紧排的 ——
-            // 不给 offset 的话追加出来的行会被 gapX 拉开成 4 列散排（真机现象：
-            // 「只对了一页，后面都是这样的」）。
-            var colOffs:Array = [0,-135,-271,-406,-539];
-            var offX:Number = lastCol < colOffs.length ? Number(colOffs[lastCol]) : Number(lastCol * -135);
-            list.list.push(new SelectCharListItemVO(lastCol,lastRow,fighter.id,new Point(offX,0)));
+            // 2026-11-12：列偏移必须复用第 0 行同列的 offset。
+            // 之前硬编码 [0,-135,-271,-406,-539] 只补了 <item offset>，
+            // 漏掉每行开头的 <row offset="435,0"> ⇒ 追加出来的整块偏左
+            // （真机现象：「后面几页变成左边了要右边的」）。
+            list.list.push(new SelectCharListItemVO(lastCol,lastRow,fighter.id,colOffMap[lastCol] as Point));
             seen[fighter.id] = true;
             added++;
             Debugger.log("[GameLoader] External fighter appended to select index:", fighter.id, "cell", lastCol + "," + lastRow);

@@ -71,6 +71,12 @@ package net.play5d.game.bvn.ctrl.game_ctrls
          var _loc2_:FighterMain = param1.fighter as FighterMain;
          var _loc3_:GameRunFighterGroup = _loc2_.team.id == 1 ? GameCtrl.I.gameRunData.p1FighterGroup : GameCtrl.I.gameRunData.p2FighterGroup;
          var _loc4_:Assister = _loc3_.fuzhu;
+         // 换人模式(TAG)没有辅助角色：fuzhu 为 null。这里必须早退，
+         // 否则任何残留的 ADD_ASSISTER 都会在 setOwner 处 #1009 打断整条事件链。
+         if(!_loc4_)
+         {
+            return;
+         }
          _loc4_.setOwner(_loc2_);
          _loc4_.direct = _loc2_.direct;
          _loc4_.x = _loc2_.x - 30 * _loc4_.direct;
@@ -109,6 +115,36 @@ package net.play5d.game.bvn.ctrl.game_ctrls
          return null;
       }
       
+      /**
+       * 2026-12-03：强制收招时移除某个角色名下的全部攻击体（wall/bj 这一类
+       * 每帧直接 beHit 的持久攻击体）。人物包漏收时它们会一直留在场上，
+       * 即使角色已经 idle，仍会每帧命中并把对手钉在受击态。
+       */
+      public function removeAttackersOf(param1:Object) : void
+      {
+         var i:int = this._attackers.length - 1;
+         while(i >= 0)
+         {
+            var a:FighterAttacker = this._attackers[i];
+            if(a == null)
+            {
+               this._attackers.splice(i,1);
+            }
+            else if(a.getOwner() == param1)
+            {
+               this._attackers.splice(i,1);
+               try
+               {
+                  GameCtrl.I.removeGameSprite(a);
+               }
+               catch(e:Error)
+               {
+               }
+            }
+            i--;
+         }
+      }
+
       private function onHitTarget(param1:FighterEvent) : void
       {
          this.addHits(param1.fighter as FighterMain,param1.params.target);

@@ -505,17 +505,12 @@ package net.play5d.game.bvn.ctrl.game_ctrls
             _loc4_.doClashRecoil(_loc5_,param1.rectBtoA,param1.hitB,_loc7_);
             _loc5_.doClashRecoil(_loc4_,param1.rectAtoB,param1.hitA,_loc7_);
             // 定格复用引擎现成的 EffectCtrl.freeze（内部 GameCtrl.pause 无参 = 只停渲染，不弹暂停菜单）。
-            // 闪光只在重击；镜头只在「重击 + 击倒」时拉近（缩放到 5），其余不动镜头。
+            // 闪光只在重击。2026-12-01 用户定：拼招「同时」只做正常停顿 + 弹开，**不动镜头**
+            // （原先重击+击倒会 cameraFocusClash 拉到 5 倍并保持 15 拍，主观上像慢镜头）。
             var _loc6_:int = _loc7_ ? GameConfig.CLASH_TIE_PAUSE_HEAVY : GameConfig.CLASH_TIE_PAUSE_LIGHT;
             if(_loc7_)
             {
                EffectCtrl.I.shine(16777215,0.35);
-            }
-            if(_loc7_ && param1.hitA.hurtType == 1 && Boolean(GameCtrl.I.gameState))
-            {
-               GameCtrl.I.gameState.cameraFocusClash(_loc4_.getDisplay(),_loc5_.getDisplay());
-               // 定格期间世界暂停、镜头不渲染，焦距要等恢复后才生效：保持 15 拍（≈0.5s）再收镜。
-               GameCtrl.I.gameState.holdClashCamera(15);
             }
             EffectCtrl.I.freeze(_loc6_);
          }

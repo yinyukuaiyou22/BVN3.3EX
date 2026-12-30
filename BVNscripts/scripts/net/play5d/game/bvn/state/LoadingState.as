@@ -153,6 +153,12 @@ package net.play5d.game.bvn.state
                "id":"fuzhu"
             }
          }];
+         // 换人模式（TAG）不召唤辅助，直接不加载辅助资源（省一次 SWF 加载 + 避免空 fuzhu）
+         if(GameMode.isTagMode())
+         {
+            assisters = [];
+            Debugger.log("[TAG] 加载阶段跳过辅助角色");
+         }
          while(i < fighters.length)
          {
             o = fighters[i];

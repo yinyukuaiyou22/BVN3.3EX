@@ -1054,6 +1054,26 @@ import net.play5d.game.bvn.mob.views.ViewManager;
          }
       }
       
+      /**
+       * 换人模式（TAG）专用：本模式不使用召唤辅助，因此跳过辅助选择环节，
+       * 清掉残留的辅助 ID 后直接进地图选择（否则 LoadingState 仍会去加载辅助资源，
+       * 而 GameRunFighterGroup.fuzhu 在上场时是 null，属于白加载 + 空引用风险）。
+       */
+      private function skipAssistToMap() : void
+      {
+         Debugger.log("[TAG] 跳过辅助选择环节");
+         if(Boolean(GameData.I.p1Select))
+         {
+            GameData.I.p1Select.fuzhu = null;
+         }
+         if(Boolean(GameData.I.p2Select))
+         {
+            GameData.I.p2Select.fuzhu = null;
+         }
+         this.fadOutList(this.initMap);
+         this._curStep = 5;
+      }
+
       public function nextStep() : void
       {
          switch(this._curStep)
@@ -1071,6 +1091,10 @@ import net.play5d.game.bvn.mob.views.ViewManager;
                   this._p2Slt.inputType = "P1";
                   this._curStep = 2;
                }
+               else if(GameMode.isTagMode())
+               {
+                  this.skipAssistToMap();
+               }
                else
                {
                   this.fadOutList(this.initAssist);
@@ -1078,8 +1102,15 @@ import net.play5d.game.bvn.mob.views.ViewManager;
                }
                break;
             case 2:
-               this.fadOutList(this.initAssist);
-               this._curStep = 3;
+               if(GameMode.isTagMode())
+               {
+                  this.skipAssistToMap();
+               }
+               else
+               {
+                  this.fadOutList(this.initAssist);
+                  this._curStep = 3;
+               }
                break;
             case 3:
                if(GameMode.isVsCPU())

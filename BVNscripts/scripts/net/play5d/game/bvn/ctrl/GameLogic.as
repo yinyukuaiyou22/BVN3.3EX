@@ -361,6 +361,73 @@ package net.play5d.game.bvn.ctrl
          }
          param1.isAlive = true;
       }
+
+      /**
+       * 换人模式（TAG）专用：一队一个共享血池。
+       *
+       * 上限 = 两名角色**各自默认最大血**之和（customHpMax 优先，否则 FIGHTER_HP_MAX），
+       * 气 = 两名角色默认初气之和（2 × initialQi）并封顶 qiMax，能量与换人槽回满。
+       * 前置条件：两人的 FighterMain.initlize() 必须都已执行 —— customHpMax 是角色 SWF 在
+       * 初始化时通过 $fighter_ctrler.hp 写进来的，没初始化就读不到默认值。
+       */
+      public static function resetTagTeamHP(param1:GameRunFighterGroup) : void
+      {
+         if(!param1)
+         {
+            return;
+         }
+         var _loc2_:Number = 1;
+         if(Boolean(GameMode.isAcrade()) && Boolean(MessionModel.I.getCurrentMessionStage()))
+         {
+            _loc2_ = Number(MessionModel.I.getCurrentMessionStage().hpRate);
+         }
+         var _loc3_:Number = 0;
+         // 诊断串：谁贡献了多少血（"hpmax=1000" 这类异常一眼能看出是少算了一人还是 fighterHP 被调过）
+         var _loc5_:String = "";
+         var _loc6_:Number = 0;
+         if(Boolean(param1.fighter1))
+         {
+            _loc6_ = tagOwnHpMax(param1.fighter1) * GameData.I.config.fighterHP * _loc2_;
+            _loc3_ += _loc6_;
+            _loc5_ += (param1.fighter1.data ? param1.fighter1.data.id : "?") + "=" + _loc6_ + ";";
+         }
+         if(Boolean(param1.fighter2))
+         {
+            _loc6_ = tagOwnHpMax(param1.fighter2) * GameData.I.config.fighterHP * _loc2_;
+            _loc3_ += _loc6_;
+            _loc5_ += (param1.fighter2.data ? param1.fighter2.data.id : "?") + "=" + _loc6_ + ";";
+         }
+         if(_loc3_ <= 0)
+         {
+            _loc3_ = GameConfig.FIGHTER_HP_MAX * GameData.I.config.fighterHP * _loc2_;
+            _loc5_ += "[FALLBACK]";
+         }
+         var _loc4_:Number = GameData.I.config.initialQi * 2;
+         if(Boolean(param1.fighter1))
+         {
+            applyTagSharedPool(param1.fighter1,_loc3_,_loc4_);
+         }
+         if(Boolean(param1.fighter2))
+         {
+            applyTagSharedPool(param1.fighter2,_loc3_,_loc4_);
+         }
+         Debugger.log("[TAG] 共享池重置 hpmax=" + _loc3_ + " qi=" + _loc4_ + " fighterHP=" + GameData.I.config.fighterHP + " rate=" + _loc2_ + " 贡献[" + _loc5_ + "]");
+      }
+
+      private static function tagOwnHpMax(param1:FighterMain) : Number
+      {
+         return param1.customHpMax > 0 ? param1.customHpMax : GameConfig.FIGHTER_HP_MAX;
+      }
+
+      private static function applyTagSharedPool(param1:FighterMain, param2:Number, param3:Number) : void
+      {
+         param1.hp = param1.hpMax = param2;
+         param1.isAlive = true;
+         param1.qi = Math.min(param1.qiMax,param3);
+         param1.energy = param1.energyMax;
+         param1.energyOverLoad = false;
+         param1.fzqi = param1.fzqiMax;
+      }
       
       public static function setMessionEnemyAttack(param1:FighterMain) : void
       {
