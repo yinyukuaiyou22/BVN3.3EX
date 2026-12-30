@@ -87,6 +87,7 @@ doc/
 │   ├── README.md
 │   └── ADR-001-单页窗口与翻页交互.md
 ├── plans/                        实施计划
+│   ├── 2026-12-30-camera-flash-quality.md         镜头设置的特效闪光开关与基础设置画质去重
 │   ├── 2026-09-07-选人界面工具-单页窗口与翻页.md
 │   ├── game-faithful-vertical-pagination_plan.md   工具垂直分页对齐游戏内（原 .trae/documents/）
 │   ├── refimg-layering-fix-plan.md                 工具参考图图层修正（原 .trae/documents/）
@@ -139,6 +140,7 @@ doc/
 | 改选人界面 / 查已有回归用例 | [`select-regression-matrix.md`](select-regression-matrix.md)（改 `SelectFighterItem/SelectFighterStage/SelectStageConfigVO/MenuBtn` 时同步刷行号） |
 | **查"这批改了什么" / 补开发记录** | [`runtime-pitfalls.md`](runtime-pitfalls.md) **§9 开发日志**（按日期倒序，只记结论 + 指向） |
 | 选人界面排版工具的形成过程 | [`plans/`](plans/)（4 份计划）+ `选人界面排版工具/` 自带文档 |
+| 镜头设置的特效闪光开关、帧数与画质重复排查 | [实施与验收计划](plans/2026-12-30-camera-flash-quality.md) |
 
 ## 3. 相关但不在 `doc/` 下的文档
 
