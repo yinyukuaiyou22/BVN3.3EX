@@ -444,28 +444,9 @@ package net.play5d.game.bvn.mob
                "value":1
             }],
             "optoinKey":"screenMode"
-         },{
-            "txt":"GRAPHICS QUALITY",
-            "cn":"游戏画质",
-            "options":[{
-               "label":"30",
-               "cn":"30帧",
-               "value":"low"
-            },{
-               "label":"60",
-               "cn":"60帧",
-               "value":"medium"
-            },{
-               "label":"60M",
-               "cn":"60中",
-               "value":"high"
-            },{
-               "label":"60H",
-               "cn":"60高",
-               "value":"best"
-            }],
-            "optoinKey":"quality"
          }];
+         // 2026-12-30：原末尾「GRAPHICS QUALITY / 游戏画质」行与 CAMERA CFG 的 QUALITY 重复（同为 bound quality，四档值相同）。
+         // 画质只在 CAMERA CFG 维护一份；这里删除后本页行数由 9 → 8（+APPLY），滚动范围由 SetBtnGroup 按实际行数自适应。
       }
       
       /**
@@ -614,7 +595,9 @@ package net.play5d.game.bvn.mob
       /**
        * 相机与画质页数据（2026-11-18 新增）。
        * 第 1 项无 options，是「一键切换原版/增强镜头」总开关，由 CameraState 按 selectedLabel 处理；
-       * 其后为 3 个镜头项 + 从设置页搬来的画质项（全项目只此一份，另一处已删）。
+       * 其后为 3 个镜头项 + 画质项 QUALITY + 特效闪光 FLASH FX + 滤镜效果 FILTER FX。
+       * 画质只有本页一份（2026-12-30 前 GAME CFG 末尾的「GRAPHICS QUALITY」重复行已实际删除；
+       * 存档键仍为 quality，取值 low/medium/high/best 不变，旧存档读回后本页回显不变）。
        */
       public function getCameraMenu() : Array
       {
@@ -831,14 +814,13 @@ package net.play5d.game.bvn.mob
       {
          // 2026-10-23 GPU 滤镜代理层：画质档位直接决定并发代理数/每帧烘焙预算
          FilterProxyManager.I.applyQualityPreset(param1.quality);
-         // 2026-11-12 手机端「滤镜效果（实验功能）」：一个存档字段总控
-         // ①通用 GPU 滤镜代理 ②钢身/金身轮廓视图。PC 端不进入这里，
-         // 保持既有 GPU 代理行为与 FILTER_EFFECT_ENABLED 默认值。
+         // 2026-11-12 手机端「滤镜效果（实验功能）」：只控通用 GPU 滤镜代理。
+         // 2026-12-01：不再控钢身/金身轮廓视图 —— 关掉代理后手机端金身完全不发光，
+         // 与「关掉优化仍按原版展示」冲突（EffectCtrl.startFilter 已解绑该开关）。
          if(GameConfig.IS_MOBILE)
          {
-            GameConfig.FILTER_EFFECT_ENABLED = param1.filterEffect;
             FilterProxyManager.I.setEnabled(param1.filterEffect);
-            Debugger.logFold("FILTER_FX.mobile","enabled=" + param1.filterEffect);
+            Debugger.logFold("FILTER_FX.mobile","proxy=" + param1.filterEffect);
          }
          Debugger.logFold("applyConfig");
          switch(param1.quality)
