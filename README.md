@@ -1,86 +1,46 @@
 # BVN 3.3EX
 
-基于 BVN 3.3 的 ActionScript 3 / AIR 扩展项目。仓库提供主程序源码、编译所需的内嵌界面资源和辅助工具。构建主程序不需要人物包。实际对战还需要另备兼容的人物、辅助、地图、音效及配置。
+> 基于 BVN 3.3 的 ActionScript 3 / AIR 横版格斗扩展版，支持 Android 实机与 Windows 调试运行。
 
-## 相对原版的主要扩展
+![Release](https://img.shields.io/github/v/release/yinyukuaiyou22/BVN3.3EX)
+![Platform](https://img.shields.io/badge/platform-Android%20%7C%20Windows-2f81f7)
 
-| 模块 | 使用方式 |
+## 功能亮点
+
+- **双页选人**：左右书页各 4×4 格，支持跨书脊移动、分类筛选、名字或 ID 搜索与子角色展开。
+- **角色子框**：一个主格关联多个变体，手机长按展开，也支持手柄特殊键。
+- **TAG 与多人对战**：支持队伍切人，战斗界面显示队伍成员与当前角色，屏幕按键随控制方切换。
+- **拼招与 AI**：轻重击拼招定格、弹开与镜头反馈；HELL、CRAZY 随机纽带加入触发间隔。
+- **多端输入**：支持触控、键盘与手柄，手柄键位可在设置中逐键录制。
+- **画质与特效**：镜头设置提供四档画质与独立的特效闪光开关。
+- **外置资源**：人物、地图、头像、音乐均可从外置目录读取并覆盖内置资源。
+
+## 下载与安装
+
+前往 [Releases](https://github.com/yinyukuaiyou22/BVN3.3EX/releases) 下载最新的**最低资源版 APK**。
+
+最低资源版只内置主程序、基础音效与 2 个人物、2 个辅助、2 张地图的示范内容，其余内容从外置资源目录读取，适合自行整理和更新资源包。
+
+安装方式、外置资源目录与包名说明见 [安装与发布说明](docs/01-安装与发布说明.md)。
+
+## 使用文档
+
+| 文档 | 内容 |
 | --- | --- |
-| 双页选人 | 每屏左右各 4×4 格。通过页角熊爪翻页，方向键可以跨书脊移动。首尾屏不会上下回绕。 |
-| 角色子框 | 一个主格可关联多个变体。手机长按展开，支持手柄特殊键。 |
-| TAG 与多人对战 | 支持队伍切人，战斗界面显示队伍成员和当前角色，屏幕按键按控制方切换。 |
-| 拼招与 AI | 区分轻重击定格和弹开效果，避免连续帧重复判定。HELL、CRAZY 的随机纽带加入触发间隔。 |
-| 输入与资源 | 支持触控、键盘和手柄。外部资源可覆盖内置资源，方便独立更新人物包。 |
+| [安装与发布说明](docs/01-安装与发布说明.md) | 安装、更新、最低资源版与完整版区别 |
+| [外置资源目录与配置](docs/02-外置资源目录与配置.md) | 五个配置文件、双页选人写法与旧名单转换 |
+| [人物子框写法与触发](docs/03-人物子框写法与触发.md) | 子角色配置与触发方式 |
+| [常见问题](docs/04-常见问题.md) | 启动、资源与操作问题排查 |
+| [发行说明](docs/README.md) | 各版本更新记录 |
 
-## 从干净目录编译
+## 从源码编译
 
-Windows 下安装 Java，并准备合并了 AIR SDK 的 Apache Flex SDK。验证组合为 Flex 4.16.1 和 AIR 51.0.1.1。确认 SDK 内有 lib/mxmlc.jar 和 frameworks/libs/air/airglobal.swc。
-
-在项目根目录运行 PowerShell。把第一行替换成自己的 SDK 目录。若 SDK 已放在根目录的 flex4.16.1-air51.0.1.1 下，可以跳过第一行。
+准备合并了 AIR SDK 的 Apache Flex SDK（验证组合：Flex 4.16.1 + AIR 51.0.1.1），然后在项目根目录运行：
 
 ```powershell
 $env:FLEX_HOME = (Resolve-Path ./flex4.16.1-air51.0.1.1).Path
 ./build.bat
 if ($LASTEXITCODE -ne 0) { throw "编译失败" }
-Get-Item ./tools/Test/launch.swf
 ```
 
-入口为 BVNscripts/scripts/launch.as。EmbeddedAssets.as 直接引用的界面和图标随源码提供，无需安装 Animate。请保留 _assets/swf 下的八个界面文件，特别是带有 bookP1、bookP2 链接的 select.swf。编译产物是主程序 SWF，制作 APK 还需独立的运行资源和签名环境。
-
-## 双页 select.xml 示例
-
-将示例 ID 换成自己的 fighter.xml 和 assist.xml 中已注册的 ID。每个 page 对应一屏，left 和 right 分别指定左右页。角色和辅助可以分别选择旧格式或新格式。
-
-```xml
-<select_config>
-  <stage_setting>
-    <layout x="0" y="0" width="800" height="600" left="0" right="0" top="0" bottom="0"/>
-  </stage_setting>
-  <char_list>
-    <page>
-      <left>
-        <item>hero_a</item>
-        <item>hero_b<plugin id="hero_b_alt"/></item>
-      </left>
-      <right>
-        <row><item>hero_c</item><item/><item>hero_d</item></row>
-        <row><item>hero_e</item></row>
-      </right>
-    </page>
-    <page>
-      <left><item>hero_f</item></left>
-      <right/>
-    </page>
-  </char_list>
-  <assist_list>
-    <page>
-      <left><item>assist_a</item></left>
-      <right><item>assist_b</item></right>
-    </page>
-  </assist_list>
-</select_config>
-```
-
-- 每侧可以顺写最多 16 个 item，或用最多 4 行 row，每行最多 4 格。同一侧只选一种写法。
-- 示例中 hero_d 位于右页第一行第三格，空 item 留出第二格。hero_f 位于下一屏左上角。
-- 旧版行式名单按非空项顺序先左后右自动排版，旧像素偏移不再叠加。外部加载器补入的角色从手排页之后开始。
-- 有些模式另读 salect.xml，文件名按原项目保留。两份配置需要分别核对。
-
-### 转换自己的旧名单
-
-使用 Python 3.9 或更高版本。工具写入新文件并拒绝覆盖已有输出。先核对结果，再放入资源包的 config 目录。
-
-```powershell
-py tools/script/book_layout.py select.xml select.book.xml
-py tools/script/book_layout.py mini.xml mini.book.xml --mini
-```
-
-普通名单每 32 人一屏。迷你包只有两人时，--mini 将两人分放左右页。转换仅调整布局，不负责复制人物或生成资源包。
-
-## 运行与排查
-
-外置资源与内置资源目录结构保持一致。先核对 config 中的 ID、人物文件及头像路径，再看日志中的 EXT-RESOLVE。external 表示命中外置，apk-fallback 表示回退到内置。
-
-- [外置资源目录与配置](docs/02-外置资源目录与配置.md)
-- [人物子框写法与触发](docs/03-人物子框写法与触发.md)
-- [常见问题](docs/04-常见问题.md)
+入口为 `BVNscripts/scripts/launch.as`，编译产物为 `tools/Test/launch.swf`。制作 APK 还需要独立的运行资源与签名环境。
