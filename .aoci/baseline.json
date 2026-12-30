@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-11-19T01:24:57Z",
-  "updated_at": "2026-12-21T09:29:20Z",
+  "updated_at": "2026-12-30T11:12:41Z",
   "files": {
     ".backup/book-2026-12-20-1939/tests/BookLayoutTest.as": {
       "role": "observe",
@@ -3465,17 +3465,11 @@
       "size": 405,
       "normalized_sha256": "efb859892e21e2ec5263feb5d3e18ad4e546de878c9d80587f42b5366635218b"
     },
-    ".work/bvny-design/package-lock.json": {
-      "role": "observe",
-      "sha256": "558267a537ba9f35e5fa027547a46ed46e37fbe70b363fcee39f0af78be48abb",
-      "size": 602,
-      "normalized_sha256": "558267a537ba9f35e5fa027547a46ed46e37fbe70b363fcee39f0af78be48abb"
-    },
     "AGENTS.md": {
       "role": "index",
-      "sha256": "3c700c4cbce83499d1d8b45ab73a7eff12d125cca46b6a3b78d4d0ba6724de9c",
-      "size": 19390,
-      "normalized_sha256": "3c700c4cbce83499d1d8b45ab73a7eff12d125cca46b6a3b78d4d0ba6724de9c"
+      "sha256": "85becdf0e2db380517f77b9116fee59d506b72fc9f1c908091203c2cd81cd234",
+      "size": 19457,
+      "normalized_sha256": "85becdf0e2db380517f77b9116fee59d506b72fc9f1c908091203c2cd81cd234"
     },
     "AIRSDK/AIRSDK_51.1.2/runtimes/air-captive/mac/Adobe AIR.framework/Versions/1.0/Resources/Adobe Root Certificate.cer": {
       "role": "observe",
@@ -4184,9 +4178,9 @@
     },
     "BVNscripts/scripts/net/play5d/game/bvn/Debugger.as": {
       "role": "index",
-      "sha256": "29c36bc4ec344b41087753b4766c4f74f4d02da4feaf1f572af148f603fe510b",
+      "sha256": "487cb8752925d1c9a8e1c55e8638a9681ce9305b217701692452704139c23d6f",
       "size": 44015,
-      "normalized_sha256": "29c36bc4ec344b41087753b4766c4f74f4d02da4feaf1f572af148f603fe510b"
+      "normalized_sha256": "487cb8752925d1c9a8e1c55e8638a9681ce9305b217701692452704139c23d6f"
     },
     "BVNscripts/scripts/net/play5d/game/bvn/GameConfig.as": {
       "role": "index",
@@ -4220,9 +4214,9 @@
     },
     "BVNscripts/scripts/net/play5d/game/bvn/ctrl/EffectCtrl.as": {
       "role": "index",
-      "sha256": "55f330914b95f3849acc3baf8367ba1889e21e4ac414aeb0166fb72fb0ac366b",
-      "size": 48062,
-      "normalized_sha256": "55f330914b95f3849acc3baf8367ba1889e21e4ac414aeb0166fb72fb0ac366b"
+      "sha256": "83ac14027b7b78f06cf170d1f682f9bd7dec6fa589ff3439c4226cfe8072d7d9",
+      "size": 49816,
+      "normalized_sha256": "83ac14027b7b78f06cf170d1f682f9bd7dec6fa589ff3439c4226cfe8072d7d9"
     },
     "BVNscripts/scripts/net/play5d/game/bvn/ctrl/GameLoader.as": {
       "role": "index",
@@ -4316,9 +4310,9 @@
     },
     "BVNscripts/scripts/net/play5d/game/bvn/data/ConfigVO.as": {
       "role": "index",
-      "sha256": "c6c644dddef9c53be3406696afeb047a2c1562f4ae4279b0c62aaf9dee4ccb96",
-      "size": 9351,
-      "normalized_sha256": "c6c644dddef9c53be3406696afeb047a2c1562f4ae4279b0c62aaf9dee4ccb96"
+      "sha256": "7311b17d7b838988290ba6760560cc120013a5c4d25df23aac81373ffe695d1f",
+      "size": 10627,
+      "normalized_sha256": "7311b17d7b838988290ba6760560cc120013a5c4d25df23aac81373ffe695d1f"
     },
     "BVNscripts/scripts/net/play5d/game/bvn/data/EffectModel.as": {
       "role": "index",
@@ -4736,9 +4730,9 @@
     },
     "BVNscripts/scripts/net/play5d/game/bvn/mob/GameInterfaceManager.as": {
       "role": "index",
-      "sha256": "cf8cb5151141aeacda51ff3812b0dd5997888d06ac37327ebca0c670f41d30b0",
-      "size": 32216,
-      "normalized_sha256": "cf8cb5151141aeacda51ff3812b0dd5997888d06ac37327ebca0c670f41d30b0"
+      "sha256": "2de230739df7e64b4d4e331c14960c3cb9a0b14ad0247f80348ca74585cadf0f",
+      "size": 33508,
+      "normalized_sha256": "2de230739df7e64b4d4e331c14960c3cb9a0b14ad0247f80348ca74585cadf0f"
     },
     "BVNscripts/scripts/net/play5d/game/bvn/mob/ScreenRotater.as": {
       "role": "index",
@@ -5186,9 +5180,9 @@
     },
     "BVNscripts/scripts/net/play5d/game/bvn/state/MenuState.as": {
       "role": "index",
-      "sha256": "2ea242a7a9386a56d61fd56c5078836958f125098ef4a7764c72aca2ca80f753",
-      "size": 5734,
-      "normalized_sha256": "2ea242a7a9386a56d61fd56c5078836958f125098ef4a7764c72aca2ca80f753"
+      "sha256": "6b40d56d0f6822859a28bea2dd2479df6809d38e5081b76be44594bf96eb78c4",
+      "size": 6129,
+      "normalized_sha256": "6b40d56d0f6822859a28bea2dd2479df6809d38e5081b76be44594bf96eb78c4"
     },
     "BVNscripts/scripts/net/play5d/game/bvn/state/RuleState.as": {
       "role": "index",
@@ -5402,9 +5396,9 @@
     },
     "BVNscripts/scripts/net/play5d/game/bvn/ui/select/BookSearch.as": {
       "role": "index",
-      "sha256": "2093b55602a8b9390c000aad0d39d9909b32d5200223c9e3c0b2cd7becab52d3",
-      "size": 8417,
-      "normalized_sha256": "3cae6eb3f847270af78636f1ea9466040f7127302b61b54873ecb4e6a4c68f6c"
+      "sha256": "ee63b856bfd226a9773f523ac456e2c30fc02b8ce6d79a6a1d8f92f3faa9e3dc",
+      "size": 8748,
+      "normalized_sha256": "290dcb09dfa78f0e99019e92b60eb8746125b4dc3282b1b614bd95513556f214"
     },
     "BVNscripts/scripts/net/play5d/game/bvn/ui/select/BookTabs.as": {
       "role": "index",
@@ -5894,9 +5888,9 @@
     },
     "CLAUDE.md": {
       "role": "index",
-      "sha256": "768596e36797814688d45228657c5558b66ac6d8ee8db1423895e94268bbf5a9",
-      "size": 21414,
-      "normalized_sha256": "768596e36797814688d45228657c5558b66ac6d8ee8db1423895e94268bbf5a9"
+      "sha256": "96eaddfc6880e7ba5e669cde91f0b87ed950227813e75bda9cb3310c2bc074fe",
+      "size": 26678,
+      "normalized_sha256": "96eaddfc6880e7ba5e669cde91f0b87ed950227813e75bda9cb3310c2bc074fe"
     },
     "DESIGN.md": {
       "role": "index",
@@ -5912,9 +5906,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "46bb153990083dccf81a4535d0fdc6be9b00f99660fd963a7118c4432c7b0b7c",
-      "size": 139103,
-      "normalized_sha256": "46bb153990083dccf81a4535d0fdc6be9b00f99660fd963a7118c4432c7b0b7c"
+      "sha256": "37619f1c3741ecb7d44d1b99d76f9bb4f507a56f467f099364c5988ae5273a3b",
+      "size": 140230,
+      "normalized_sha256": "37619f1c3741ecb7d44d1b99d76f9bb4f507a56f467f099364c5988ae5273a3b"
     },
     "aoci.meta.txt": {
       "role": "index",
@@ -6020,9 +6014,9 @@
     },
     "doc/README.md": {
       "role": "index",
-      "sha256": "7d5a9f9133bc0c29f4ca08c7028c8a91736666e2a8f6dda917ff7c8371e27407",
-      "size": 18626,
-      "normalized_sha256": "7d5a9f9133bc0c29f4ca08c7028c8a91736666e2a8f6dda917ff7c8371e27407"
+      "sha256": "617bfdfbe84deba767e136384b452d739ad37bcd3a68e949a4d3cfbada492a90",
+      "size": 18882,
+      "normalized_sha256": "617bfdfbe84deba767e136384b452d739ad37bcd3a68e949a4d3cfbada492a90"
     },
     "doc/_api_doc.txt": {
       "role": "index",
@@ -6416,9 +6410,9 @@
     },
     "doc/mobile-keyboard-todo.md": {
       "role": "index",
-      "sha256": "4ec8ce713144b53376ea0f35c5796b35cebcdcb7c4bd680037a976f442e9ecaa",
-      "size": 492,
-      "normalized_sha256": "93b96d44c00a8ce68401d62951e9c791ac2b5c68c0107d6d3145e4697903c60e"
+      "sha256": "25099ba590fd2510e522816a5dce92502ab7ba584e495a77f3e762000f976f63",
+      "size": 1165,
+      "normalized_sha256": "25099ba590fd2510e522816a5dce92502ab7ba584e495a77f3e762000f976f63"
     },
     "doc/plans/2026-09-07-选人界面工具-单页窗口与翻页.md": {
       "role": "index",
@@ -6437,6 +6431,12 @@
       "sha256": "629d2afedbcd7409e0f2d58a27e38adb4cefd649e07befceabf228069ed228ee",
       "size": 10854,
       "normalized_sha256": "629d2afedbcd7409e0f2d58a27e38adb4cefd649e07befceabf228069ed228ee"
+    },
+    "doc/plans/2026-12-30-camera-flash-quality.md": {
+      "role": "index",
+      "sha256": "7ac4e1eeb31e001e9b99bdbd99ee112d493341fb3a141aca257c122ee2fc8845",
+      "size": 11404,
+      "normalized_sha256": "0a782a60ad7b2b99d4044d65b72e29af1153e483e59779f6d3b14270ff99f04e"
     },
     "doc/plans/game-faithful-vertical-pagination_plan.md": {
       "role": "index",
@@ -6464,9 +6464,9 @@
     },
     "doc/runtime-pitfalls.md": {
       "role": "index",
-      "sha256": "ddde4cd18a28e5b2e580d06f97569f6f444d4919c22ee68e6207f0d23102e590",
-      "size": 59994,
-      "normalized_sha256": "ddde4cd18a28e5b2e580d06f97569f6f444d4919c22ee68e6207f0d23102e590"
+      "sha256": "3e77d58cbc079f420ed5a29eb2b41d029969a1d9fb6f50cc4b315efaf16f3671",
+      "size": 61939,
+      "normalized_sha256": "3e77d58cbc079f420ed5a29eb2b41d029969a1d9fb6f50cc4b315efaf16f3671"
     },
     "doc/select-book.example.xml": {
       "role": "index",
@@ -6974,9 +6974,9 @@
     },
     "docs/01-安装与发布说明.md": {
       "role": "index",
-      "sha256": "2c4ba958f16a7d86b90b01cc6a7f927435c22cdecf8b22d21bfd68b2e8655d02",
-      "size": 2110,
-      "normalized_sha256": "2c4ba958f16a7d86b90b01cc6a7f927435c22cdecf8b22d21bfd68b2e8655d02"
+      "sha256": "cadc3d2caf1f0c648d115092c2ee94ed5604310e0f44260ff1eb1a2817d8378c",
+      "size": 3487,
+      "normalized_sha256": "cadc3d2caf1f0c648d115092c2ee94ed5604310e0f44260ff1eb1a2817d8378c"
     },
     "docs/02-外置资源目录与配置.md": {
       "role": "index",
@@ -7491,9 +7491,9 @@
     },
     "tools/Test/assets/config/fighter.xml": {
       "role": "index",
-      "sha256": "bccf112f6c4cefd54d12f4ad5f49dcd5eec694179fd6811b4c2160303479e317",
-      "size": 180572,
-      "normalized_sha256": "cb4735b968bbe4c691c00ec9e2e35b85aa9b90e86f338f9874ffa8195925bd2f"
+      "sha256": "82ac184d2e11dda3afda3e50ed5b26e1fb5bead0a63d6b52d0743c1eb58e3fae",
+      "size": 174873,
+      "normalized_sha256": "2c52d5b4e39f4574cfb46644c3334c6e8c0816487342d73173576f9dba01a276"
     },
     "tools/Test/assets/config/map.xml": {
       "role": "index",
@@ -7521,9 +7521,9 @@
     },
     "tools/Test/assets/config/select.xml": {
       "role": "index",
-      "sha256": "239aed5245c789b8f4a0cec2ed7ada9010398c33776b68d4d3b5b6f1657d7097",
-      "size": 16966,
-      "normalized_sha256": "25d87c3c744a5d31a97c3a1e38a5f32c4ec2abb1160555178fbfcfd5247827e3"
+      "sha256": "97fe467df68a33d9c0ef1ee8589997d26ec03169db109d1ecb0256d949a8fae9",
+      "size": 16334,
+      "normalized_sha256": "514d7490fe468e9f297c474fbed796f74edc529d37c14c14c2a00f2fa697d02b"
     },
     "tools/ane/android/ANEFileReaderContext.java": {
       "role": "index",
@@ -8073,9 +8073,9 @@
     },
     "选人界面排版工具/解析素材/select.xml": {
       "role": "index",
-      "sha256": "e4d4e5a0453a1d32f945f886c9ddf9dbca899db8b51f7101c6a2f3210d34922e",
-      "size": 44387,
-      "normalized_sha256": "e4d4e5a0453a1d32f945f886c9ddf9dbca899db8b51f7101c6a2f3210d34922e"
+      "sha256": "1e25441571594ed9f1c117c2b7036fb658a94e311f8aff00b38c5212d714436f",
+      "size": 39579,
+      "normalized_sha256": "1e25441571594ed9f1c117c2b7036fb658a94e311f8aff00b38c5212d714436f"
     }
   },
   "managed_scope": {
