@@ -40,14 +40,12 @@ package net.play5d.game.bvn.ui.select
          opener.mouseChildren = false;
          opener.buttonMode = true;
          rect(shield,0,0,800,600,0,0.01);
-         field.type = TextFieldType.INPUT;
          field.defaultTextFormat = new TextFormat("_sans",15,0x513728);
          field.x = 152;
          field.y = 89;
          field.width = 140;
          field.height = 26;
          field.maxChars = 64;
-         field.needsSoftKeyboard = true;
          field.addEventListener(Event.CHANGE,filterItems);
          panel.x = 120;
          panel.y = 119;
@@ -68,6 +66,7 @@ package net.play5d.game.bvn.ui.select
       private function detach(e:Event):void
       {
          if(!host) return;
+         close();
          host.removeEventListener(KeyboardEvent.KEY_DOWN,onKey,true);
          host.removeEventListener(KeyboardEvent.KEY_DOWN,onKey);
          host = null;
@@ -114,6 +113,9 @@ package net.play5d.game.bvn.ui.select
          candidates = collect();
          if(!candidates || !host) return;
          opener.visible = false;
+         field.type = TextFieldType.INPUT;
+         field.selectable = true;
+         field.needsSoftKeyboard = GameConfig.IS_MOBILE;
          opened = field.visible = shield.visible = panel.visible = true;
          field.text = "";
          filterItems();
@@ -123,7 +125,11 @@ package net.play5d.game.bvn.ui.select
 
       public function close():void
       {
+         // 隐藏不会取消输入资格。只交还自己的焦点，避免抢走其他输入框的焦点。
+         field.needsSoftKeyboard = false;
          if(host && host.focus == field) host.focus = host;
+         field.type = TextFieldType.DYNAMIC;
+         field.selectable = false;
          opened = field.visible = shield.visible = panel.visible = false;
          opener.visible = true;
          candidates = null;
@@ -141,6 +147,7 @@ package net.play5d.game.bvn.ui.select
 
       private function filterItems(e:Event = null):void
       {
+         if(!opened) return;
          var query:String = normalize(field.text);
          var partial:Array = [];
          results = [];
