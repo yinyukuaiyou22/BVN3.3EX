@@ -4,10 +4,10 @@
 .claudeignore[XC3T]: F:Claude Code 的排除清单，语法同 .gitignore：挡掉编译产物、内嵌大资源与只读参考树，不让它们进入 AI 上下文。 | R:- | A:- | S:它管「给 AI 看什么」，与 .gitignore 的「提交什么」是两套边界。
 .gitattributes[FV4T]: F:全仓库行尾规则：文本一律按 LF 检出，二进制自动识别不动，保证 AOCI 基线字节跨平台一致。 | R:- | A:- | S:提交后重新检出会把 CRLF 文本（含 .bat）转成 LF；要保住批处理需另加 *.bat text eol=crlf。
 .gitignore[FV6M]: F:仓库忽略规则总表：编译产物、SDK/工具链、参考树、测试资源二进制、临时脚本与本地 AI/AOCI 产物不入库。 | R:- | A:- | S:tools/Test/assets 采用「先整目录忽略再白名单 config」写法；.tmp_analysis/.work/.zcode/.mcp.json 是本地产物，已排除出 AOCI 受管范围。
-AGENTS.md[SG7S]: F:规定开工检查、中文交付、备份编译和按路径提交的约束，说明认知索引的读取与维护流程。 | R:code:CLAUDE.md,code:doc/agent-rules.md | A:- | S:任务约束按指令优先级执行，运行事实以实测和源码为准。删除文件须先取得明确同意。
+AGENTS.md[SG7S]: F:规定开工检查、中文交付、备份编译、按路径提交及主项目代码推送 master 的约束，说明认知索引的读取与维护流程。 | R:code:CLAUDE.md,code:doc/agent-rules.md | A:- | S:任务约束按指令优先级执行，运行事实以实测和源码为准。删除文件须先取得明确同意。主项目代码提交后必须推送到 origin/master，不能用功能分支替代。
 CLAUDE.md[SG7M]: F:说明开发边界、选人和资源契约、触控处理、调试安装及发布验收。 | R:code:AGENTS.md,code:doc/runtime-pitfalls.md | A:- | S:触控模式在桌面也可启用，平台判断使用运行环境。真机安装和连接调试是分开的步骤。
 DESIGN.md[SU5M]: F:描述菜单、选人、战斗和弹层的视觉方案、画布规格及实机对照范围。 | R:code:doc/ui-concepts/index.html | A:- | S:图册为 800×600 提案，角色与数值是排版样例，多人胜利页有推导成分，不能当作全模式实测。
-README.md[SG6T]: F:介绍扩展功能、主程序独立编译步骤、双页 XML 示例、旧名单转换和资源排查。 | R:code:build.bat,code:tools/script/book_layout.py | A:- | S:编译依赖内嵌 UI，实际对战另需兼容资源。部分模式还读 salect.xml。
+README.md[SG6T]: F:介绍项目定位、功能亮点、最低资源版下载、用户文档和主程序编译步骤。 | R:code:build.bat,code:docs/README.md | A:- | S:编译依赖内嵌界面，实际对战另需兼容资源；双页选人配置示例与旧名单转换已移至 docs/02。
 asconfig.json[FV3T]: F:asconfig 工程描述：type app、mainClass launch、source-path BVNscripts/scripts、输出 launch.swf。 | R:code:build.bat | A:- | S:不是构建入口：build.bat 直接调 mxmlc，只改这里不改变实际产物。
 build.bat[XV8T]: F:准备默认分类图标，注入调试构建时间并调用 mxmlc 编译桌面启动程序。 | R:code:BVNscripts/scripts/launch.as,code:BVNscripts/scripts/net/play5d/game/bvn/Debugger.as | A:build.bat | S:仅在分类目录不存在时复制预设，不覆盖已有定制。编译前自动改写调试器源码，输出位于测试运行目录。
 
@@ -471,7 +471,7 @@ rule-stage.md[SB5S]: F:3.8 独立规则页实现详解：入口调用链、界�
 AI-SYSTEM-DOC.md[SA4L]: F:PC 分支 AI 系统全量说明：等级概率表、AImain 集成、FighterAILogic 变更对照与完整数据流。 | R:code:doc/crazy-ai/crazy-ai.md | A:架构总览,等级概率系统,AImain 集成,PC 版变更对照,数据流 | S:历史文档：文内基准路径 BVNscripts/PC/ 已不存在；AI_level 第 7 列（CRAZY）的现行事实见 doc/crazy-ai/crazy-ai.md。
 README.md[SG6S]: F:doc/ 的唯一目录：目录树、按主题快速定位表、3.7 发布包核对入口与文档维护约定。 | R:code:CLAUDE.md,code:doc/agent-rules.md,code:doc/37-extended/07-release-audit-2026-12-13.md | A:- | S:新增或移动文档要同步本文件与 CLAUDE.md 的文档地图；37-extended 现为 7 册，07 记录 1.0.6/105 与 zip 80eb8da 的差异。
 _api_doc.txt[SB6T]: F:人物 FLA 帧脚本 API 手册：$fighter_ctrler 的属性表与 defineAction/defineBishaFace/targetInRange 等方法契约。 | R:- | A:- | S:单行纯文本且混有 &quot; 实体（原始文档导出痕迹），不是 AS 类签名表，查类签名要读源码。
-agent-rules.md[SG6T]: F:AGENTS.md 的细则层：自维护规则全文、变更台账、分支策略、复杂改动四条硬约束与路径基线。 | R:code:AGENTS.md,code:doc/README.md | A:- | S:不进每会话注入；新规则默认写这里，只有「跨批次有效且违反即出事」才升级进 AGENTS.md（目标 70 行、上限 90 行）。
+agent-rules.md[SG6T]: F:AGENTS.md 的细则层：自维护规则全文、变更台账、以 origin/master 为主分支的策略、复杂改动四条硬约束与路径基线。 | R:code:AGENTS.md,code:doc/README.md | A:- | S:不进每会话注入；新规则默认写这里，只有「跨批次有效且违反即出事」才升级进 AGENTS.md（目标 70 行、上限 90 行）。主项目代码提交后必须推送 origin/master，功能分支不能替代。
 ane-dev-guide.md[SE5M]: F:ANE 开发指南：extension.xml 契约、Java 与 SWC 两层、打包命令、集成方式、调试与移动端存储路径。 | R:code:doc/ane/proposal.md | A:- | S:通用流程仍可用，但本项目 ANE 已于 2026-10-09 按设计停用（Error #2113），别照本指南重启这条路线。
 architecture.md[SG6M]: F:工程结构与目录清单：技术栈、分层架构图、配置与外置与读取三条数据流、目录分类与路径依赖图、ANE 子系统现状、关键路径常量。 | R:code:CLAUDE.md | A:项目概述,技术栈,分层架构,数据流,目录结构,关键路径常量 | S:本文是结构参考不是事实源：包 id 与路径以代码和 CLAUDE.md 为准（application.xml 写 com.bvn.yy798，ADT 前缀成 air.）；ANE 三开关均已不具备启用条件，EXTERNAL_ENABLED 才是外置资源总开关。
 decisions-agents-md-slim.md[SG4T]: F:AGENTS.md 精简决策记录：为何砍到 70 行目标、三段骨架（目标/约束/优先级）的来源与被删内容的去向。 | R:code:AGENTS.md,code:doc/agent-rules.md | A:- | S:被删条目是下沉到细则层，不是不重要。
@@ -578,12 +578,13 @@ proposal.md[SB6T]: F:换人模式立项：模式 16/17、每方 2 人只出场 1
 
 ===/<repository>/docs/===
 01-安装与发布说明.md[SV5T]: F:介绍发行包选择、首次启动、外置资源、升级和手机端无线安装流程。 | R:code:docs/02-外置资源目录与配置.md | A:- | S:手机重启后需要重新启动 Shizuku 服务。
-02-外置资源目录与配置.md[SC5T]: F:说明人物、辅助、地图、预载和选人配置之间的对应关系及内外资源读取规则。 | R:code:docs/04-常见问题.md,code:doc/select-book.example.xml | A:- | S:外置角色需同时具备定义、可读文件和名单引用。文中旧式字段说明应对照双页示例，当前 item 正文承载 ID。
+02-外置资源目录与配置.md[SC5T]: F:说明资源目录、五个配置文件、双页选人写法与旧名单转换，以及内外资源读取规则。 | R:code:docs/04-常见问题.md,code:doc/select-book.example.xml,code:tools/script/book_layout.py | A:- | S:外置角色需同时具备定义、可读文件和名单引用。当前 item 正文承载 ID；双页每侧最多 16 个 item 或 4 行 row，旧名单用 tools/script/book_layout.py 转换。
 03-人物子框写法与触发.md[SU4T]: F:人物子框写法与触发：角色级 plugins= 属性、格子级 <plugin id> 子节点、长按展开与上限八个。 | R:code:docs/02-外置资源目录与配置.md | A:- | S:子框两条写法互斥；item 里除 plugin 子节点外不能有别的文字，否则整格找不到角色。
 04-常见问题.md[SR4T]: F:按人物或地图缺失、启动失败和资源未刷新等症状列出排查步骤与日志标记。 | R:code:docs/02-外置资源目录与配置.md | A:- | S:修改外置资源后需要退出应用重新启动，仅返回主菜单不会重新扫描。
 05-发行说明-2026-11-18.md[SU3T]: F:2026-11-18 这轮的发行说明：新增与修复条目及升级注意。 | R:code:docs/01-安装与发布说明.md | A:- | S:按轮次记，不代表当前版本；现行行为以代码与 CLAUDE.md 为准。
 06-发行说明-2.0.5.md[SV5T]: F:说明发行包身份变化、旧资源迁移方式、手柄设置及已知限制。 | R:code:docs/01-安装与发布说明.md,code:doc/gamepad/gamepad.md | A:- | S:旧包目录不会自动沿用。手柄改键页的 APPLY 只更新内存，返回设置列表再应用才能持久化。
-README.md[SG4T]: F:将使用者引导到安装、配置、人物子框、故障排查和不同版本的发行说明。 | R:code:docs/01-安装与发布说明.md,code:docs/06-发行说明-2.0.5.md | A:- | S:开发资料另有 doc 目录，旧发行说明对应不同包名。
+07-发行说明-2.0.6.md[SG5T]: F:2.0.6 最低资源发行说明：包信息、校验值、升级说明与本次功能更新。 | R:code:docs/README.md,code:docs/01-安装与发布说明.md,code:tools/Test/application.xml | A:- | S:版本号 2.0.6、包名 air.BVNEXyinyu；文内记录 APK 大小与 SHA256，重新打包后需同步更新。
+README.md[SG4T]: F:将使用者引导到安装、配置、人物子框、故障排查和各版本发行说明。 | R:code:docs/01-安装与发布说明.md,code:docs/06-发行说明-2.0.5.md,code:docs/07-发行说明-2.0.6.md | A:- | S:开发资料另有 doc 目录，旧发行说明对应不同包名；07 为当前 2.0.6 发行说明。
 
 ===/<repository>/extensions/BVNFileReader/===
 .gitignore[FV3T]: F:ANE 工程忽略规则：build 中间产物与产出的 .ane 不入库。 | R:code:extensions/BVNFileReader/build_ane.bat | A:- | S:忽略的是产物；源码与 extension.xml 必须提交。
@@ -603,7 +604,7 @@ BVNFileReaderExtensionContext.java[IE5M]: F:扩展上下文：内联实现 readB
 BVNFileReaderLib.as[IE5T]: F:ANE 的 AS3 库源码（SWC 源）：声明 FRE 函数表并提供 readBytes/listDir/exists 静态入口。 | R:code:BVNscripts/scripts/net/play5d/game/bvn/mob/utils/ANEFileReader.as | A:- | S:是 SWC 源不是运行时实现；编译进 SWC 后由 ANEFileReader 经 ExtensionContext 调用。
 
 ===/<repository>/tools/Test/===
-application.xml[FV7T]: F:声明 AIR 应用身份、版本、入口、横屏 GPU 窗口、图标及 Android 清单属性。 | R:code:BVNscripts/scripts/launch.as,code:tools/script/debug_mob.bat | A:id,versionNumber,initialWindow,android | S:文件读取扩展在注释内，不会随描述符启用。修改应用标识会影响已有存档与外置目录。
+application.xml[FV7T]: F:声明 AIR 应用身份、版本、入口、横屏 GPU 窗口、图标及 Android 清单属性。 | R:code:BVNscripts/scripts/launch.as,code:tools/script/debug_mob.bat,code:tools/script/pack_min.ps1 | A:id,versionNumber,initialWindow,android | S:文件读取扩展在注释内，不会随描述符启用。修改应用标识会影响已有存档与外置目录；versionNumber 需与 MainGame.VERSION 及发行说明同步。
 
 ===/<repository>/tools/Test/assets/config/===
 assist.xml[FD6L]: F:登记辅助人物的 ID、名称、作品分类、文件及大小头像，供辅助选人解析。 | R:code:tools/Test/assets/config/select.xml | A:assist_config | S:三个随机入口没有 file 节点，不能按缺失普通助战文件处理。
@@ -651,7 +652,7 @@ finalize_maps.py[XV4M]: F:地图收尾脚本：补齐并校验 map.xml 条目的
 fix_mission_refs.py[XD5M]: F:修复主包关卡中的无效角色和地图引用，按现有名称、组内频次及地图映射选替代项。 | R:code:tools/Test/assets/config/mission.xml,code:tools/Test/assets/config/fighter.xml,code:tools/Test/assets/config/map.xml | A:main | S:写模式原地更新关卡；模糊匹配失败时可能改变实际出场角色，应先看预演。
 install-mattpocock-skills.ps1[XV3T]: F:把第三方 mattpocock 技能包安装到 .agents/skills 与 .claude/skills 的脚本。 | R:code:doc/agent-rules.md | A:- | S:装出的目录被 .gitignore 忽略，不属于本项目文档与指令。
 merge_source_pack.py[XD5M]: F:分主包合并与精简包增量两阶段复制旧包资源，补登记并更新名单。 | R:code:tools/Test/assets/config/select.xml,code:tools/script/book_layout.py | A:phase_main,phase_slim | S:两个阶段均生成旧式选人行，遇到已分页的名单需先解决格式冲突。精简阶段另有容量限制。
-pack_min.ps1[XV6T]: F:按选项准备最小资源和主程序，生成带版本及日期的 Android 安装包副本。 | R:code:build.bat,code:tools/Test/application.xml | A:SkipBuild,SkipAssets,Version | S:即使跳过编译也需签名环境。分类图标与应用图标从测试根取，不能在最小资源目录下查找。脚本不安装到设备。
+pack_min.ps1[XV6T]: F:按选项准备最小资源、主程序和兼容 Build Tools 33 的 SDK，生成带版本及日期的 Android 安装包副本。 | R:code:build.bat,code:tools/Test/application.xml,code:tools/script/debug-sdk.ps1 | A:SkipBuild,SkipAssets,Version | S:即使跳过编译也需签名环境；分类与应用图标从测试根取，不在最小资源目录查找。AIR 51 与 Build Tools 36 不兼容，脚本自动复用 debug-sdk 的 33.0.2 视图；脚本不安装到设备。
 pack_only.bat[XV6T]: F:编译并核对常规资源清单，调用 AIR 打包 Android 应用。 | R:code:build.bat,code:tools/Test/application.xml | A:pack_only.bat | S:构建前检查签名环境。两份选人配置均需入包，分类目录存在时加入。模拟器安装由额外参数触发。
 pack_termux.sh[XV3T]: F:Termux（Android 内 bash）环境的打包脚本。 | R:code:tools/script/pack_only.bat | A:- | S:旧 Termux 路径已废弃，现行打包走 pack_only 与 debug_mob。
 patch_pagination.as[XV3S]: F:选人分页的补丁片段源码（打补丁到主源码的分页逻辑）。 | R:code:doc/plans/select-xml-paging-fix-plan.md | A:- | S:是补丁片段不是编译单元，别加入 source-path。

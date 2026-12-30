@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-11-19T01:24:57Z",
-  "updated_at": "2026-12-30T11:12:41Z",
+  "updated_at": "2026-12-30T11:24:43Z",
   "files": {
     ".backup/book-2026-12-20-1939/tests/BookLayoutTest.as": {
       "role": "observe",
@@ -3467,9 +3467,9 @@
     },
     "AGENTS.md": {
       "role": "index",
-      "sha256": "85becdf0e2db380517f77b9116fee59d506b72fc9f1c908091203c2cd81cd234",
-      "size": 19457,
-      "normalized_sha256": "85becdf0e2db380517f77b9116fee59d506b72fc9f1c908091203c2cd81cd234"
+      "sha256": "9b6834482d5852f5a1777cad1bb130f28e3054d61e5e60e6e46f0e1f9bd4f685",
+      "size": 19567,
+      "normalized_sha256": "9b6834482d5852f5a1777cad1bb130f28e3054d61e5e60e6e46f0e1f9bd4f685"
     },
     "AIRSDK/AIRSDK_51.1.2/runtimes/air-captive/mac/Adobe AIR.framework/Versions/1.0/Resources/Adobe Root Certificate.cer": {
       "role": "observe",
@@ -4178,9 +4178,9 @@
     },
     "BVNscripts/scripts/net/play5d/game/bvn/Debugger.as": {
       "role": "index",
-      "sha256": "487cb8752925d1c9a8e1c55e8638a9681ce9305b217701692452704139c23d6f",
+      "sha256": "5017e4197ec62d082a934b2d8edcdf79c9cebb345f1f38ebcb2eb5e3d82ea5ce",
       "size": 44015,
-      "normalized_sha256": "487cb8752925d1c9a8e1c55e8638a9681ce9305b217701692452704139c23d6f"
+      "normalized_sha256": "5017e4197ec62d082a934b2d8edcdf79c9cebb345f1f38ebcb2eb5e3d82ea5ce"
     },
     "BVNscripts/scripts/net/play5d/game/bvn/GameConfig.as": {
       "role": "index",
@@ -4196,9 +4196,9 @@
     },
     "BVNscripts/scripts/net/play5d/game/bvn/MainGame.as": {
       "role": "index",
-      "sha256": "c1a8f1e7c55bfee28a0d158adc79c99b7f196218f33692c284d7ce525626fb59",
+      "sha256": "0ab39498f0fd1d3b0e08480caccc7c958ae30541521e206d284c5cc62bdce77f",
       "size": 8434,
-      "normalized_sha256": "c1a8f1e7c55bfee28a0d158adc79c99b7f196218f33692c284d7ce525626fb59"
+      "normalized_sha256": "0ab39498f0fd1d3b0e08480caccc7c958ae30541521e206d284c5cc62bdce77f"
     },
     "BVNscripts/scripts/net/play5d/game/bvn/ctrl/AssetLoader.as": {
       "role": "index",
@@ -5900,15 +5900,15 @@
     },
     "README.md": {
       "role": "index",
-      "sha256": "5d39430f5b7ac18a8c156f1ea521e0523e986fb29c7b6e949cb9ae15bb29bcf7",
-      "size": 4146,
-      "normalized_sha256": "3695d9b5b4ab77f77339a873f41901cef8e0375c02c9b93975c63d656969b382"
+      "sha256": "301c8145cf6a9854c852f1937f39a06b875d7f6b454b6b37d9431764d0ecb412",
+      "size": 2502,
+      "normalized_sha256": "301c8145cf6a9854c852f1937f39a06b875d7f6b454b6b37d9431764d0ecb412"
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "37619f1c3741ecb7d44d1b99d76f9bb4f507a56f467f099364c5988ae5273a3b",
-      "size": 140230,
-      "normalized_sha256": "37619f1c3741ecb7d44d1b99d76f9bb4f507a56f467f099364c5988ae5273a3b"
+      "sha256": "d1b3c686437405ca3b76b344112c2184d68a6af7212ad4520f887885080f7853",
+      "size": 141200,
+      "normalized_sha256": "d1b3c686437405ca3b76b344112c2184d68a6af7212ad4520f887885080f7853"
     },
     "aoci.meta.txt": {
       "role": "index",
@@ -6038,9 +6038,9 @@
     },
     "doc/agent-rules.md": {
       "role": "index",
-      "sha256": "3f5b392a9ac59b72cc5809c1586d863df968dccdd7291529312c7ae286cd227c",
-      "size": 5314,
-      "normalized_sha256": "3f5b392a9ac59b72cc5809c1586d863df968dccdd7291529312c7ae286cd227c"
+      "sha256": "dae25c0524dbad805fab5b26519f313cf136e51e71486b3bb0ab33b9d63640e6",
+      "size": 5498,
+      "normalized_sha256": "dae25c0524dbad805fab5b26519f313cf136e51e71486b3bb0ab33b9d63640e6"
     },
     "doc/ane-dev-guide.md": {
       "role": "index",
@@ -6980,9 +6980,9 @@
     },
     "docs/02-外置资源目录与配置.md": {
       "role": "index",
-      "sha256": "40220fda5aebbc4549a1c38053454fca81f2ccfe9e518bef8cf32819e238c7ca",
-      "size": 2091,
-      "normalized_sha256": "40220fda5aebbc4549a1c38053454fca81f2ccfe9e518bef8cf32819e238c7ca"
+      "sha256": "d4e42b06f6cceacd90f08d4a34c939839d79aa895ab56865e9b9a9cf8cdae18d",
+      "size": 3889,
+      "normalized_sha256": "d4e42b06f6cceacd90f08d4a34c939839d79aa895ab56865e9b9a9cf8cdae18d"
     },
     "docs/03-人物子框写法与触发.md": {
       "role": "index",
@@ -7008,11 +7008,17 @@
       "size": 2794,
       "normalized_sha256": "3a40559f14ab61c2617c58f0beac2dbd6f8a98a13462862b94b66abc73262a55"
     },
+    "docs/07-发行说明-2.0.6.md": {
+      "role": "index",
+      "sha256": "8cf34e09d9e76146665e38ebba6ddd8751839e80bb6a176d6db393d6a34563ca",
+      "size": 1929,
+      "normalized_sha256": "8cf34e09d9e76146665e38ebba6ddd8751839e80bb6a176d6db393d6a34563ca"
+    },
     "docs/README.md": {
       "role": "index",
-      "sha256": "94eba8524b2992c83c7c552d7d60eb210f93ff70ea40d854fccf87c357793b45",
-      "size": 658,
-      "normalized_sha256": "94eba8524b2992c83c7c552d7d60eb210f93ff70ea40d854fccf87c357793b45"
+      "sha256": "710534c56c1a03b335c4a81439714ff782d0faae5a7d11304ff4530a6fc8a0c9",
+      "size": 734,
+      "normalized_sha256": "710534c56c1a03b335c4a81439714ff782d0faae5a7d11304ff4530a6fc8a0c9"
     },
     "extensions/BVNFileReader/.gitignore": {
       "role": "index",
@@ -7479,9 +7485,9 @@
     },
     "tools/Test/application.xml": {
       "role": "index",
-      "sha256": "1acf8a3a66c72047ac835d1f29927b6f4701570b65e522121b3d8b477a278a5f",
+      "sha256": "4eedcc2a7b12e8f8c69aa8cedf3f796a186ca99b0bcddb72f3744f561a16b159",
       "size": 3019,
-      "normalized_sha256": "1acf8a3a66c72047ac835d1f29927b6f4701570b65e522121b3d8b477a278a5f"
+      "normalized_sha256": "4eedcc2a7b12e8f8c69aa8cedf3f796a186ca99b0bcddb72f3744f561a16b159"
     },
     "tools/Test/assets/config/assist.xml": {
       "role": "index",
@@ -7803,9 +7809,9 @@
     },
     "tools/script/pack_min.ps1": {
       "role": "index",
-      "sha256": "4ebc0e39ff57187a5790f40509eec987a04251ba4979ed4c1915fddb26bb56c0",
-      "size": 3105,
-      "normalized_sha256": "4ebc0e39ff57187a5790f40509eec987a04251ba4979ed4c1915fddb26bb56c0"
+      "sha256": "45dbb690231ff287f74d1f402572bb4de4793a9d73abfcde3bd28f532e85411f",
+      "size": 3329,
+      "normalized_sha256": "45dbb690231ff287f74d1f402572bb4de4793a9d73abfcde3bd28f532e85411f"
     },
     "tools/script/pack_only.bat": {
       "role": "index",
