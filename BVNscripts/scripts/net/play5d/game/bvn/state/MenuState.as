@@ -38,6 +38,10 @@ package net.play5d.game.bvn.state
          this._ui.gotoAndStop(1);
          GameInterface.instance.initTitleUI(this._ui);
          GameInputer.enabled = false;
+         // 2026-12-21：重进主菜单先清一次输入状态（各输入源按下表 + justDown 锁存）。
+         // 从选人/对局用键盘返回时可能残留旧的按下态/边沿，会导致下面的 anyKey(1) 不出边沿、
+         // 标题画面停在「按任意键」不显示菜单按钮。清空后需等 500ms 恢复总闸再按键。
+         GameInputer.clearInput();
          SoundCtrl.I.BGM(AssetManager.I.getSound("op"));
          Debugger.log("[MenuState]","build() done, ui=",this._ui != null ? "ok" : "NULL");
       }
