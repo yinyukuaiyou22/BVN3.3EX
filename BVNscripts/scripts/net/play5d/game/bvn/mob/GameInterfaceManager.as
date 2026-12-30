@@ -673,6 +673,21 @@ package net.play5d.game.bvn.mob
             }],
             "optoinKey":"quality"
          },{
+            // 2026-12-30：全屏特效闪光独立开关，紧跟画质等级、位于滤镜效果之前。
+            // 存 ConfigVO.shineEffect（布尔），与画质档位互不覆盖：任何画质只改闪光更新频率，不改此开关。
+            "txt":"FLASH FX",
+            "cn":"特效闪光",
+            "options":[{
+               "label":"ON",
+               "cn":"开",
+               "value":true
+            },{
+               "label":"OFF",
+               "cn":"关",
+               "value":false
+            }],
+            "optoinKey":"shineEffect"
+         },{
             // 2026-11-19：从常规设置（GAME CFG）搬到画面设置，和画质等级同页。
             // 去掉了原先的 IS_MOBILE 限制：PC 上这个开关同样生效（关掉会跳过滤镜绘制），
             // 藏起来反而让人找不到。默认值保持 ConfigVO.filterEffect 的现有默认。
@@ -848,11 +863,20 @@ package net.play5d.game.bvn.mob
                break;
             case "low":
                GameConfig.setGameFps(30);
-               GameConfig.FPS_SHINE_EFFECT = 0;
+               // 2026-12-30：低档闪光更新频率由 0 改为 10（与 ConfigVO 层一致）；
+               // 是否显示闪光只由 ConfigVO.shineEffect 决定，画质预设不再代关。
+               GameConfig.FPS_SHINE_EFFECT = 10;
                EffectCtrl.EFFECT_SMOOTHING = false;
                EffectCtrl.SHADOW_ENABLED = false;
                EffectCtrl.SHAKE_ENABLED = false;
          }
+         // 画质只决定闪光更新频率；闪光总开关在下方单独处理，任何画质预设都不改写用户选的 shineEffect。
+         if(!param1.shineEffect)
+         {
+            // 关闭时只安全回收仍在播放的全屏闪光层，不触碰其他特效/黑幕/震动/滤镜。
+            EffectCtrl.I.clearShineEffects();
+         }
+         Debugger.logFold("SHINE_FX", (param1.shineEffect ? "ON" : "OFF") + " quality=" + param1.quality + " FPS_SHINE=" + GameConfig.FPS_SHINE_EFFECT);
          if(param1.hasOwnProperty("INFINITE_ENERGY"))
          {
             _extendsConfig.INFINITE_ENERGY = param1.INFINITE_ENERGY;

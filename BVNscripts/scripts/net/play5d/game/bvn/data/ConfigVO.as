@@ -60,6 +60,15 @@ package net.play5d.game.bvn.data
         */
        public var filterEffect:Boolean = false;
        
+       /**
+        * 全屏特效闪光独立开关（2026-12-30）。
+        * 默认 true：新档与缺少该字段的旧存档都保持开启（KyoUtils.setValueByObject 遇缺键跳过）；
+        * 只有玩家在镜头设置页明确选 ON/OFF 并 APPLY 后，toSaveObj 才会写出 false 并持久关闭。
+        * 只控 Ctrl/EffectCtrl.shine() 这一层全屏闪光；不改画质目标帧率、又不影响伤害、停顿、音效、
+        * 震动、滤镜与必杀黑幕/演出。
+        */
+       public var shineEffect:Boolean = true;
+       
        /** 镜头增强总开关（2026-11-18）：false = 完全原版镜头行为（可回退基线） */
        public var camEnhance:Boolean = false;
 
@@ -123,6 +132,7 @@ package net.play5d.game.bvn.data
           o.clashEnabled = this.clashEnabled;
           o.cameraMaxSize = this.cameraMaxSize;
           o.filterEffect = this.filterEffect;
+          o.shineEffect = this.shineEffect;
           o.camEnhance = this.camEnhance;
           o.camDistLevel = this.camDistLevel;
           o.camAutoZoom = this.camAutoZoom;
@@ -146,6 +156,9 @@ package net.play5d.game.bvn.data
          delete o["key_p1"];
          delete o["key_p2"];
          delete o["extend_config"];
+         // 2026-12-30：shineEffect 不走特殊分支，交给 setValueByObject 按 Boolean 写回。
+         // 旧存档没有该键时不会进入循环，字段保持默认 true（不会变成 false）；
+         // 存档里明确写的 false 会被转换为 false 并保持关闭。
          KyoUtils.setValueByObject(this,o);
       }
       
@@ -199,36 +212,39 @@ package net.play5d.game.bvn.data
       
       public function applyConfig() : void
       {
+         // 2026-12-30：本层只负责 stage.quality 与初值；FPS_SHINE_EFFECT / 目标帧率 / smoothing / shadow / shake
+         // 最终由下方 GameInterface.instance.applyConfig(this)（GameInterfaceManager.applyConfig）统一收口。
+         // 两层的 FPS_SHINE_EFFECT 取值保持一致：低=10、中=10、高=15、最高=15（低档不再为 0）。
          switch(this.quality)
          {
             case "low":
                MainGame.I.stage.quality = "low";
                GameConfig.setGameFps(30);
-               GameConfig.FPS_SHINE_EFFECT = 15;
+               GameConfig.FPS_SHINE_EFFECT = 10;
                EffectCtrl.EFFECT_SMOOTHING = false;
                break;
             case "medium":
                MainGame.I.stage.quality = "low";
                GameConfig.setGameFps(60);
-               GameConfig.FPS_SHINE_EFFECT = 30;
+               GameConfig.FPS_SHINE_EFFECT = 10;
                EffectCtrl.EFFECT_SMOOTHING = false;
                break;
             case "high":
                MainGame.I.stage.quality = "medium";
                GameConfig.setGameFps(60);
-               GameConfig.FPS_SHINE_EFFECT = 30;
+               GameConfig.FPS_SHINE_EFFECT = 15;
                EffectCtrl.EFFECT_SMOOTHING = false;
                break;
             case "higher":
                MainGame.I.stage.quality = "high";
                GameConfig.setGameFps(60);
-               GameConfig.FPS_SHINE_EFFECT = 30;
+               GameConfig.FPS_SHINE_EFFECT = 15;
                EffectCtrl.EFFECT_SMOOTHING = true;
                break;
             case "best":
                MainGame.I.stage.quality = "high";
                GameConfig.setGameFps(60);
-               GameConfig.FPS_SHINE_EFFECT = 60;
+               GameConfig.FPS_SHINE_EFFECT = 15;
                EffectCtrl.EFFECT_SMOOTHING = true;
          }
          GameConfig.INFINITE_ENERGY = this.INFINITE_ENERGY;
